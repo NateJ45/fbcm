@@ -21,6 +21,7 @@ Gates (what CI runs, see below):
 - `npm run parity:capture` / `npm run parity:compare` (and `npm run parity list | capture | compare [page]`): rendered-HTML parity, run after a build on any change meant to be render-neutral. It never builds. `npm run parity compare` is 176/176 PASS (the baseline was recaptured 2026-10-03; it said 170 before the content grew).
 - `npm run sync-check` diffs PORTABLE-marked files against the starter.
 - More gates and script detail (measure-columns, measure-tap-targets, data and tooling scripts, internal-link rule 2026-10-25, starter card 89): `docs/claude/build-and-scripts.md`. Internal links end in a slash (`trailingSlash: 'always'`); data-built hrefs go through `withTrailingSlash()`.
+- Stop every `npm run dev` or `npm run preview` you start before the session ends (note its PID, then `taskkill /PID <pid> /T /F`), and reuse one already on the port rather than starting another. Leftover servers outlive the session and pile up (2026-12-03: 15 in one repo held about 9 GB of RAM).
 
 ## Branches, CI and deploy
 
