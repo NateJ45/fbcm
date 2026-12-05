@@ -188,15 +188,16 @@ an editor fills in **Publish automatically at** on a page's Publishing tab and l
 (`scripts/publish-due.mjs`, behind the production write gate, PORTS.md card 114) and then starts `deploy.yml`
 (card 111) so the change reaches the website.
 
-**It does not work yet.** Every run skips, green, with a warning, until the one step only Nathan can do:
+**The token is set (2026-12-05)** and a manual run reached the publish step. For the record, and for a rotation:
 
-1. sanity.io/manage, project `7jw947g5`, API, Tokens, Add API token. Name it `publish-due (GitHub Actions)`,
-   permission **Editor**. Copy it once.
-2. GitHub, `NateJ45/fbcm`, Settings, Secrets and variables, Actions, New repository secret. Name
-   `SANITY_API_WRITE_TOKEN`, value the token. Keep a copy in 1Password, nowhere else. (Until 2026-10-18 the workflow
-   read `SANITY_AUTH_TOKEN`; that name is the nightly backup's READ token, and cannot publish.)
+1. sanity.io/manage, project `7jw947g5`, API, Tokens: the token is `GitHub Actions publish (write)`, permission
+   **Editor**. Its copy is the `SANITY_API_WRITE_TOKEN` field of the fbcm item in 1Password (Business).
+2. It is a secret of the GitHub **environment** `production`, not a repository secret (PORTS.md card 233): that
+   environment only accepts runs on `main`, so a workflow on another branch cannot read it. Set or rotate it with
+   `op read "op://Business/<fbcm item>/SANITY_API_WRITE_TOKEN" | gh secret set SANITY_API_WRITE_TOKEN --env production -R NateJ45/fbcm`.
+   (Until 2026-10-18 the workflow read `SANITY_AUTH_TOKEN`; that name is the nightly backup's READ token, and cannot publish.)
 3. Actions, "Publish scheduled drafts", Run workflow. The log should end "nothing scheduled is due".
-4. Then switch the Studio's "Coming up" card on (`features.comingUp` in `src/sanity/kit.config.ts`) and take the
+4. Still open: switch the Studio's "Coming up" card on (`features.comingUp` in `src/sanity/kit.config.ts`) and take the
    "Leave Publish automatically at empty for now" callout out of the "Who to ask" guide
    (`src/sanity/guides/content.ts`).
 
@@ -231,8 +232,9 @@ the week") says to ask Nathan with the page's name and the day it was right. The
    `$env:NCS_PRODUCTION_WRITE = 'yes'; npm run restore:doc -- <id> --apply`. It writes the backup copy as a DRAFT and
    reads it back. Nothing on the website changes until someone presses Publish.
 
-**Not available yet:** the backup itself skips until the `SANITY_AUTH_TOKEN` and `BACKUP_PASSPHRASE` repo secrets
-exist (`docs/PENDING.md`), so there is nothing to restore from. Artifacts last 14 days once it runs.
+**Backups run** (since 2026-11-30). They need the `SANITY_AUTH_TOKEN` repository secret (a read token) and
+`BACKUP_PASSPHRASE`, which lives in the `production` environment with the other write secrets (card 233), so only
+runs on `main` can decrypt. Its copy is in the fbcm 1Password item. Artifacts last 14 days.
 
 ### Visitor numbers (Home's Visitors card, PORTS.md card 115)
 

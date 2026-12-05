@@ -18,7 +18,7 @@ sequence).
 
 ### 0c. Nathan: two workflow secrets are unset, `API_BIBLE_KEY` and `LOCKFILE_REPAIR_TOKEN` (found 2026-12-05)
 
-`deploy.yml` references `API_BIBLE_KEY` and `dependabot-lockfile.yml` references `LOCKFILE_REPAIR_TOKEN`; neither is set as a repo secret. Set them only if those features are wanted. (The same pass found `SANITY_API_WRITE_TOKEN` unset, so scheduled publishing had been skipping; it was set on 2026-12-05 and a manual `publish-due` run reached the publish step.)
+`deploy.yml` references `API_BIBLE_KEY`, which is not set. `dependabot-lockfile.yml` reads `LOCKFILE_REPAIR_TOKEN` as a **Dependabot** secret (card 232), not set on any family repo yet, so repair pushes still wait for a manual approve. Set them only if those features are wanted. (The same pass found `SANITY_API_WRITE_TOKEN` unset, so scheduled publishing had been skipping; it was set on 2026-12-05 and a manual `publish-due` run reached the publish step.)
 
 ### 0a. Nathan: should Home open on the photo hero with a This Sunday card? (2026-10-27)
 
@@ -173,10 +173,10 @@ says what it waits on; every one of them fails closed or says "not set up yet" u
 - [ ] **Visitors card**: the site in Cloudflare Web Analytics, `CF_WEB_ANALYTICS_SITE_TAG` in
       `wrangler.jsonc` vars, the `CF_ANALYTICS_TOKEN` Worker secret (`CF_ACCOUNT_ID` is set).
       OPERATIONS.md, "Visitor numbers".
-- [ ] **`SANITY_API_WRITE_TOKEN` repo secret** (Editor). Scheduled publishing reads it since
-      2026-10-18 (it read `SANITY_AUTH_TOKEN` before, the backup's read token). Then switch
+- [ ] **Scheduled publishing: switch it on for editors.** The `SANITY_API_WRITE_TOKEN` secret
+      is set (2026-12-05, in the `production` environment, card 233). What is left: switch
       `features.comingUp` on in `kit.config.ts` and drop the "Leave Publish automatically at
-      empty" callout from the "Who to ask" guide.
+      empty" callout from the "Who to ask" guide, then tell the office it works.
 - [ ] **The publish webhook's filter** gains `"studioWeek"` and `"previewShare"` (OPERATIONS.md,
       "Rebuild webhook filter"), or every Sunday-checklist tick and every share link rebuilds the site.
 - [ ] **Morning change note**: needs the `SANITY_AUTH_TOKEN` read secret (the backup's), then

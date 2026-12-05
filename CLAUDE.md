@@ -94,7 +94,7 @@ If the vault folder named below does not exist on this machine, you are working 
 - Skip every vault step (reading the client note, the Decision log, the Work log). Business context lives with Nathan; ask him rather than guess.
 - No live writes: no Sanity dataset writes or migrations, no `npm run deploy`, no `wrangler`, no Cloudflare changes. The pre-approval above is Nathan's alone. Content edits go through the Studio at `/studio` with your own Sanity login.
 - Work on a branch and open a PR. `main` needs a PR, green `build` and `test` checks, and Nathan's approval; merging deploys the live site.
-- Run locally from `.env.example` and `.dev.vars.example` with your own tokens. Never commit a token, and never edit a workflow to read or print a secret.
+- Run locally from `.env.example` and `.dev.vars.example` with your own tokens. Never commit a token, and never edit a workflow to read or print a secret. The write secrets (Cloudflare, Sanity write, backup passphrase) live in the `production` environment, which only `main` can use (PORTS.md card 233); a job that needs them declares `environment: production`.
 - Everything else here (rules, gates, docs-with-the-change) still applies.
 
 ## Vault (business context and decisions)

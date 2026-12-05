@@ -10,6 +10,10 @@
 > in PORTS.md; something that needs to be _understood in sequence_ belongs here. Entries
 > below may reference a card number.
 
+_2026-12-05: write secrets locked to `main` (`ci/env-locked-secrets`, starter card 233)._
+
+A ruleset on `main` does not stop a branch workflow reading repo secrets, and the Cloudflare token is account-wide. The seven jobs that read write secrets (`gate` and `deploy` in `deploy.yml`, `gate` and `publish` in `publish-due.yml`, `gate` and `export` in `sanity-backup.yml`, and `restore-doc`) now run in the `production` environment, whose branch policy is `main` only. `SANITY_API_WRITE_TOKEN` and `BACKUP_PASSPHRASE` were copied into it from 1Password (the passphrase first proved against the latest backup artifact); the Cloudflare token goes in when its scoped replacement is made, and the repo-level copies are deleted once a `main` run passes on the environment copies. `restore-doc.yml` is PORTABLE, so the starter took it first (card 233).
+
 _2026-12-05: collaborator guardrails (`docs/collaborator-handover`)._
 
 Getting the repo ready for a church-side collaborator working with their own Claude Code. CLAUDE.md gains "Working as a collaborator (not Nathan)": with no vault on the machine, a session skips vault steps, makes no live writes (no dataset writes, deploys, wrangler or Cloudflare), works through PRs and uses its own tokens. The live-writes pre-approval in CLAUDE.md and `.claude/rules/live-writes-and-handoff.md` now says it is Nathan's alone. The `main` ruleset now needs one approving review, with a repository-admin bypass on PR merges so Nathan's own PRs still merge. The same pass found scheduled publishing silently skipped for want of `SANITY_API_WRITE_TOKEN`, fixed the same day: an editor token ("GitHub Actions publish (write)") was created, stored in 1Password and set as the repo secret, and a manual `publish-due` run reached the publish step. PENDING 0c keeps the two other unset secrets.

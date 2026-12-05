@@ -103,6 +103,7 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
+    environment: production
     outputs:
       ready: ${{ steps.check.outputs.ready }}
     steps:
@@ -127,6 +128,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.ready == 'true'
     runs-on: ubuntu-latest
+    environment: production
     permissions:
       contents: read
       issues: write # the two "tell someone" steps at the end
