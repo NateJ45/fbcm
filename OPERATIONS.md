@@ -298,6 +298,23 @@ For the complete schema-change sequence, see the "Schema-change procedure" secti
 
 ---
 
+## Collaborators
+
+Since 2026-12-05 the church's Jonathan can work on this repo with his own Claude Code (Write access).
+
+- **What merges on its own:** a PR with green `build` and `test` merges and deploys without review. That covers `src/`,
+  styles, Studio schema and docs.
+- **What waits for Nathan:** a PR touching any path in `.github/CODEOWNERS` needs Nathan's review (the `main` ruleset
+  has "require review from code owners"). Those paths run with the write secrets or choose the tools that do:
+  workflows, `scripts/`, `package.json` and the lockfile, `wrangler.jsonc`, `astro.config.mjs`, `sanity.cli.ts`.
+- **Why that split:** the write secrets (`CLOUDFLARE_API_TOKEN`, `SANITY_API_WRITE_TOKEN`, `BACKUP_PASSPHRASE`) live
+  in the `production` environment, usable only by runs on `main` (PORTS.md card 233). Unreviewed site code can reach
+  only the Worker's own runtime secrets, which are all limited to this site.
+- **Nathan merges his own PRs** through the repository-admin bypass on the ruleset.
+- **Undo a bad deploy:** revert the PR on GitHub; the revert merges on green and redeploys in a few minutes.
+
+---
+
 ## Seed placeholder content
 
 Seed scripts bootstrap document types with placeholder content for a fresh dataset. The reusable scripts in `scripts/` cover the core content types. Modules may include their own seed scripts documented in `docs/modules/`.
