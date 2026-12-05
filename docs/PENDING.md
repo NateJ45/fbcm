@@ -16,10 +16,6 @@ sequence).
 
 ## Waiting on a human
 
-### 0d. Confirm code-owner review blocks a non-owner's PR (2026-12-05)
-
-The `main` ruleset has 0 required approvals plus "require review from code owners", with `.github/CODEOWNERS` naming Nathan (OPERATIONS.md, "Collaborators"). Two throwaway PRs authored by Nathan (#174 docs only, #175 under `.github/`) both reported no review required, which proves nothing: the author is the only code owner, and GitHub's docs do not say whether code-owner review applies with 0 approvals. Check it on the first PR from someone else that touches an owned path (the next Dependabot PR touches `package.json`; or Jonathan's first PR): `gh pr view <n> --json reviewDecision` must say `REVIEW_REQUIRED`. If it does not, the fallback is a required status check from a `pull_request_target` workflow (it runs the base branch's copy, so a PR cannot edit it) that fails when a non-owner's PR changes an owned path.
-
 ### 0c. Nathan: two workflow secrets are unset, `API_BIBLE_KEY` and `LOCKFILE_REPAIR_TOKEN` (found 2026-12-05)
 
 `deploy.yml` references `API_BIBLE_KEY`, which is not set. `dependabot-lockfile.yml` reads `LOCKFILE_REPAIR_TOKEN` as a **Dependabot** secret (card 232), not set on any family repo yet, so repair pushes still wait for a manual approve. Set them only if those features are wanted. (The same pass found `SANITY_API_WRITE_TOKEN` unset, so scheduled publishing had been skipping; it was set on 2026-12-05 and a manual `publish-due` run reached the publish step.)
