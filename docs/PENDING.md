@@ -16,9 +16,9 @@ sequence).
 
 ## Waiting on a human
 
-### 0c. Nathan: scheduled publishing is skipped, no `SANITY_API_WRITE_TOKEN` secret (found 2026-12-05)
+### 0c. Nathan: two workflow secrets are unset, `API_BIBLE_KEY` and `LOCKFILE_REPAIR_TOKEN` (found 2026-12-05)
 
-`publish-due.yml` runs on schedule and passes, but every run warns "SANITY_API_WRITE_TOKEN secret and/or SANITY_PROJECT_ID variable not set; skipping scheduled publishing". The project id variable is set; the secret is not, so nothing scheduled in the Studio gets published, and `restore-doc.yml` needs the same secret. Fix: create a Sanity API token with Editor rights for this project and add it as the repo secret `SANITY_API_WRITE_TOKEN`, then confirm the next run has no warning. `API_BIBLE_KEY` (deploy) and `LOCKFILE_REPAIR_TOKEN` (Dependabot lockfile repair) are referenced by workflows but also unset; set them if those features are wanted.
+`deploy.yml` references `API_BIBLE_KEY` and `dependabot-lockfile.yml` references `LOCKFILE_REPAIR_TOKEN`; neither is set as a repo secret. Set them only if those features are wanted. (The same pass found `SANITY_API_WRITE_TOKEN` unset, so scheduled publishing had been skipping; it was set on 2026-12-05 and a manual `publish-due` run reached the publish step.)
 
 ### 0a. Nathan: should Home open on the photo hero with a This Sunday card? (2026-10-27)
 

@@ -12,7 +12,7 @@
 
 _2026-12-05: collaborator guardrails (`docs/collaborator-handover`)._
 
-Getting the repo ready for a church-side collaborator working with their own Claude Code. CLAUDE.md gains "Working as a collaborator (not Nathan)": with no vault on the machine, a session skips vault steps, makes no live writes (no dataset writes, deploys, wrangler or Cloudflare), works through PRs and uses its own tokens. The live-writes pre-approval in CLAUDE.md and `.claude/rules/live-writes-and-handoff.md` now says it is Nathan's alone. The `main` ruleset now needs one approving review, with a repository-admin bypass on PR merges so Nathan's own PRs still merge. The same pass found scheduled publishing silently skipped for want of `SANITY_API_WRITE_TOKEN`, logged as PENDING 0c.
+Getting the repo ready for a church-side collaborator working with their own Claude Code. CLAUDE.md gains "Working as a collaborator (not Nathan)": with no vault on the machine, a session skips vault steps, makes no live writes (no dataset writes, deploys, wrangler or Cloudflare), works through PRs and uses its own tokens. The live-writes pre-approval in CLAUDE.md and `.claude/rules/live-writes-and-handoff.md` now says it is Nathan's alone. The `main` ruleset now needs one approving review, with a repository-admin bypass on PR merges so Nathan's own PRs still merge. The same pass found scheduled publishing silently skipped for want of `SANITY_API_WRITE_TOKEN`, fixed the same day: an editor token ("GitHub Actions publish (write)") was created, stored in 1Password and set as the repo secret, and a manual `publish-due` run reached the publish step. PENDING 0c keeps the two other unset secrets.
 
 _2026-11-08: WCAG 2.2 AA fixes from the live sweep (`a11y/wcag22-focus-contrast`)._
 
