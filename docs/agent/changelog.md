@@ -10,6 +10,10 @@
 > in PORTS.md; something that needs to be _understood in sequence_ belongs here. Entries
 > below may reference a card number.
 
+_2026-12-05: collaborator PRs merge on green, except the secret-adjacent paths (`ci/codeowners`)._
+
+The `main` ruleset drops to zero required approvals and turns on code-owner review, with `.github/CODEOWNERS` naming Nathan for the paths that run with the write secrets or pick the tools that do: `.github/`, `scripts/`, `package.json` and the lockfile, `wrangler.jsonc`, `astro.config.mjs`, `sanity.cli.ts`. A collaborator's change to `src/`, styles, schema or docs ships on green CI; one touching those paths waits for review. OPERATIONS.md gains a "Collaborators" section and the CLAUDE.md collaborator bullet says the same.
+
 _2026-12-05: write secrets locked to `main` (`ci/env-locked-secrets`, starter card 233)._
 
 A ruleset on `main` does not stop a branch workflow reading repo secrets, and the Cloudflare token is account-wide. The seven jobs that read write secrets (`gate` and `deploy` in `deploy.yml`, `gate` and `publish` in `publish-due.yml`, `gate` and `export` in `sanity-backup.yml`, and `restore-doc`) now run in the `production` environment, whose branch policy is `main` only. `SANITY_API_WRITE_TOKEN` and `BACKUP_PASSPHRASE` were copied into it from 1Password (the passphrase first proved against the latest backup artifact); the Cloudflare token was replaced the same day by a new one (`fbcm GitHub Actions (deploy + R2 backup)`: Workers Scripts Edit, Workers R2 Storage Edit, Account Settings Read, Nathan's account only; copy in the fbcm 1Password item) set straight into the environment. All three repo-level copies were deleted after `main` deploy, publish and full backup runs passed on the environment copies, and a `publish-due` dispatched from a branch was refused by the environment. `restore-doc.yml` is PORTABLE, so the starter took it first (card 233).
