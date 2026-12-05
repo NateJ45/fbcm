@@ -1,5 +1,7 @@
 # Change history
 
+_2026-12-05: code-owner review proven on a non-owner PR._ Dependabot's #177 (touches `package.json` and the lockfile) got an automatic review request for Nathan and stayed `BLOCKED` with every check green, so the `main` ruleset's code-owner rule holds with 0 required approvals. PENDING 0d closed; no `pull_request_target` fallback needed.
+
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
 
 > **Scope note (2026-08-27).** This file stays **narrative**: what changed here, in
