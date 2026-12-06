@@ -1,0 +1,329 @@
+---
+// Safe to edit by hand
+// scaffold-file: church
+// "ON THIS PAGE" (2026-12-06, ux/batch-b). ONE index for the four long pages
+// (/visit, /who-we-are, /ministries, /history). SectionRenderer renders it just
+// under the page's opener; src/lib/page-index.ts derives the items from the
+// bands that carry an editor anchor, labelled by each band's own heading, and
+// opts a page in only when it has three or more. Nothing here is typed (rule 15).
+//
+// ONE LIST, TWO DRESSES.
+//   - Under 1280px: one horizontally scrolling row of the same links, a hairline
+//     above and below, no fills. It sits in the page's own column (max-w-content,
+//     px-gutter), so it shares the page's one left edge (rule 17). The current
+//     link is ink with a short ink rule under it; the rest are muted.
+//   - 1280px and up: a sticky rail down the page's LEFT MARGIN. A margin does not
+//     exist at these widths (the bands run edge to edge and the content column is
+//     1400px), so the rail makes one: `#main` gets padding-left of the rail's
+//     width and the opener, which sits above the rail, is pulled back out over
+//     it. Because `#main` is the page's inline-size container (rule 19), 100cqw
+//     and every bleed against it shrink with it, so no band overshoots. Nothing
+//     is sized in vw. The rail is a left float (net zero width, so no line of any
+//     band is shortened) that is `position: sticky`, stuck below the header
+//     offset. A 1px hairline runs down its left edge; the current item is ink
+//     with a short ink tick across the hairline, the rest muted. UI face,
+//     uppercase.
+//     Why 1280 and not 1024: at 1024-1279 the rail would leave the bands under
+//     ~850px while their layouts switch on the VIEWPORT, so they would crowd.
+//
+// THE CURRENT ITEM is read by ONE IntersectionObserver on a one-pixel line just
+// under where a jump lands (the band wrappers' scroll-margin), over every band
+// wrapper in #main, each mapped to the last indexed band at or above it, so a
+// band with no anchor of its own (an era's prose tail) belongs to the part above.
+// No scroll listener, no layout read while scrolling, no motion: the only
+// movement is the phone row scrolling the current link into view, instant under
+// prefers-reduced-motion. Re-initialised on astro:page-load and torn down before
+// a View Transitions swap, like the History contents bar it replaced.
+//
+// FOCUS AND THE STICKY HEADER (WCAG 2.2, 2.4.11). The rail sits below the header
+// offset, never under it; the links jump to bands that already carry
+// scroll-margin-top: var(--header-offset), and the page-wide scroll-padding for a
+// keyboard-focused page (globals.css) still applies, so nothing here adds a
+// second offset.
+//
+// FLAT. No shadow, no fill, no blur, no radius. Light only. The stylesheet is
+// is:inline, inside the nav, so it ships ONLY on the pages that draw an index.
+import type { PageIndexItem } from '@/lib/page-index';
+
+interface Props {
+  items: PageIndexItem[];
+}
+
+const { items } = Astro.props as Props;
+---
+
+<nav class="pi" aria-label="On this page" data-pi>
+  <div class="pi-in mx-auto max-w-content px-gutter">
+    <p class="pi-label" aria-hidden="true">
+      On this page
+    </p>
+    <ol class="pi-list" role="list">
+      {items.map((item) => (
+        <li>
+          <a class="pi-link hit-44 relative" href={`#${item.id}`} data-pi-link={item.id}>
+            <span>{item.label}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <style is:inline>
+    /* The index. is:inline, so it ships only on a page that draws one. */
+    /* The rail's width from 1280px up (176px). On :root, not on .pi: #main reads it
+       too, and a custom property only reaches DOWN the tree. */
+    :root {
+      --pi-w: 11rem;
+    }
+    .pi {
+      border-block: 1px solid var(--hair);
+      background: var(--background);
+    }
+    .pi-label {
+      display: none;
+    }
+    .pi-list {
+      display: flex;
+      gap: 0 clamp(20px, 5vw, 32px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .pi-list::-webkit-scrollbar {
+      display: none;
+    }
+    .pi-list li {
+      flex: none;
+    }
+    .pi-link {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 4px 0;
+      font-family: var(--font-ui);
+      font-size: var(--text-ui);
+      font-weight: 600;
+      letter-spacing: var(--tracking-eyebrow);
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--muted-foreground);
+    }
+    .pi-link:hover {
+      color: var(--foreground);
+    }
+    .pi-link[aria-current] {
+      color: var(--foreground);
+    }
+    /* The current link on the phone row: a short ink rule under the words. */
+    .pi-link[aria-current] span {
+      border-bottom: 2px solid var(--foreground);
+      padding-bottom: 2px;
+    }
+    .pi-link:focus-visible {
+      outline: 2px solid var(--color-indigo);
+      outline-offset: 2px;
+    }
+
+    /* Under a hero whose window DROPS into the next band (Hero.astro .hw-drop,
+       margin-bottom of clamp(64px, 7.5vw, 110px)), the row would sit behind the
+       arches: start it below them. From 1280px the rail floats beside the
+       window instead, so it needs no room. */
+    @media (max-width: 1279px) {
+      #main > div:has(.hw-drop) + .pi {
+        margin-top: clamp(64px, 7.5vw, 110px);
+      }
+    }
+
+    @media (min-width: 1280px) {
+      /* The margin the rail lives in. #main is the inline-size container, so
+         every cqw-based bleed measures the narrower page and still lands on its
+         edge. The opener above the rail is pulled back out to the full width. */
+      #main:has(> .pi) {
+        padding-left: var(--pi-w);
+      }
+      #main:has(> .pi) > div[id]:has(~ .pi) {
+        margin-left: calc(-1 * var(--pi-w));
+      }
+      .pi {
+        /* Net-zero-width left float, parked in #main's padding. */
+        float: left;
+        position: sticky;
+        top: calc(var(--header-offset) + 1.5rem);
+        z-index: 1;
+        width: var(--pi-w);
+        margin-left: calc(-1 * var(--pi-w));
+        max-height: calc(100dvh - var(--header-offset) - 3rem);
+        overflow-y: auto;
+        border-block: 0;
+        background: transparent;
+      }
+      .pi-in {
+        max-width: none;
+        margin: 0;
+        padding: 0 16px 0 20px;
+      }
+      .pi-label {
+        display: block;
+        margin: 0 0 10px;
+        font-family: var(--font-ui);
+        font-size: var(--text-ui);
+        font-weight: 600;
+        letter-spacing: var(--tracking-eyebrow);
+        text-transform: uppercase;
+        color: var(--color-gold-ink);
+      }
+      .pi-list {
+        display: block;
+        overflow: visible;
+        border-left: 1px solid var(--hair-strong);
+      }
+      .pi-link {
+        position: relative;
+        display: block;
+        min-height: 44px;
+        padding: 10px 0 10px 16px;
+        white-space: normal;
+        overflow-wrap: break-word;
+        max-width: 100%;
+        line-height: 1.25;
+      }
+      .pi-link[aria-current] span {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+      /* The short ink tick, laid across the hairline. */
+      .pi-link[aria-current]::before {
+        content: '';
+        position: absolute;
+        left: -2px;
+        top: 50%;
+        width: 3px;
+        height: 1.4em;
+        transform: translateY(-50%);
+        background: var(--foreground);
+      }
+    }
+  </style>
+</nav>
+
+<script>
+  // One observer per page; torn down before a View Transitions swap.
+  let teardown: (() => void) | null = null;
+
+  function initPageIndex() {
+    teardown?.();
+    teardown = null;
+    const nav = document.querySelector<HTMLElement>('[data-pi]');
+    const main = document.getElementById('main');
+    if (!nav || !main || !('IntersectionObserver' in window)) return;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-pi-link]')];
+    const ids = new Set(links.map((a) => a.dataset.piLink ?? ''));
+    const list = nav.querySelector<HTMLElement>('.pi-list');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Every band wrapper in page order, mapped to the indexed band it belongs
+    // to: itself when indexed, otherwise the last indexed band above it (null
+    // above the first).
+    const part = new Map<Element, string | null>();
+    let current: string | null = null;
+    for (const el of Array.from(main.children)) {
+      if (!el.id || el === nav) continue;
+      if (ids.has(el.id)) current = el.id;
+      part.set(el, current);
+    }
+
+    let shown: string | null | undefined;
+    const show = (id: string | null) => {
+      if (id === shown) return;
+      shown = id;
+      for (const a of links) {
+        if (id && a.dataset.piLink === id) {
+          a.setAttribute('aria-current', 'location');
+          // The phone row scrolls sideways; keep the current link in view
+          // without moving the page (scrollIntoView would move both).
+          if (list && list.scrollWidth > list.clientWidth) {
+            const target = a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2;
+            list.scrollTo({
+              left: Math.max(0, target),
+              behavior: reduce.matches ? 'auto' : 'smooth',
+            });
+          }
+        } else {
+          a.removeAttribute('aria-current');
+        }
+      }
+    };
+
+    // The line sits 64px under where a jump lands (the scroll-margin every band
+    // carries), so the band a link lands on is current the moment it arrives.
+    const inView = new Set<Element>();
+    let io: IntersectionObserver | null = null;
+    const observe = () => {
+      io?.disconnect();
+      inView.clear();
+      const probe = main.querySelector<HTMLElement>('div[id]');
+      const margin = probe ? parseFloat(getComputedStyle(probe).scrollMarginTop) || 0 : 0;
+      const line = Math.round(margin + 64);
+      const below = Math.max(0, window.innerHeight - line - 1);
+      io = new IntersectionObserver(
+        (records) => {
+          for (const r of records) {
+            if (r.isIntersecting) inView.add(r.target);
+            else inView.delete(r.target);
+          }
+          // Between two bands (a divider, a hairline) nothing crosses the line:
+          // keep what is shown.
+          const first = [...part.keys()].find((el) => inView.has(el));
+          if (first) show(part.get(first) ?? null);
+        },
+        { rootMargin: `-${line}px 0px -${below}px 0px` },
+      );
+      for (const el of part.keys()) io.observe(el);
+    };
+    observe();
+
+    let resizeFrame = 0;
+    const onResize = () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(observe);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+
+    // A last band shorter than the screen can never scroll up to the line, so
+    // the observer would keep naming the band above it. At the very bottom of
+    // the page, name the band the visitor jumped to (the hash), else the last
+    // one. This only sets a label; nothing on screen moves with scroll.
+    let scrollFrame = 0;
+    const onScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const atBottom =
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        if (!atBottom) return;
+        const hashId = decodeURIComponent(location.hash.slice(1));
+        const last = links[links.length - 1]?.dataset.piLink ?? null;
+        show(ids.has(hashId) ? hashId : last);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    teardown = () => {
+      io?.disconnect();
+      cancelAnimationFrame(resizeFrame);
+      cancelAnimationFrame(scrollFrame);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }
+
+  initPageIndex();
+  document.addEventListener('astro:page-load', initPageIndex);
+  document.addEventListener('astro:before-swap', () => {
+    teardown?.();
+    teardown = null;
+  });
+</script>

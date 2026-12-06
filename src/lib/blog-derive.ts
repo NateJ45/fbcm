@@ -494,6 +494,18 @@ export function registerMeta(entry: RegisterEntry): RegisterMeta {
 }
 
 /**
+ * The small label under a title in the blog register (2026-12-06): the
+ * PASSAGE a sermon preview reads from ("Mark 1:1-8"), else the post's category
+ * ("Rumination", "Event"), else ''. Derived from registerMeta's own output, so
+ * the register's row and its meta can never disagree. A preview with no
+ * reference found falls back to its Sunday ("Sunday Dec 7").
+ */
+export function registerLabel(entry: RegisterEntry): string {
+  const m = registerMeta(entry);
+  return (m.preview ? m.value || m.key : m.key).trim();
+}
+
+/**
  * A post row's date as a visitor reads it ("Dec 8, 2025") and as its
  * <time datetime> carries it ("2025-12-08"), for the home page's Church Blog
  * rows (DynamicList.astro). BOTH read the calendar day in the CHURCH's zone

@@ -83,6 +83,35 @@ test.describe('desktop', () => {
     expect(results.violations, report).toEqual([]);
   });
 
+  // Before anything is typed the sheet offers five destinations; typing hides them.
+  test('an empty search offers five destinations, reachable by keyboard, gone once typed', async ({
+    page,
+  }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.keyboard.press('/');
+    await expect(page.getByRole('dialog', { name: 'Search the site' })).toBeVisible();
+    const sug = page.locator('.ss-sug');
+    await expect(sug).toBeVisible();
+    await expect(sug.locator('a')).toHaveText([
+      'Service times',
+      'Plan a visit',
+      'Give',
+      'Sermons',
+      'Contact',
+    ]);
+    await page.keyboard.press('ArrowDown');
+    await expect(sug.locator('a').first()).toBeFocused();
+    await page.keyboard.press('ArrowDown');
+    await expect(sug.locator('a').nth(1)).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    await expect(page.getByRole('searchbox')).toBeFocused();
+    await page.getByRole('searchbox').fill('Jer');
+    await expect(sug).toBeHidden();
+    await page.getByRole('searchbox').fill('');
+    await expect(sug).toBeVisible();
+  });
+
   // Pagefind matches a lone letter in the index against the start of a query,
   // so the nonsense word must not begin with one that stands alone anywhere.
   // "zebrafinch" served until The Visitor's text brought "Gen Z" (June 2025).

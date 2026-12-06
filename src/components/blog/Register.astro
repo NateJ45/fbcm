@@ -4,24 +4,25 @@
 // The register (journal pass, 2026-09-22, variant "I1 Register"; brought
 // into the church identity 2026-09-24). A page of posts grouped by the year
 // they were published in Muncie, the year hung in the left columns in the
-// display face, and every post drawn as the SAME row the home page's Church
-// Blog band draws (PostRow.astro, paper tone):
+// display face.
 //
-//   year | date | featured image | title + excerpt | byline + meta
+// THE ROW (2026-12-06, ux/batch-b): a hairline-divided grid, one line to scan.
 //
-// The byline and meta are derived (registerMeta in blog-derive.ts): a sermon
-// preview names its Sunday and its reading, anything else its category and
-// author. Until the identity pass the picture was a 4:3 "recognition plate";
-// the identity pass put it in the lancet every journal row used, and since
-// 2026-09-24 (feat/blog-flat) the register draws it as a plain picture again
-// (PostRow's frame="plain": a 16:9 rectangle, the cover whole or filling it),
-// because the arches made the covers harder to see. Home and the post page
-// keep the lancet. A post with no featured image gets a building glyph.
+//   title (Castoro)                                          date
+//   PASSAGE OR CATEGORY (small, uppercase, UI face)
 //
-// Phone (< 1024px): the year sits above its rows, and the row is the home
-// page's phone row (picture left, date, title, byline).
-import PostRow from '@/components/blog/PostRow.astro';
-import { groupByYear, registerMeta, clean, type RegisterEntry } from '@/lib/blog-derive';
+// The label is derived (registerLabel in blog-derive.ts): a sermon preview's
+// passage ("Mark 1:1-8"), anything else its category. The date sits at the
+// right on desktop and under the title on a phone. The whole row is one link
+// (the title's own link, stretched), and the heading keeps [data-vt-title] so
+// the title still carries over into the post's h1 on a transition. The rows
+// used to be PostRow's picture-and-excerpt rows; PostRow is unchanged and
+// still draws the home page's Church Blog band and a post's "More from this
+// series". The picture and excerpt are not in this row: it is a list to scan,
+// and the post has both.
+//
+import { withTrailingSlash } from '@/lib/href';
+import { groupByYear, registerMeta, registerLabel, type RegisterEntry } from '@/lib/blog-derive';
 
 interface Props {
   entries: RegisterEntry[];
@@ -41,21 +42,26 @@ const groups = groupByYear(entries ?? []);
         <ol class="rows">
           {g.items.map((entry) => {
             const m = registerMeta(entry);
-            const author = clean(entry.author).trim();
+            const label = registerLabel(entry);
+            const Heading = g.year !== null ? 'h4' : 'h3';
             return (
-              <PostRow
-                href={entry.slug?.current ? `/post/${entry.slug.current}/` : '#'}
-                title={entry.title ?? ''}
-                dateLabel={m.day}
-                datetime={m.iso || undefined}
-                image={entry.coverImage}
-                excerpt={entry.excerpt}
-                byline={m.preview ? m.key : author || m.key}
-                meta={m.preview ? m.value : author ? m.key : ''}
-                tone="paper"
-                frame="plain"
-                level={g.year !== null ? 'h4' : 'h3'}
-              />
+              <li class="rr">
+                <div class="rr-main">
+                  <Heading class="rr-t" data-vt-title>
+                    <a
+                      href={
+                        entry.slug?.current ? withTrailingSlash(`/post/${entry.slug.current}`) : '#'
+                      }
+                    >
+                      {entry.title ?? ''}
+                    </a>
+                  </Heading>
+                  {label && <p class="rr-l">{label}</p>}
+                </div>
+                <time class="rr-d" datetime={m.iso || undefined}>
+                  {m.day}
+                </time>
+              </li>
             );
           })}
         </ol>
@@ -92,12 +98,85 @@ const groups = groupByYear(entries ?? []);
     margin: 0;
     padding: 0;
   }
-  /* The first row of a year sits on the gold rule, not under a second hair. */
+  /* The row: hairline below, title and label left, date right (phones: the
+     date under the label). Flat: no fill, no shadow. */
+  .rr {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+    padding: clamp(18px, 2vw, 26px) 0;
+    border-bottom: 1px solid var(--hair);
+  }
   .rows > :global(li:first-child) {
     padding-top: 6px;
   }
   .rows > :global(li:last-child) {
     border-bottom: 0;
+  }
+  .rr-main {
+    min-width: 0;
+  }
+  .rr-t {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1.4375rem;
+    line-height: 1.15;
+    color: var(--color-indigo);
+    overflow-wrap: break-word;
+  }
+  @media (min-width: 768px) {
+    .rr-t {
+      font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem);
+    }
+  }
+  /* The title's link covers the whole row, so any part of it is the link. */
+  .rr-t a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .rr-t a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .rr:hover .rr-t a {
+    text-decoration-color: var(--color-gold-ink);
+  }
+  .rr-t a:focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 4px;
+  }
+  .rr-l {
+    margin: 6px 0 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold-ink);
+  }
+  .rr-d {
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-brown-ink);
+    font-variant-numeric: lining-nums;
+  }
+  @media (min-width: 768px) {
+    .rr {
+      grid-template-columns: minmax(0, 1fr) 7.5rem;
+      column-gap: clamp(18px, 2.6vw, 40px);
+      align-items: baseline;
+    }
+    .rr-d {
+      text-align: right;
+      font-size: 1.0625rem;
+    }
   }
 
   @media (max-width: 1279px) {
