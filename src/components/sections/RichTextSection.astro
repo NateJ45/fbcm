@@ -37,6 +37,7 @@ import PortableText from '@/components/PortableText';
 import { toPt } from '@/lib/span-split';
 import type { RichGround } from '@/lib/rich-ground';
 import { isBasicBeliefsBand } from '@/lib/belief-glyphs';
+import { isGiveWaysBand } from '@/lib/give-ways';
 
 interface Props {
   eyebrow?: string;
@@ -71,6 +72,9 @@ const measure = layout.pieces[0];
 // small line glyph beside each of its six subheadings (src/lib/belief-glyphs.ts).
 // Scoped on the band's own heading, stega-clean; every other band gets false.
 const glyphs = isBasicBeliefsBand(heading);
+// THE GIVE BAND (2026-12-06): /give's "Three ways to give" band draws Online as
+// the primary row with the one gold button (src/lib/give-ways.ts).
+const ways = isGiveWaysBand(heading);
 ---
 
 <section
@@ -119,7 +123,7 @@ const glyphs = isBasicBeliefsBand(heading);
             />
           </div>
         )}
-        <RichBody pieces={layout.pieces} glyphs={glyphs} />
+        <RichBody pieces={layout.pieces} glyphs={glyphs} ways={ways} />
       </div>
     )}
   </div>

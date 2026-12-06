@@ -121,6 +121,28 @@
   font-size: var(--text-lede);
   line-height: 1.1;
 }
+/* /give's "Three ways to give" band (2026-12-06, src/lib/give-ways.ts): Online is
+   the primary row, full width and carrying the one gold button; In person and
+   By mail are quieter rows beside each other, ruled with the lighter hairline.
+   !important on the primary row beats the narrow-screen span rules below. */
+.rt-cols.is-ways .rt-col {
+  grid-column: span 6;
+}
+.rt-cols.is-ways .rt-col.is-primary {
+  grid-column: 1 / -1 !important;
+}
+.rt-cols.is-ways .rt-col:not(.is-primary) {
+  border-top-color: var(--hair);
+}
+.rt-ways-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+.rt-ways-note {
+  color: var(--color-muted-foreground);
+}
 .rt-col.is-big p {
   font-size: var(--text-item);
   line-height: 1.5;

@@ -39,6 +39,12 @@
 // give band) does not change. The opener's CSS is in this file's <style>
 // block, which ships only on the pages that draw the band (CLAUDE.md rule 20).
 //
+// NO BUTTON IN THE /give OPENER (2026-12-06, UX batch A1). The page used to carry
+// the gold "Give online" button twice, here and in the "Three ways to give" band.
+// The opener now keeps only the words; the one gold button lives in that band's
+// Online row (src/lib/give-ways.ts, RichBody.astro), where the visitor is choosing
+// how to give. The h2 band (Home) still draws its button.
+//
 // The button goes to the block's own link when the editor typed one, and otherwise
 // to the giving address in Site settings, so the church can move its giving page in
 // one place. An outside address is somebody else's site, so that link opens in a
@@ -129,11 +135,6 @@ const giveCta = href
           wide
         />
         {body && <p class="go-lede font-body">{body}</p>}
-        {giveCta && (
-          <div class="go-act">
-            <CtaLink cta={giveCta} variant="gold" onDark />
-          </div>
-        )}
       </div>
     </div>
   </section>
@@ -208,8 +209,5 @@ const giveCta = href
     font-size: var(--text-lede);
     line-height: 1.45;
     color: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  }
-  .go-act {
-    margin-top: clamp(26px, 3.4vw, 40px);
   }
 </style>
