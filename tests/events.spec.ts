@@ -16,7 +16,12 @@ const PAGE = '/events';
 test('coming up by month, then the weekly gatherings', async ({ page }) => {
   await page.goto(PAGE);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("What's On");
-  await expect(page.locator('.month-h')).toHaveText(['October', 'November', 'December']);
+  // Each month carries its count: "October · 2" (plus a screen-reader "events").
+  await expect(page.locator('.month-h')).toHaveText([
+    /^October\s*·\s*\d+/,
+    /^November\s*·\s*\d+/,
+    /^December\s*·\s*\d+/,
+  ]);
   await expect(page.locator('.ev-title')).toHaveText([
     'Membership Class - Week 1',
     'Sam Pace Recital',
@@ -29,7 +34,7 @@ test('coming up by month, then the weekly gatherings', async ({ page }) => {
   await expect(page.locator('#membership-class-week-1-2026-10-04 .ev-when')).toContainText(
     '9:30 to 10:15 am',
   );
-  await expect(page.locator('.wk-title')).toHaveText([
+  await expect(page.locator('.wk-name')).toHaveText([
     'Sunday School',
     'Breakfast Fellowship',
     'Praise Team Practice',

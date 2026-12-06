@@ -128,8 +128,8 @@ const watch = {
       tabindex="-1"
       aria-hidden="true"
     >
-      <figure class="relative m-0" data-reveal="arch" data-arch="door">
-        <div class="arch arch-door ls-frame">
+      <figure class="relative m-0">
+        <div class="ls-frame">
           <picture>
             <source type="image/webp" srcset={srcset('webp')} sizes={sizesAttr} />
             <img
@@ -152,9 +152,6 @@ const watch = {
             </svg>
           </span>
         </div>
-        <svg class="arch-mould" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 130V30C0 17 28 8 50 0C72 8 100 17 100 30V130"></path>
-        </svg>
       </figure>
     </a>
   </div>
@@ -190,12 +187,20 @@ const watch = {
       align-self: center;
     }
   }
+  /* The frame (2026-12-06): a plain 16:9 box with the thin gold mould outline
+     the church's frames use, 8px proud. The old door mask cut the thumbnail's
+     corners and head, and YouTube sets the sermon title inside the picture, so
+     the whole 16:9 picture stays whole. Flat: a hairline, no shadow, no radius. */
   .ls-frame {
-    --arch-ratio: 16 / 9;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    outline: 1px solid var(--color-gold);
+    outline-offset: 8px;
   }
   .ls-thumb {
     display: block;
-    padding-top: 9px;
+    padding: 9px;
   }
   .ls-play {
     position: absolute;
@@ -207,7 +212,6 @@ const watch = {
   .ls-play svg {
     width: clamp(52px, 6vw, 72px);
     height: auto;
-    filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.35));
     transition: transform 0.25s ease;
   }
   .ls-thumb:hover .ls-play svg {

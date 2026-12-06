@@ -16,11 +16,18 @@
 //   1. Opener on the indigo band (every page's opener): eyebrow, h1, a lede,
 //      and the full Church Trac calendar as the door on the right.
 //   2. Coming up, on paper: the dated events by month, in the register's
-//      grammar (the month where the register hangs its year, a gold rule,
-//      ruled rows). Each row: the date as a tile | the title, when and where,
-//      the description | Add to calendar.
+//      grammar (the month, with its count, where the register hangs its year; a
+//      gold rule; hairline rows). Each row (2026-12-06): a fixed date column (the
+//      day numeral large in the display face, month and weekday small in the UI
+//      face) | the title, when and where, the description | a small
+//      add-to-calendar icon link.
 //   3. Every week, on the brown band (the hymn board's ground): the standing
-//      weekly gatherings, day and time on the left, what and where on the right.
+//      weekly gatherings as compact rows, day and time on the left, title and
+//      place on the right, a short description, hairlines between.
+//   There is no combined calendar FEED to subscribe to (the only whole-calendar
+//   address is Church Trac's web page, the door in the opener), so each row keeps
+//   its own .ics as an icon link with an accessible name rather than one link
+//   under the list. Descriptions are cleaned at render (src/lib/event-description.ts).
 //   4. When the feed could not be read: one line and the Church Trac link,
 //      never an empty page.
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -35,8 +42,10 @@ import { headlineScale, headlineClass } from '@/lib/headline-scale';
 // the opener gains an entrance.
 import { plainWords } from '@/lib/hero-words';
 import RiseWords from '@/components/RiseWords.astro';
+import CalendarPlus from '@/components/church/CalendarPlus.astro';
 import { codeFor, loadWhatsOn, publicCalendarUrl } from '@/lib/church-calendar-feed';
 import { calendarEventNode } from '@/lib/church-calendar-schema';
+import { describeEvent } from '@/lib/event-description';
 import {
   dateLabel,
   dayOfMonth,
@@ -88,6 +97,8 @@ const schemas = [
 // calendar is not.
 const where = (loc: string) => (loc && loc !== churchName ? loc : '');
 const icsHref = (key: string) => `/events/${key}.ics`;
+// The description with its separators removed and bare URLs as links.
+const desc = describeEvent;
 ---
 
 <BaseLayout {title} {description} {schemas} {siteSettings}>
@@ -145,14 +156,20 @@ const icsHref = (key: string) => `/events/${key}.ics`;
         <div class="month">
           <h3 class="month-h font-display" id={`m-${m.key}`}>
             {m.label}
+            <span class="month-n">
+              <span aria-hidden="true"> · </span>
+              {m.items.length}
+              <span class="sr-only"> {m.items.length === 1 ? 'event' : 'events'}</span>
+            </span>
           </h3>
           <ol class="rows">
             {m.items.map((it) => (
               <li class="row" id={it.key}>
-                <p class="tile" aria-hidden="true">
-                  <span class="tile-d">{dayShort(it.date)}</span>
-                  <span class="tile-n">{dayOfMonth(it.date)}</span>
-                  <span class="tile-m">{monthShort(it.date)}</span>
+                <p class="date" aria-hidden="true">
+                  <span class="date-n">{dayOfMonth(it.date)}</span>
+                  <span class="date-m">
+                    {monthShort(it.date)} {dayShort(it.date)}
+                  </span>
                 </p>
                 <div class="body">
                   <h4 class="ev-title">{it.title}</h4>
@@ -171,13 +188,31 @@ const icsHref = (key: string) => `/events/${key}.ics`;
                       </>
                     )}
                   </p>
-                  {it.description && <p class="ev-desc">{it.description}</p>}
+                  {desc(it.description).length > 0 && (
+                    <p class="ev-desc">
+                      {desc(it.description).map((p) =>
+                        p.kind === 'link' ? (
+                          <a
+                            class="ev-link"
+                            href={p.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {p.text}
+                            <span class="sr-only"> (opens in a new tab)</span>
+                          </a>
+                        ) : (
+                          p.text
+                        ),
+                      )}
+                    </p>
+                  )}
                 </div>
                 {it.startMinutes !== null && (
-                  <a class="add" href={icsHref(it.key)} download>
-                    Add to calendar
+                  <a class="add hit-44 relative" href={icsHref(it.key)} download>
+                    <CalendarPlus />
                     <span class="sr-only">
-                      : {it.title}, {dateLabel(it.date)}
+                      Add to calendar: {it.title}, {dateLabel(it.date)}
                     </span>
                   </a>
                 )}
@@ -203,18 +238,33 @@ const icsHref = (key: string) => `/events/${key}.ics`;
                 <span class="wk-time">{timeRange(w.startMinutes, w.durationMinutes)}</span>
               </p>
               <div class="min-w-0">
-                <h3 class="wk-title">{w.title}</h3>
-                {where(w.location) && <p class="wk-where">{where(w.location)}</p>}
-                {w.description && <p class="wk-desc">{w.description}</p>}
-                {w.startMinutes !== null && (
-                  <a class="add add-dark" href={icsHref(w.key)} download>
-                    Add to calendar
-                    <span class="sr-only">
-                      : {w.title}, {daysPlural(w.days)}
-                    </span>
-                  </a>
+                <h3 class="wk-title">
+                  <span class="wk-name">{w.title}</span>
+                  {where(w.location) && <span class="wk-where">{where(w.location)}</span>}
+                </h3>
+                {desc(w.description).length > 0 && (
+                  <p class="wk-desc">
+                    {desc(w.description).map((p) =>
+                      p.kind === 'link' ? (
+                        <a class="ev-link" href={p.href} target="_blank" rel="noopener noreferrer">
+                          {p.text}
+                          <span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        p.text
+                      ),
+                    )}
+                  </p>
                 )}
               </div>
+              {w.startMinutes !== null && (
+                <a class="add add-dark hit-44 relative" href={icsHref(w.key)} download>
+                  <CalendarPlus />
+                  <span class="sr-only">
+                    Add to calendar: {w.title}, {daysPlural(w.days)}
+                  </span>
+                </a>
+              )}
             </li>
           ))}
         </ol>
@@ -302,14 +352,19 @@ const icsHref = (key: string) => `/events/${key}.ics`;
     padding: 0;
   }
 
-  /* A row: date tile | the event | Add to calendar, on the brown hairline. */
+  .month-n {
+    color: var(--color-gold-ink);
+    font-variant-numeric: lining-nums;
+  }
+
+  /* A row: the date column | the event | the add-to-calendar icon, on a hairline. */
   .row {
     display: grid;
     grid-template-columns: 4.5rem minmax(0, 1fr) auto;
     column-gap: clamp(18px, 2.6vw, 40px);
     align-items: start;
     padding: 20px 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-brown-ink) 35%, transparent);
+    border-bottom: 1px solid var(--hair);
     scroll-margin-top: var(--header-offset, 96px);
   }
   .row:first-child {
@@ -321,29 +376,30 @@ const icsHref = (key: string) => `/events/${key}.ics`;
   .row:target {
     background: color-mix(in srgb, var(--color-gold) 14%, transparent);
   }
-  .tile {
+  /* The date column: a fixed width, so every title starts on one left edge. The
+     day numeral is large in the display face; month and weekday are small, in
+     the UI face, in gold-ink (gold is never text on paper). */
+  .date {
     display: grid;
-    justify-items: center;
+    justify-items: start;
     margin: 0;
-    padding: 8px 0 10px;
-    border: 1px solid color-mix(in srgb, var(--color-brown-ink) 45%, transparent);
     font-family: var(--font-ui);
     font-variant-numeric: lining-nums;
     line-height: 1;
   }
-  .tile-d,
-  .tile-m {
+  .date-n {
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    line-height: 0.95;
+    color: var(--color-indigo);
+  }
+  .date-m {
+    margin-top: 6px;
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-gold-ink);
-  }
-  .tile-n {
-    margin: 6px 0 5px;
-    font-family: var(--font-display);
-    font-size: 2rem;
-    color: var(--color-indigo);
   }
   .body {
     min-width: 0;
@@ -374,35 +430,43 @@ const icsHref = (key: string) => `/events/${key}.ics`;
     line-height: 1.55;
     color: var(--color-foreground);
     white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  /* A link in a description (a bare URL in the feed): underlined in gold on the
+     baseline, like the opener's door. In a sentence, so it keeps its text box. */
+  .ev-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+  .ev-link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .ev-link:focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 2px;
   }
 
-  /* Add to calendar: the UI face, underlined on the baseline in gold. */
+  /* Add to calendar: a small icon link (one per row; there is no combined feed),
+     44px square through .hit-44, the name carried by its sr-only text. */
   .add {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    font-family: var(--font-ui);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    white-space: nowrap;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: -6px;
     color: var(--color-indigo);
     text-decoration: none;
-    background: linear-gradient(var(--color-gold), var(--color-gold)) 0 calc(100% - 10px) / 100% 1px
-      no-repeat;
   }
-  .add::before {
-    content: '+';
-    margin-right: 0.4em;
+  .add:hover {
     color: var(--color-gold-ink);
-  }
-  .add:hover,
-  .add:focus-visible {
-    background-size: 100% 2px;
   }
   .add:focus-visible {
     outline: 2px solid var(--color-indigo);
-    outline-offset: 2px;
+    outline-offset: 0;
   }
 
   @media (max-width: 1279px) {
@@ -415,11 +479,11 @@ const icsHref = (key: string) => `/events/${key}.ics`;
   }
   @media (max-width: 767px) {
     .row {
-      grid-template-columns: 3.75rem minmax(0, 1fr);
-      row-gap: 4px;
+      grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+      column-gap: 14px;
     }
-    .tile-n {
-      font-size: 1.625rem;
+    .date-n {
+      font-size: 2.25rem;
     }
     /* Date, time and room one to a line: a wrapped "·" would start a line. */
     .ev-when {
@@ -429,24 +493,23 @@ const icsHref = (key: string) => `/events/${key}.ics`;
     .ev-when .dot {
       display: none;
     }
-    .add {
-      grid-column: 2;
-      justify-self: start;
-    }
   }
 
-  /* Every week, on the brown band: the hymn board's ground. */
+  /* Every week, on the brown band (the hymn board's ground): compact rows. Day
+     and time on the left in the hymn board's type (gold UI caps, taupe time);
+     title and place on the right in the body face, a short description under. */
   .weekly {
     list-style: none;
-    margin: clamp(28px, 3vw, 40px) 0 0;
+    margin: clamp(24px, 3vw, 36px) 0 0;
     padding: 0;
     border-top: 2px solid var(--color-gold);
   }
   .wk {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr) auto;
     column-gap: clamp(18px, 2.6vw, 40px);
-    padding: 22px 0;
+    align-items: start;
+    padding: 14px 0;
     border-bottom: 1px solid color-mix(in srgb, var(--color-taupe) 40%, transparent);
     scroll-margin-top: var(--header-offset, 96px);
   }
@@ -460,7 +523,7 @@ const icsHref = (key: string) => `/events/${key}.ics`;
   }
   .wk-day {
     display: block;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -468,37 +531,43 @@ const icsHref = (key: string) => `/events/${key}.ics`;
   }
   .wk-time {
     display: block;
-    margin-top: 4px;
-    font-size: 1.0625rem;
+    margin-top: 2px;
+    font-size: 1rem;
     color: var(--color-taupe);
   }
   .wk-title {
     margin: 0;
     font-family: var(--font-body);
     font-weight: 400;
-    font-size: clamp(1.25rem, 1rem + 0.7vw, 1.625rem);
+    font-size: clamp(1.1875rem, 1.05rem + 0.4vw, 1.375rem);
     line-height: 1.2;
     color: var(--color-bg);
   }
   .wk-where {
-    margin: 4px 0 0;
+    display: inline-block;
+    margin-left: 0.75em;
     font-family: var(--font-ui);
+    font-size: 1rem;
     color: var(--color-taupe);
   }
   .wk-desc {
     max-width: 62ch;
-    margin: 10px 0 0;
-    font-family: var(--font-body);
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    color: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    margin: 4px 0 0;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--color-taupe);
     white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+  .wk .ev-link:focus-visible {
+    outline-color: var(--color-gold);
   }
   .add-dark {
-    margin-top: 6px;
+    margin-top: -8px;
     color: var(--color-bg);
   }
-  .add-dark::before {
+  .add-dark:hover {
     color: var(--color-gold);
   }
   .add-dark:focus-visible {
@@ -506,8 +575,15 @@ const icsHref = (key: string) => `/events/${key}.ics`;
   }
   @media (max-width: 767px) {
     .wk {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 8px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 6px;
+    }
+    .wk-when {
+      grid-column: 1 / -1;
+    }
+    .wk-where {
+      display: block;
+      margin-left: 0;
     }
   }
 </style>
