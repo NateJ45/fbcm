@@ -19,13 +19,14 @@
 //    A phone reads the heading, the cover, then the issue; a wide screen puts
 //    the cover in five twelfths at the left.
 //
-// 2. PAST ISSUES, on paper: a wall of covers, one row of years at a time,
-//    newest first, the year in Castoro Titling at the left from md, each cover
-//    labelled with its month and linking to its PDF. Every cover is a real
-//    image with a text alternative ("The Visitor, June 2026, cover"); the link
-//    around it is named for the issue and the file ("The Visitor, June 2026,
-//    PDF, 52 MB"), which contains the visible month, so a voice user can say
-//    what they see.
+// 2. PAST ISSUES, on paper (2026-12-06, ux/batch-b): a year-by-year grid of
+//    hairline cells, newest year first and each year newest first. A cell is
+//    the month's name and, when the link is a PDF (src/lib/visitor-issues.ts
+//    isPdfHref), a small "PDF" tag; the whole cell is the link, named for the
+//    issue and the file ("The Visitor, June 2026, PDF, 52 MB"), which contains
+//    the visible month so a voice user can say what they see. The year is in
+//    Castoro Titling at the left from md. Forty issues are a lookup, not a
+//    gallery, so the covers stay with the latest issue above and the home band.
 //
 // Every PDF opens in the browser, in the same tab: Sanity serves the files
 // `Content-Disposition: inline`, and there is no `download` attribute (the
@@ -42,6 +43,8 @@ import {
   MONTHS,
   coverFor,
   fileLine,
+  fileSizeLabel,
+  isPdfHref,
   issuesOf,
   yearGroups,
   type IssueDoc,
@@ -76,6 +79,18 @@ const name = heading?.trim() ? heading : 'The Visitor';
 // As the page's h1 (/visitor), its words rise like every page opener's
 // (2026-09-28, RiseWords.astro); as a band's h2 it stays still.
 const nameWords = level === 'h1' ? plainWords(name) : [];
+
+// A cell's accessible name STARTS with its visible words ("June PDF"), because
+// a name that does not contain what is on the screen fails WCAG 2.5.3 (axe
+// label-content-name-mismatch), then names the issue and, when known, its size.
+const cellLabel = (issue: (typeof past)[number]): string =>
+  [
+    `${MONTHS[issue.month]}${isPdfHref(issue.href) ? ' PDF' : ''}`,
+    issue.title,
+    fileSizeLabel(issue.size),
+  ]
+    .filter(Boolean)
+    .join(', ');
 
 const read = latest
   ? {
@@ -151,22 +166,16 @@ const read = latest
             <YearHeading class="m-0 font-display text-h3 leading-none font-normal text-gold-ink">
               {group.year}
             </YearHeading>
-            <ul class="vi-wall m-0 list-none p-0" role="list">
+            <ul class="vi-cells m-0 list-none p-0" role="list">
               {group.issues.map((issue) => (
-                <li id={issue.anchor} class="min-w-0">
+                <li id={issue.anchor} class="vi-cell-li min-w-0">
                   <a
                     href={withTrailingSlash(issue.href)}
-                    class="vi-tile group"
-                    aria-label={`${issue.title}, ${fileLine(issue)}`}
+                    class="vi-cell hit-44 relative"
+                    aria-label={cellLabel(issue)}
                   >
-                    <span class="vi-tile-frame">
-                      <IssueCover
-                        issue={issue}
-                        cover={coverFor(issue, covers)}
-                        sizes="(min-width: 1440px) 190px, (min-width: 1024px) 14vw, (min-width: 768px) 20vw, (min-width: 360px) 30vw, 44vw"
-                      />
-                    </span>
-                    <span class="vi-tile-month">{MONTHS[issue.month]}</span>
+                    <span class="vi-cell-month">{MONTHS[issue.month]}</span>{' '}
+                    {isPdfHref(issue.href) && <span class="vi-cell-tag">PDF</span>}
                   </a>
                 </li>
               ))}
@@ -220,7 +229,7 @@ const read = latest
     }
   }
 
-  /* The wall: the year above its covers on a phone, beside them from md. */
+  /* The grid: the year above its cells on a phone, beside them from md. */
   .vi-year {
     display: grid;
     row-gap: 18px;
@@ -232,67 +241,91 @@ const read = latest
       align-items: start;
     }
   }
-  .vi-wall {
+  /* Hairline cells: every cell draws its right and bottom rule; the first
+     column adds a left rule and the first row a top rule, so every shared edge
+     is one 1px line and a short last row (or a one-issue year) simply stops
+     instead of leaving an empty frame. The column count is fixed per
+     breakpoint (2, 3, 4), which is what the nth-child rules count in. Flat: no
+     fill, no shadow, no radius. */
+  .vi-cells {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 96px), 1fr));
-    gap: clamp(18px, 2.4vw, 32px) clamp(14px, 2vw, 28px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  @media (min-width: 1024px) {
-    .vi-wall {
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  .vi-cell-li {
+    border-right: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+  }
+  .vi-cell-li:nth-child(-n + 2) {
+    border-top: 1px solid var(--hair);
+  }
+  .vi-cell-li:nth-child(2n + 1) {
+    border-left: 1px solid var(--hair);
+  }
+  @media (min-width: 480px) {
+    .vi-cells {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .vi-cell-li:nth-child(n) {
+      border-top: 0;
+      border-left: 0;
+    }
+    .vi-cell-li:nth-child(-n + 3) {
+      border-top: 1px solid var(--hair);
+    }
+    .vi-cell-li:nth-child(3n + 1) {
+      border-left: 1px solid var(--hair);
     }
   }
-  .vi-tile {
-    display: block;
-    color: inherit;
+  @media (min-width: 1024px) {
+    .vi-cells {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .vi-cell-li:nth-child(n) {
+      border-top: 0;
+      border-left: 0;
+    }
+    .vi-cell-li:nth-child(-n + 4) {
+      border-top: 1px solid var(--hair);
+    }
+    .vi-cell-li:nth-child(4n + 1) {
+      border-left: 1px solid var(--hair);
+    }
+  }
+  .vi-cell {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 56px;
+    padding: 14px 14px;
+    color: var(--color-indigo);
     text-decoration: none;
   }
-  .vi-tile-frame {
-    display: block;
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--color-indigo) 18%, transparent),
-      0 10px 24px -14px rgb(28 27 58 / 0.45);
-    transition:
-      transform 0.25s ease,
-      box-shadow 0.25s ease;
-  }
-  .vi-tile:hover .vi-tile-frame {
-    transform: translateY(-3px);
-    box-shadow:
-      0 0 0 1px var(--color-gold),
-      0 16px 30px -14px rgb(28 27 58 / 0.5);
-  }
-  .vi-tile:focus-visible {
-    outline: none;
-  }
-  .vi-tile:focus-visible .vi-tile-frame {
-    outline: 2px solid var(--color-indigo);
-    outline-offset: 4px;
-  }
-  .vi-tile-month {
-    display: block;
-    margin-top: 10px;
-    font-family: var(--font-ui);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--color-indigo);
+  .vi-cell-month {
+    min-width: 0;
+    overflow-wrap: break-word;
+    font-family: var(--font-body);
+    font-size: var(--text-item);
+    line-height: 1.2;
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 0.2em;
-    transition: text-decoration-color 0.2s ease;
   }
-  .vi-tile:hover .vi-tile-month,
-  .vi-tile:focus-visible .vi-tile-month {
+  .vi-cell:hover .vi-cell-month {
     text-decoration-color: var(--color-gold-ink);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .vi-tile-frame,
-    .vi-tile-month {
-      transition: none;
-    }
-    .vi-tile:hover .vi-tile-frame {
-      transform: none;
-    }
+  /* The small PDF tag: UI face, uppercase, gold-ink (the label ink on paper). */
+  .vi-cell-tag {
+    flex: none;
+    font-family: var(--font-ui);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-gold-ink);
+  }
+  .vi-cell:focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: -4px;
   }
 </style>

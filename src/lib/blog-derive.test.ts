@@ -27,6 +27,7 @@ import {
   thinStateTags,
   groupByYear,
   registerMeta,
+  registerLabel,
   rowDate,
   rowDateTime,
   type BlogEntry,
@@ -381,6 +382,20 @@ test('registerMeta: a preview names its Sunday and reading, anything else its ca
   assert.equal(registerMeta({ publishedAt: '2024-01-01T15:00:00.000Z' }).key, '');
   // No reference in the opening: no reading, never a guess.
   assert.equal(registerMeta({ ...entries[0], opening: 'No verse here.' }).value, '');
+});
+
+test('registerLabel: a preview shows its passage, anything else its category', () => {
+  assert.equal(
+    registerLabel({
+      ...entries[0],
+      opening: 'This is a sermon preview. Our reading is Romans 8:1-11 this week.',
+    }),
+    'Romans 8:1-11',
+  );
+  // A preview with no reference falls back to its Sunday, never to nothing.
+  assert.equal(registerLabel({ ...entries[0], opening: 'No verse here.' }), 'Sunday Jan 21');
+  assert.equal(registerLabel(entries[1]), 'Rumination');
+  assert.equal(registerLabel({ publishedAt: '2024-01-01T15:00:00.000Z' }), '');
 });
 
 // The home page's blog rows print and stamp the same calendar day, the

@@ -29,6 +29,12 @@ interface Props {
   glyphs?: boolean;
 }
 const { pieces, glyphs = false } = Astro.props as Props;
+// BASIC BELIEFS (2026-12-06): inside the glyph band EVERY belief is set as two
+// columns on desktop, heading and glyph left, reading text right, a hairline
+// between beliefs (the `section && (beside || glyphs)` branch below). "God",
+// whose triad keeps it from reading beside by rich-shape's own rule, used to
+// stand over its text alone; it now joins the rest. Phones stay stacked
+// (ledger.css, max-width 1023px). Every other band takes the unchanged branch.
 /** The glyph for a subheading block, or null (always null outside the band). */
 const glyphOf = (head: PtBlock) => (glyphs ? beliefGlyphFor(blockText(head)) : null);
 ---
@@ -140,7 +146,7 @@ const glyphOf = (head: PtBlock) => (glyphs ? beliefGlyphFor(blockText(head)) : n
         </li>
       ))}
     </ul>
-  ) : x.kind === 'section' && x.beside ? (
+  ) : x.kind === 'section' && (x.beside || glyphs) ? (
     <div class="rt-sub rt-section rt-v">
       <h3 class:list={['rt-h3 rt-sh', glyphOf(x.head) && 'rt-hg']}>
         {glyphOf(x.head) ? (

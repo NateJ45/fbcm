@@ -185,6 +185,16 @@ export function yearGroups(issues: Issue[]): { year: number; issues: Issue[] }[]
   return groups;
 }
 
+/**
+ * Is this address a PDF? The path ends in .pdf, whatever the query or fragment
+ * says and whatever the case. (Every Visitor file is one, but a list can hold a
+ * link to a page, and the Past issues grid only tags what it knows to be a PDF.)
+ */
+export function isPdfHref(href: string | null | undefined): boolean {
+  const path = clean(href).split(/[?#]/)[0];
+  return /\.pdf$/i.test(path);
+}
+
 /** "29 MB", "540 KB"; '' when the size is not known. */
 export function fileSizeLabel(bytes: number | null | undefined): string {
   if (typeof bytes !== 'number' || !(bytes > 0)) return '';

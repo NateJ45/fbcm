@@ -48,10 +48,11 @@ test.describe('the page', () => {
     await expect(page.locator('.vi-info')).toContainText(/PDF, \d+ MB/);
   });
 
-  test('every issue has a cover with alt text naming it', async ({ page }) => {
+  test('the latest issue has a cover with alt text naming it', async ({ page }) => {
     await page.goto(PAGE);
+    // Past issues are hairline cells, not covers (2026-12-06): only the lead has one.
     const covers = page.locator('.vi-lead [data-issue-cover], .vi-past [data-issue-cover]');
-    await expect(covers).toHaveCount(39);
+    await expect(covers).toHaveCount(1);
     const names = await covers.evaluateAll((els) =>
       els.map((e) => (e.tagName === 'IMG' ? e.getAttribute('alt') : e.getAttribute('aria-label'))),
     );
@@ -65,9 +66,22 @@ test.describe('the page', () => {
     }
   });
 
-  test('the wall is reachable by keyboard, each cover named for its issue', async ({ page }) => {
+  test('past issues are hairline cells by year, PDF-tagged, newest year first', async ({
+    page,
+  }) => {
     await page.goto(PAGE);
-    const tile = page.getByRole('link', { name: /^The Visitor, June 2026, PDF/ });
+    const years = await page.locator('.vi-year h3, .vi-year h4').allTextContents();
+    expect(years.length).toBeGreaterThan(1);
+    expect(years.map(Number)).toEqual([...years.map(Number)].sort((a, b) => b - a));
+    const cells = page.locator('.vi-cell');
+    await expect(cells).toHaveCount(38);
+    await expect(page.locator('.vi-cell-tag')).toHaveCount(38);
+    await expect(page.locator('.vi-cell-tag').first()).toHaveText('PDF');
+  });
+
+  test('the grid is reachable by keyboard, each cell named for its issue', async ({ page }) => {
+    await page.goto(PAGE);
+    const tile = page.getByRole('link', { name: /^June PDF, The Visitor, June 2026/ });
     await tile.focus();
     await expect(tile).toBeFocused();
     await expect(tile).toContainText('June');
