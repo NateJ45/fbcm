@@ -552,6 +552,18 @@ Sentences on the new site that did not exist on the Wix site, for the church to 
 - Phone menu, every page: a "Plan a visit" button beside Give at the foot of the menu (the label is the home page button's own words).
 - Contact, a new row under the opening (saved as a draft in the Studio, published only once approved): the heading "How can we help?" and three cards titled with the page's own headings: "Send us a message" with "A question for the church office, by message." and "Write to us"; "Pastors’ Office Hours" with "Book a time to talk with one of our pastors." and "Book a time"; "Notify Us" with "Share news the church should know, so a pastor can follow up." and "Tell the church".
 
+## Labels, menus and the page index (2026-12-06, UX batches A and B)
+
+### New sentences
+
+- Give, under the gold "Give online" button: "Opens in a new tab".
+- The page-not-found page: a search button reading "Search sermons, passages, pages".
+- The desktop menu, one short line under each link. Our Church: Who We Are "Our church and our goals", Beliefs "What we believe and teach", Ministers "Our pastors, staff and volunteers", History "The story of our church", Contact "Reach the church office". News: Blog "Sermon previews and church news", The Visitor "The church newsletter since 1946" (from the Visitor page's own line), Kid's Corner "Children’s ministry news", Youth "Youth ministry news".
+- Events: each month heading carries its number of events ("December · 4"), and each calendar button is read aloud as "Add to calendar:" with the event and its date.
+- Visit, Who We Are, Ministries and History: a list of the page's sections headed "On this page" (it replaces History's Contents bar).
+- The Visitor: each past issue is tagged "PDF".
+- Search: a row of shortcuts headed "Go straight to": Service times, Plan a visit, Give, Sermons, Contact.
+
 ## Facts the church must confirm
 
 1. Nursery 104 / Family Room 105, or the reverse.

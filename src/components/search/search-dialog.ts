@@ -31,6 +31,7 @@
 import css from './search-dialog.css?inline';
 import { searchRow, countLabel, type PagefindData } from '@/lib/search-results';
 import { trackSearch } from '@/lib/track';
+import { searchSuggestions } from '@/lib/search-suggestions';
 
 interface PagefindResult {
   id: string;
@@ -103,6 +104,8 @@ interface Parts {
   status: HTMLElement;
   list: HTMLOListElement;
   more: HTMLButtonElement;
+  /** The flat destinations list shown before anything is typed. */
+  suggest: HTMLElement;
 }
 
 let parts: Parts | null = null;
@@ -146,18 +149,43 @@ function build(): Parts {
 
   const body = el('div', { class: 'ss-body' });
   const bodyIn = el('div', { class: 'ss-in' });
+  // BEFORE ANYTHING IS TYPED (2026-12-06): a short flat list of the places
+  // visitors most often come looking for. Plain links, so Tab reaches them and
+  // ArrowDown from the box walks them; the whole block is `hidden` the moment
+  // a query exists (run() below), and back when the box is emptied.
+  const suggest = el('nav', { class: 'ss-sug', 'aria-labelledby': 'ss-sug-h' });
+  suggest.append(el('h3', { id: 'ss-sug-h', class: 'ss-sug-h' }, 'Go straight to'));
+  const sugList = el('ul', { class: 'ss-sug-list' });
+  // The Give button in the header already carries the church's giving address
+  // (Site settings, or /give/), so the dialog reads it from there.
+  const giveHref = document.querySelector<HTMLAnchorElement>('a.header-give')?.getAttribute('href');
+  for (const row of searchSuggestions(giveHref, location.origin)) {
+    const a = el('a', { href: row.href }, row.label);
+    if (row.external) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+    }
+    const li = el('li', { class: 'ss-sug-row' });
+    li.append(a);
+    sugList.append(li);
+  }
+  suggest.append(sugList);
   const list = el('ol', { class: 'ss-results', 'aria-labelledby': 'ss-title' });
   const more = el('button', { type: 'button', class: 'ss-more', hidden: '' }, 'More results');
   const foot = el('p', { class: 'ss-foot' });
   foot.append(el('a', { href: '/blog/scripture/' }, 'Every passage preached, book by book'));
-  bodyIn.append(list, more, foot);
+  bodyIn.append(suggest, list, more, foot);
   body.append(bodyIn);
 
   dialog.append(head, body);
   document.body.append(dialog);
 
   // ---- Behaviour --------------------------------------------------------------
-  input.addEventListener('input', () => void run(input.value));
+  input.addEventListener('input', () => {
+    // Suggestions go the instant a character is typed, before the (async) search.
+    suggest.hidden = input.value.trim() !== '';
+    void run(input.value);
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const first = list.querySelector<HTMLAnchorElement>('a');
@@ -174,7 +202,12 @@ function build(): Parts {
       return;
     }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    const links = [...list.querySelectorAll<HTMLAnchorElement>('.ss-h a')];
+    // Result links, or (empty box) the suggestion links: only one set is visible.
+    const links = [
+      ...(suggest.hidden
+        ? list.querySelectorAll<HTMLAnchorElement>('.ss-h a')
+        : suggest.querySelectorAll<HTMLAnchorElement>('a')),
+    ];
     if (links.length === 0) return;
     const at = links.indexOf(document.activeElement as HTMLAnchorElement);
     if (document.activeElement === input) {
@@ -195,6 +228,9 @@ function build(): Parts {
   list.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a')) dialog.close();
   });
+  suggest.addEventListener('click', (e) => {
+    if ((e.target as Element).closest('a')) dialog.close();
+  });
   dialog.addEventListener('close', () => {
     release();
     const back = opener;
@@ -202,7 +238,7 @@ function build(): Parts {
     if (back && back.isConnected) back.focus();
   });
 
-  return { dialog, input, status, list, more };
+  return { dialog, input, status, list, more, suggest };
 }
 
 /**
@@ -251,6 +287,7 @@ async function run(value: string) {
   if (!parts) return;
   query = value.trim();
   const q = query;
+  parts.suggest.hidden = q !== '';
   if (!q) {
     results = [];
     shown = 0;

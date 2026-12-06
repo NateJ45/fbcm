@@ -24,6 +24,15 @@
 // across (layout-variants.ts); a phone always shows two, because a lone
 // lancet the full width of a phone is a very tall photograph.
 //
+// NUMBERED ROOMS (2026-12-06, ux/batch-b). When the heading opens with a count
+// and the band holds exactly that many named photos ("Four things to look for",
+// four doors), the rooms are a numbered list on ruled rows instead of a row of
+// doors: the numeral in Castoro Titling at the left, the arched door, then the
+// name. Derived from the heading and the photos, never a field (rule 15;
+// src/lib/numbered-heading.ts), so the wedding page's "Our spaces" is untouched.
+// The band stays on its indigo-dark ground, so the numeral is the band's own
+// gold (the on-dark ink), not gold-ink, which is the label ink for PAPER.
+//
 // Alt text always stays, in both forms. The frames are ArchFrame, so the crop
 // follows the editor's hotspot, the one warm grade applies, and the arches
 // open on the shared reveal observer (nothing to wait for under reduced
@@ -34,6 +43,7 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import { columnsClass } from '@/lib/layout-variants';
 import { surfaceClass } from '@/lib/surfaces';
 import { galleryForm } from '@/lib/gallery-form';
+import { isNumberedRun } from '@/lib/numbered-heading';
 import { H2_DISPLAY } from '@/lib/heading-grammar';
 
 import type { SanityImageObject } from '@/lib/pageBuilder.types';
@@ -65,6 +75,18 @@ const colClass = columnsClass('gallerySection', columns);
 const form = galleryForm(pics);
 // The rooms stand five across at most; a sixth starts a second row.
 const doorCols = Math.min(pics.length, 5);
+const numbered = form === 'rooms' && isNumberedRun(heading, pics.length);
+const Rooms = numbered ? 'ol' : 'ul';
+// Numbered rooms' rules. Written as a string and set with set:html on an inline
+// <style>, so they ship only on a page that has a numbered run (rule 20: nothing
+// here counts against the site stylesheet).
+const NUMBERED_CSS = `
+.gg-rooms.is-numbered { display: block; border-top: 1px solid color-mix(in srgb, var(--color-gold) 35%, transparent); }
+.gg-rooms.is-numbered > li { display: grid; grid-template-columns: 2.25rem 96px minmax(0, 1fr); column-gap: clamp(14px, 3vw, 32px); align-items: center; padding: clamp(18px, 2.4vw, 28px) 0; border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 35%, transparent); }
+.gg-num { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem); line-height: 1; letter-spacing: 0.02em; font-variant-numeric: lining-nums; color: var(--color-gold); }
+.gg-rooms.is-numbered .gg-name { margin: 0; font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2.125rem); }
+@media (min-width: 768px) { .gg-rooms.is-numbered > li { grid-template-columns: 5rem 140px minmax(0, 1fr); } }
+`;
 ---
 
 {pics.length > 0 && form === 'rooms' && (
@@ -79,18 +101,27 @@ const doorCols = Math.min(pics.length, 5);
           {heading}
         </h2>
       )}
-      <ul
-        class="gg-rooms"
+      <Rooms
+        class:list={['gg-rooms', numbered && 'is-numbered']}
         style={`--n:${doorCols};--n-md:${Math.min(doorCols, 3)};--n-sm:${Math.min(doorCols, 2)}`}
         role="list"
       >
         {pics.map((img, i) => (
           <li>
+            {numbered && (
+              <span class="gg-num font-display" aria-hidden="true">
+                {i + 1}
+              </span>
+            )}
             <ArchFrame
               image={img}
               shape="door"
               width={640}
-              sizes="(min-width: 1121px) 240px, (min-width: 621px) 30vw, 45vw"
+              sizes={
+                numbered
+                  ? '(min-width: 768px) 140px, 96px'
+                  : '(min-width: 1121px) 240px, (min-width: 621px) 30vw, 45vw'
+              }
               alt={img.alt ?? ''}
               grade="warm"
               style={`transition-delay: ${(i % doorCols) * 90}ms`}
@@ -98,7 +129,8 @@ const doorCols = Math.min(pics.length, 5);
             <p class="gg-name font-display text-gold">{img.caption}</p>
           </li>
         ))}
-      </ul>
+      </Rooms>
+      {numbered && <style is:inline set:html={NUMBERED_CSS} />}
     </div>
   </section>
 )}

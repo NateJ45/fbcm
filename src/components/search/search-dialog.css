@@ -277,3 +277,49 @@
 html.ss-open {
   overflow: hidden;
 }
+
+/* ---- Before anything is typed: the flat destinations list (2026-12-06) -----
+   Hairline-ruled rows on paper, no fills, no shadow. search-dialog.ts sets
+   `hidden` on the block the moment a query exists. Each row is at least 44px
+   tall (a thumb-sized target) and the label is the whole link. */
+.ss-sug[hidden] {
+  display: none;
+}
+.ss-sug-h {
+  margin: 0 0 8px;
+  font-family: var(--font-ui);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-gold-ink);
+}
+.ss-sug-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hair-strong);
+}
+.ss-sug-row {
+  border-bottom: 1px solid var(--hair);
+}
+.ss-sug-row a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 0;
+  font-family: var(--font-body);
+  font-size: var(--text-item);
+  line-height: 1.25;
+  color: var(--color-indigo);
+  text-decoration: none;
+}
+.ss-sug-row a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 4px;
+}
+.ss-sug-row a:focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: -2px;
+}

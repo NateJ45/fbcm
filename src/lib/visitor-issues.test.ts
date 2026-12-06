@@ -11,9 +11,11 @@ import {
   fileLine,
   fileSizeLabel,
   isIssueList,
+  isPdfHref,
   issueRecord,
   issuesOf,
   latestIssue,
+  MONTHS,
   monthOf,
   unspace,
   yearGroups,
@@ -136,4 +138,27 @@ test('letter-spaced type is closed up, and a lone letter in a sentence is left a
   assert.equal(unspace('I T  L I K E  W O R K'), 'IT LIKE WORK');
   assert.equal(unspace('a Gen Z preaching conference'), 'a Gen Z preaching conference');
   assert.equal(unspace('Q: What is it? A: Grace.'), 'Q: What is it? A: Grace.');
+});
+
+test('a PDF is known by its path, not its query, case or fragment', () => {
+  assert.equal(isPdfHref('/files/de132347204944b39b114a243047446336c93c8a.pdf'), true);
+  assert.equal(isPdfHref('https://cdn.sanity.io/files/p/d/abc.PDF?dl=1#page=2'), true);
+  assert.equal(isPdfHref('/visitor/'), false);
+  assert.equal(isPdfHref('https://example.org/report.pdf.html'), false);
+  assert.equal(isPdfHref(''), false);
+  assert.equal(isPdfHref(null), false);
+});
+
+test('years run newest first and each year newest first, for the grid', () => {
+  const mk = (y: number, m: number) =>
+    asIssue({ title: MONTHS[m], year: y, fileUrl: `/files/${'a'.repeat(16)}${y}${m}.pdf` })!;
+  const groups = yearGroups([mk(2024, 2), mk(2026, 8), mk(2026, 2), mk(2025, 11)]);
+  assert.deepEqual(
+    groups.map((g) => [g.year, g.issues.map((i) => i.month)]),
+    [
+      [2026, [8, 2]],
+      [2025, [11]],
+      [2024, [2]],
+    ],
+  );
 });

@@ -4,8 +4,8 @@ import { test, expect, type Page } from './fixtures';
 // /blog as a plain register (2026-09-24, feat/blog-flat). Nathan took
 // "Worth coming back for" off /blog page 1, so page 1 is the register alone:
 // the newest posts first, each once, the same count as every later page. The
-// register and the archives draw each cover as a plain picture (PostRow's
-// frame="plain"); home's Church Blog band keeps its lancets.
+// register's rows are title, label and date (Register.astro, 2026-12-06); the
+// home band and a post's More from this series still draw PostRow's pictures.
 
 async function rowPosts(page: Page) {
   return page.locator('ol.rows > li').evaluateAll((lis) =>
@@ -45,17 +45,31 @@ test('/blog page 1 lists the posts newest first, each once, with no Worth band',
   expect(next.some((p) => hrefs.includes(p.href))).toBe(false);
 });
 
+// The register's rows (2026-12-06, ux/batch-b): a hairline-divided grid of title,
+// a small uppercase label (the passage, or the category) and the date. No picture
+// and no excerpt: the register is a list to scan.
 for (const route of ['/blog', '/blog/category/sermon-preview', '/blog/tag/advent']) {
-  test(`${route} draws covers as plain pictures, not arches`, async ({ page }) => {
+  test(`${route} draws title, label and date on hairline rows`, async ({ page }) => {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
-    const rows = page.locator('ol.rows > li');
+    const rows = page.locator('ol.rows > li.rr');
     expect(await rows.count()).toBeGreaterThan(0);
-    await expect(page.locator('ol.rows [data-arch]')).toHaveCount(0);
-    // Each cover keeps lazy loading and a srcset with sizes.
-    const img = rows.first().locator('figure img');
-    await expect(img).toHaveAttribute('loading', 'lazy');
-    await expect(img).toHaveAttribute('srcset', /\S/);
-    await expect(img).toHaveAttribute('sizes', /\S/);
+    await expect(page.locator('ol.rows figure, ol.rows [data-arch]')).toHaveCount(0);
+    const first = rows.first();
+    await expect(first.locator('[data-vt-title] a')).toHaveAttribute('href', /^\/post\//);
+    await expect(first.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+    // Desktop: the date sits to the right of the title; phone: under it.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const wide = await first.evaluate((li) => ({
+      t: li.querySelector('.rr-t')!.getBoundingClientRect(),
+      d: li.querySelector('.rr-d')!.getBoundingClientRect(),
+    }));
+    expect(wide.d.left).toBeGreaterThanOrEqual(wide.t.right - 1);
+    await page.setViewportSize({ width: 375, height: 800 });
+    const narrow = await first.evaluate((li) => ({
+      t: li.querySelector('.rr-t')!.getBoundingClientRect(),
+      d: li.querySelector('.rr-d')!.getBoundingClientRect(),
+    }));
+    expect(narrow.d.top).toBeGreaterThanOrEqual(narrow.t.bottom - 1);
   });
 }
 
