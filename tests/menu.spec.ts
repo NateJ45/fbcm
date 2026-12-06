@@ -150,8 +150,10 @@ test('Give waits on the bottom edge of the screen until it is reached', async ({
   // Unfold every group so the sheet is at its longest and certainly scrolls.
   const labels = dialog.locator('nav[aria-label="Primary mobile"] button[aria-expanded="false"]');
   while ((await labels.count()) > 0) await labels.first().click();
-  const give = dialog.locator('.menu-give a');
+  const give = dialog.locator('.menu-give a[data-menu-give]');
   await expect(give).toHaveCount(1);
+  // Plan a visit shares the pinned foot with Give (2026-12-06, UX Tier 1).
+  await expect(dialog.locator('.menu-give a[data-menu-visit]')).toHaveAttribute('href', '/visit/');
   const viewport = page.viewportSize()!;
   const box = (await give.boundingBox())!;
   // On screen at the top of the sheet, sitting on its bottom edge.

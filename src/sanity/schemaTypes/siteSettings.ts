@@ -415,7 +415,7 @@ export const siteSettings = defineType({
       type: 'array',
       group: 'navigation',
       description:
-        'Sort the phone menu into a few labelled groups, like "New here" and "Get in touch", each a short list of pages in big type. Leave empty for the built-in groups (New here, Get involved, This week, Reach us).',
+        'Sort the phone menu into a few labelled groups, like "New here" and "Get in touch", each a short list of pages in big type. Leave empty for the built-in groups (New here, Get involved, This week).',
       validation: (Rule) => Rule.max(6),
       of: [
         defineArrayMember({
