@@ -1,5 +1,7 @@
 # Change history
 
+_2026-12-06: UX pass, Tier 1 (Mobbin-benchmarked)._ Hero facts that are a way to reach the church act on a tap: a phone number dials, an email address writes, the church's street address opens the map (`src/lib/hero-fact-contact.ts`, derived from the value, rule 15, no schema change; kept apart from the in-page `heroFactLinks` so it never turns the facts into the index form). The phone menu loses its one-link "Reach us" group (Contact is already in the foot beside the phone number) and gains "Plan a visit" beside Give in the pinned foot, an `onDark` outline so Give stays the one gold fill. Every FAQ band carries "A question we have not answered? Ask the office" under its heading, a non-wrapping 44px link. Contact's "How can we help?" link-card row is a Studio draft, not published (PENDING 0e). Found on the way, not caused here: production already links `BaseLayout.*.css` instead of inlining it (the chunk is about 149.7 KB against the 147,456 B ceiling, rule 20).
+
 _2026-12-05: code-owner review proven on a non-owner PR._ Dependabot's #177 (touches `package.json` and the lockfile) got an automatic review request for Nathan and stayed `BLOCKED` with every check green, so the `main` ruleset's code-owner rule holds with 0 required approvals. PENDING 0d closed; no `pull_request_target` fallback needed.
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.
