@@ -27,9 +27,10 @@ export interface WayfindingFacts {
 const clean = (v?: string | null) => splitStega(v ?? '').cleaned.trim();
 
 /**
- * The phone menu, in four groups shaped from the header menu (every page it lists, nothing it
+ * The phone menu, in three groups shaped from the header menu (every page it lists, nothing it
  * does not). Give is left out: it is the sheet's own gold button, and the header button's page is
- * not listed twice.
+ * not listed twice. Contact is left out too (2026-12-06, UX Tier 1): a fourth group, "Reach us",
+ * opened onto that one link, which the sheet's foot already carries beside the phone number.
  */
 export const PHONE_MENU_GROUPS: RawPhoneMenuGroup[] = [
   {
@@ -58,10 +59,6 @@ export const PHONE_MENU_GROUPS: RawPhoneMenuGroup[] = [
       { label: "The Kid's Corner", href: '/kids-corner' },
       { label: "The Moose's Message", href: '/youth-news' },
     ],
-  },
-  {
-    title: 'Reach us',
-    links: [{ label: 'Contact', href: '/contact' }],
   },
 ];
 

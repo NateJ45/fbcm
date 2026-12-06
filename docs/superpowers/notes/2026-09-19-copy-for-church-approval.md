@@ -544,6 +544,14 @@ Sentences on the new site that did not exist on the Wix site, for the church to 
 - Google Search: "The church uses Google Search Console to see how this site appears in Google search results: which searches show it and how often it is chosen. Search Console works from Google's own search data. It sets nothing on your device and adds nothing to this site."
 - How to reach us: "Questions about this policy, or about anything on this site, can go to the church office. Email <the office email> or call <the office phone>." (from Site settings)
 
+## Questions, the menu and Contact (2026-12-06, UX pass)
+
+### New sentences
+
+- Every questions band (Visit, Ministries and any page with one), under its heading: "A question we have not answered? Ask the office", the link going to Contact.
+- Phone menu, every page: a "Plan a visit" button beside Give at the foot of the menu (the label is the home page button's own words).
+- Contact, a new row under the opening (saved as a draft in the Studio, published only once approved): the heading "How can we help?" and three cards titled with the page's own headings: "Send us a message" with "A question for the church office, by message." and "Write to us"; "Pastors’ Office Hours" with "Book a time to talk with one of our pastors." and "Book a time"; "Notify Us" with "Share news the church should know, so a pastor can follow up." and "Tell the church".
+
 ## Facts the church must confirm
 
 1. Nursery 104 / Family Room 105, or the reverse.

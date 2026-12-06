@@ -16,6 +16,10 @@ sequence).
 
 ## Waiting on a human
 
+### 0e. The church: approve the UX pass copy, then publish the Contact draft (2026-12-06)
+
+The UX pass (Tier 1) added three kinds of new words, listed under "Questions, the menu and Contact" in `docs/superpowers/notes/2026-09-19-copy-for-church-approval.md`: the "A question we have not answered? Ask the office" line under every questions band, "Plan a visit" in the phone menu's foot, and a "How can we help?" row on Contact. The Contact row is a **draft** of `page-contact` in the Studio (`drafts.page-contact`, block `contact-intent`, plus the anchor `pastors` on the pastors band so its card has a target), made 2026-12-06 from published revision `bqs25zjusDOk2gZEdgrPQt`; the published page is untouched. Once the church approves the three card sentences, publish the draft in the Studio (or edit the words first). To drop it, discard the draft. If anyone else edits Contact meanwhile, their edit lands in the same draft.
+
 ### 0c. Nathan: two workflow secrets are unset, `API_BIBLE_KEY` and `LOCKFILE_REPAIR_TOKEN` (found 2026-12-05)
 
 `deploy.yml` references `API_BIBLE_KEY`, which is not set. `dependabot-lockfile.yml` reads `LOCKFILE_REPAIR_TOKEN` as a **Dependabot** secret (card 232), not set on any family repo yet, so repair pushes still wait for a manual approve. Set them only if those features are wanted. (The same pass found `SANITY_API_WRITE_TOKEN` unset, so scheduled publishing had been skipping; it was set on 2026-12-05 and a manual `publish-due` run reached the publish step.)
