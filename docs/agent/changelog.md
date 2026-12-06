@@ -1,5 +1,9 @@
 # Change history
 
+_2026-12-06: the site stylesheet inlines again (`perf/inline-css-ceiling`, rule 20)._
+
+The BaseLayout CSS chunk had grown to 149,122 B, over the 147,456 B per-chunk ceiling, so every public page (384 in a snapshot build) fell back to a render-blocking `<link rel="stylesheet">`. Nothing warned: the build passes and no test reads it. The goals band, pledge, pastor's letter, link-card, gallery and document-list rules (about 17 KB of source, each used by exactly one section component) moved out of `src/styles/globals.css` into `<style is:global>` blocks in their own components, so Astro ships them only on the pages that render them. BaseLayout is now about 136.8 KB (the /404 page inlines 139,245 B in all) and the ceiling is unchanged (the Studio's sheet is 175,547 B). `theme-tokens.test.ts` reads the nave scrim percentage from `GoalsBand.astro` now. Parity against a fresh `main` capture differs only by the removed `<link>` and the inlined `<style>` byte count.
+
 _2026-12-05: code-owner review proven on a non-owner PR._ Dependabot's #177 (touches `package.json` and the lockfile) got an automatic review request for Nathan and stayed `BLOCKED` with every check green, so the `main` ruleset's code-owner rule holds with 0 required approvals. PENDING 0d closed; no `pull_request_target` fallback needed.
 
 > Running change log, moved out of CLAUDE.md so it does not load on every task.

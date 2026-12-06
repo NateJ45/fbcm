@@ -312,3 +312,60 @@ const hrefFor = (card: ProjectedLinkCard): string => resolveCtaHref(card.cta ?? 
     </div>
   </section>
 )}
+
+<style is:global>
+  /* Moved out of globals.css (2026-12-06, rule 20): a component's CSS ships only on the pages that render it, which keeps the shared BaseLayout sheet under the inline ceiling. */
+  /* Link cards as arched doors (LinkCards.astro, every card pictured). */
+
+  .lc-doors {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 28px);
+  }
+
+  .lc-door {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+  }
+
+  .lc-door figure {
+    --arch-ratio: 100 / 92;
+  }
+
+  .lc-door .arch {
+    background: var(--color-band-deep);
+  }
+
+  .lc-door:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 6px;
+  }
+
+  .lc-door .arch-mould {
+    display: none;
+  }
+
+  .lc-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px 22px 30px;
+  }
+
+  @media (max-width: 1120px) {
+    .lc-doors {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .lc-doors {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lc-door figure {
+      --arch-ratio: 100 / 70;
+    }
+  }
+</style>

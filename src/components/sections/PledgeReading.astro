@@ -138,3 +138,131 @@ const QF =
     </div>
   </div>
 </section>
+
+<style is:global>
+  /* Moved out of globals.css (2026-12-06, rule 20): a component's CSS ships only on the pages that render it, which keeps the shared BaseLayout sheet under the inline ceiling. */
+  /* The pledge: a responsive reading. NOT on the shared split above (tried
+     2026-10-13): at 7fr the liturgy lines wrap and the door stops short of the
+     reading, so it keeps its own 3.5fr/8.5fr. */
+
+  .pl-grid {
+    display: grid;
+    gap: clamp(40px, 6vw, 100px);
+  }
+
+  .pl-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pl-door {
+    max-width: 360px;
+    margin-top: 40px;
+  }
+
+  .pl-rubric {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 34px;
+    font-size: 20px;
+  }
+
+  .pl-rubric svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    translate: 0 2px;
+  }
+
+  .pl-rd {
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr) 8.4em;
+    column-gap: clamp(14px, 2vw, 28px);
+    align-items: baseline;
+    padding: 26px 0;
+    border-top: 1px solid var(--hair);
+  }
+
+  .pl-rd p {
+    font-size: clamp(25px, 2.4vw, 35px);
+    line-height: 1.2;
+  }
+
+  .pl-open {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .pl-open p {
+    font-size: clamp(32px, 3.4vw, 50px);
+    line-height: 1.1;
+  }
+
+  .pl-who {
+    font-size: 19px;
+    letter-spacing: 0.06em;
+  }
+
+  .pl-turn {
+    display: block;
+    padding-left: 1.3em;
+  }
+
+  .pl-ref {
+    font-size: 17px;
+    line-height: 1.35;
+    text-align: right;
+  }
+
+  .pl-after {
+    margin: clamp(40px, 5vw, 72px) 0 0 calc(3em + clamp(14px, 2vw, 28px));
+    max-width: 33em;
+    font-size: 19.5px;
+    line-height: 1.6;
+  }
+
+  .pl-sep {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: 22px;
+    margin-bottom: 30px;
+  }
+
+  @media (min-width: 901px) {
+    .pl-grid {
+      grid-template-columns: minmax(0, 3.5fr) minmax(0, 8.5fr);
+    }
+    .pl-door {
+      flex: 1;
+      max-width: none;
+      min-height: 320px;
+      max-height: 820px;
+    }
+    .pl-door .arch {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .pl-rd {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 8px;
+      padding: 22px 0;
+    }
+    .pl-who {
+      font-size: 16px;
+    }
+    .pl-ref {
+      text-align: left;
+    }
+    .pl-turn {
+      padding-left: 0.9em;
+    }
+    .pl-after {
+      margin-left: 0;
+    }
+  }
+</style>

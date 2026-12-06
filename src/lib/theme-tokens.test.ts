@@ -388,8 +388,19 @@ const IDENTITY_TOKENS = [
 const NAVE_SCRIM_ALPHA = 0.8;
 
 test('the nave scrim reads over a pure white photograph', (t) => {
-  const pct = css.match(/--gn-scrim: color-mix\(in srgb, var\(--color-band-deep\) (\d+)%/);
-  assert.ok(pct, 'globals.css .gn-cap no longer mixes --color-band-deep into --gn-scrim');
+  // The goals CSS moved into GoalsBand.astro's own <style> on 2026-12-06 (rule 20).
+  const goalsCss = readFileSync(
+    resolve(
+      dirname(fileURLToPath(import.meta.url)),
+      '..',
+      'components',
+      'sections',
+      'GoalsBand.astro',
+    ),
+    'utf8',
+  );
+  const pct = goalsCss.match(/--gn-scrim: color-mix\(in srgb, var\(--color-band-deep\) (\d+)%/);
+  assert.ok(pct, 'GoalsBand.astro .gn-cap no longer mixes --color-band-deep into --gn-scrim');
   assert.equal(Number(pct[1]) / 100, NAVE_SCRIM_ALPHA, 'the scrim percentage moved; re-measure');
   const ground = rgbToHex(
     flatten(hexToRgb(token('color-band-deep')), NAVE_SCRIM_ALPHA, hexToRgb('#ffffff')),

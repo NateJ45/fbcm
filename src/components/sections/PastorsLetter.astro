@@ -91,3 +91,94 @@ const letter = (body ?? []) as PortableTextBlock[];
     </article>
   </div>
 </section>
+
+<style is:global>
+  /* Moved out of globals.css (2026-12-06, rule 20): a component's CSS ships only on the pages that render it, which keeps the shared BaseLayout sheet under the inline ceiling. */
+  /* The letter. Columns: the shared split above, the portrait in the narrow
+     track (5fr/7fr from 901px until 2026-10-13; now from lg, stacked below). */
+
+  .lt-grid {
+    row-gap: clamp(40px, 6vw, 110px);
+    align-items: start;
+  }
+
+  .lt-portrait {
+    margin-inline: 8%;
+  }
+
+  .lt-sheet {
+    max-width: 66ch;
+  }
+
+  .lt-body {
+    font-size: 21px;
+    line-height: 1.66;
+  }
+
+  .lt-body > * + * {
+    margin-top: 1em;
+  }
+
+  .lt-body > p:first-child {
+    font-size: 24px;
+    line-height: 1.52;
+    color: var(--color-brown-ink);
+  }
+
+  .lt-body > p:first-child::first-letter {
+    float: left;
+    padding: 0.05em 0.1em 0 0;
+    font-family: var(--font-display);
+    font-size: 3.5em;
+    line-height: 0.8;
+    color: var(--color-gold-ink);
+  }
+
+  .lt-body blockquote {
+    margin-block: 1.3em;
+    font-size: clamp(28px, 2.6vw, 36px);
+    font-style: italic;
+    line-height: 1.25;
+    color: var(--color-brown-ink);
+  }
+
+  .lt-sign {
+    display: inline-block;
+    margin-top: 44px;
+  }
+
+  .lt-names {
+    font-size: clamp(46px, 4.6vw, 66px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    transform: rotate(-4deg);
+    transform-origin: left bottom;
+  }
+
+  .lt-sign svg {
+    display: block;
+    width: clamp(240px, 24vw, 340px);
+    margin: -2px 0 0 -6px;
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  @media (min-width: 901px) {
+    .lt-portrait {
+      position: sticky;
+      top: calc(var(--header-offset) + 2rem);
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .lt-body {
+      font-size: 19px;
+    }
+    .lt-body > p:first-child {
+      font-size: 21px;
+    }
+  }
+</style>
