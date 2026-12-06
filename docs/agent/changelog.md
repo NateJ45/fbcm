@@ -1,5 +1,9 @@
 # Change history
 
+_2026-12-06: the site stylesheet inlines again (`perf/inline-css-ceiling`, rule 20)._
+
+The BaseLayout CSS chunk had grown to 149,122 B, over the 147,456 B per-chunk ceiling, so every public page (384 in a snapshot build) fell back to a render-blocking `<link rel="stylesheet">`. Nothing warned: the build passes and no test reads it. The goals band, pledge, pastor's letter, link-card, gallery and document-list rules (about 17 KB of source, each used by exactly one section component) moved out of `src/styles/globals.css` into `<style is:global>` blocks in their own components, so Astro ships them only on the pages that render them. BaseLayout is now about 136.8 KB (the /404 page inlines 139,245 B in all) and the ceiling is unchanged (the Studio's sheet is 175,547 B). `theme-tokens.test.ts` reads the nave scrim percentage from `GoalsBand.astro` now. Parity against a fresh `main` capture differs only by the removed `<link>` and the inlined `<style>` byte count.
+
 _2026-12-06: the overlay header scrim holds through the bar (`fix/live-now-contrast`)._
 
 The e2e contrast spec failed on `main` on Sundays: the header's "Live now" label measured 4.36:1 (needs 4.5) over the Beliefs photo, because the gold dot shown during the service window pushes the label onto the bright cloud where the scrim had faded to about 0.62. The scrim gradient gets a 0.74 stop at 40%, so it stays dark through the whole bar and still fades out at 1.9x the header height.

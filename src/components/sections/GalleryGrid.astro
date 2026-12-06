@@ -172,3 +172,45 @@ const NUMBERED_CSS = `
     </div>
   </section>
 )}
+
+<style is:global>
+  /* Moved out of globals.css (2026-12-06, rule 20): a component's CSS ships only on the pages that render it, which keeps the shared BaseLayout sheet under the inline ceiling. */
+  /* The rooms (GalleryGrid.astro, every photo named): a row of door arches on
+     the indigo-dark band, each place's name under it. Five across at most. */
+
+  .gg-rooms {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: clamp(36px, 4vw, 56px) clamp(18px, 2.4vw, 36px);
+  }
+
+  .gg-name {
+    margin: 22px 0 0;
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.12;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+
+  /* The arcade (every photo unnamed): lancets, every other one a step lower. */
+
+  .gg-arcade {
+    gap: clamp(28px, 4vw, 56px) clamp(14px, 2.4vw, 40px);
+  }
+
+  .gg-arcade > li:nth-child(even) {
+    margin-top: clamp(28px, 5vw, 72px);
+  }
+
+  @media (max-width: 1120px) {
+    .gg-rooms {
+      grid-template-columns: repeat(var(--n-md), minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .gg-rooms {
+      grid-template-columns: repeat(var(--n-sm), minmax(0, 1fr));
+    }
+  }
+</style>

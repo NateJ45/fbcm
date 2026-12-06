@@ -243,3 +243,14 @@ const ACTION_LINK =
     }
   }
 </style>
+
+<style is:global>
+  /* Moved out of globals.css (2026-12-06, rule 20): a component's CSS ships only on the pages that render it, which keeps the shared BaseLayout sheet under the inline ceiling. */
+  /* The register (five or more): each year's titles in a run of columns. */
+
+  .dl-run {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 18px clamp(20px, 2.5vw, 40px);
+  }
+</style>
