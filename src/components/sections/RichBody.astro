@@ -19,6 +19,8 @@ import { toPt, blockText } from '@/lib/span-split';
 import type { PtBlock } from '@/lib/span-split';
 import BeliefGlyph from '@/components/church/BeliefGlyph.astro';
 import { beliefGlyphFor } from '@/lib/belief-glyphs';
+import CtaLink from '@/components/CtaLink.astro';
+import { isOnlineHead, linkOnlyParagraph } from '@/lib/give-ways';
 
 interface Props {
   pieces: RichPiece[];
@@ -27,8 +29,23 @@ interface Props {
    *  known subheadings then gets its small line glyph (src/lib/belief-glyphs.ts).
    *  False everywhere else, so every other band renders exactly as before. */
   glyphs?: boolean;
+  /** True only inside /give's "Three ways to give" band (RichTextSection
+   *  decides, from the band heading; src/lib/give-ways.ts). Its first group,
+   *  Online, is then drawn as the primary row: full width, the page's one gold
+   *  button, marked as leaving the site. False everywhere else. */
+  ways?: boolean;
 }
-const { pieces, glyphs = false } = Astro.props as Props;
+const { pieces, glyphs = false, ways = false } = Astro.props as Props;
+/** Is this columns piece the give band with Online first? */
+const isWays = (x: { groups: { head: PtBlock }[] }): boolean =>
+  ways && x.groups.length > 1 && isOnlineHead(blockText(x.groups[0].head));
+/** A link-only paragraph becomes the gold button's cta; any other paragraph null. */
+const waysCta = (b: PtBlock) => {
+  const l = linkOnlyParagraph(b);
+  return l
+    ? { label: l.label, linkType: 'external' as const, externalUrl: l.href, openInNewTab: true }
+    : null;
+};
 /** The glyph for a subheading block, or null (always null outside the band). */
 const glyphOf = (head: PtBlock) => (glyphs ? beliefGlyphFor(blockText(head)) : null);
 ---
@@ -179,9 +196,16 @@ const glyphOf = (head: PtBlock) => (glyphs ? beliefGlyphFor(blockText(head)) : n
       <Astro.self pieces={x.pieces} glyphs={glyphs} />
     </>
   ) : x.kind === 'columns' ? (
-    <div class:list={['rt-sub rt-cols rt-v', `n${x.across}`, x.flush && 'is-flush']}>
-      {x.groups.map((g) => (
-        <div class:list={['rt-col', g.big && 'is-big']}>
+    <div
+      class:list={[
+        'rt-sub rt-cols rt-v',
+        `n${x.across}`,
+        x.flush && 'is-flush',
+        isWays(x) && 'is-ways',
+      ]}
+    >
+      {x.groups.map((g, gi) => (
+        <div class:list={['rt-col', g.big && 'is-big', isWays(x) && gi === 0 && 'is-primary']}>
           {x.level === 'h3' ? (
             <h3 class:list={['rt-h3', glyphOf(g.head) && 'rt-hg']}>
               {glyphOf(g.head) ? (
@@ -201,7 +225,28 @@ const glyphOf = (head: PtBlock) => (glyphs ? beliefGlyphFor(blockText(head)) : n
               <PortableText value={toPt(g.head)} variant="bare" />
             </h4>
           )}
-          <Astro.self pieces={g.pieces} glyphs={glyphs} />
+          {isWays(x) && gi === 0 ? (
+            g.pieces.map((pc) =>
+              pc.kind === 'measure' ? (
+                <div class="rt-measure rt-v">
+                  {pc.paras.map((q) =>
+                    waysCta(q.block) ? (
+                      <div class="rt-ways-act">
+                        <CtaLink cta={waysCta(q.block)} variant="gold" />
+                        <span class="rt-ways-note font-ui text-ui">Opens in a new tab</span>
+                      </div>
+                    ) : (
+                      <PortableText value={toPt(q.block)} variant="bare" />
+                    ),
+                  )}
+                </div>
+              ) : (
+                <Astro.self pieces={[pc]} glyphs={glyphs} />
+              ),
+            )
+          ) : (
+            <Astro.self pieces={g.pieces} glyphs={glyphs} />
+          )}
         </div>
       ))}
     </div>

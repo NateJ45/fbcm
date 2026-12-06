@@ -65,9 +65,9 @@
 //      same day the rows went one type step smaller with less padding, and
 //      Give became sticky to the bottom of the sheet (see the button below).
 //   4b. PHONE MENU GROUPS (2026-10-27, starter card 191). Header.astro passes
-//      Site settings' phone menu groups, else the church's four built-in ones
-//      (src/data/wayfinding-defaults.ts: New here, Get involved, This week,
-//      Reach us), as dropdown items with `grouped` set. Each draws as the
+//      Site settings' phone menu groups, else the church's three built-in ones
+//      (src/data/wayfinding-defaults.ts: New here, Get involved, This week;
+//      Contact lives in the foot, 2026-12-06), as dropdown items with `grouped` set. Each draws as the
 //      folding group above, with its name as an h2 around the button (the
 //      accordion pattern), so a screen reader can jump group to group. The
 //      group holding the current page starts open; on a page in none of them
@@ -624,14 +624,28 @@ export default function MobileNav({
                 Give. The wrapper's indigo fade keeps rows scrolling under it
                 from showing through around the button, and its bottom padding
                 clears the iPhone's home bar. */}
+              {/* PLAN A VISIT beside Give (2026-12-06, UX Tier 1). The
+                newcomer's first action sat three taps deep (New here, then
+                Visit); it now shares the pinned foot with Give, where the
+                thumb already is. Outline on the dark sheet, the button family's
+                `onDark` outline, so Give stays the one gold fill. */}
               {cta.show && (
-                <div className="menu-give sticky bottom-0 z-10 -mx-gutter mt-3 px-gutter pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                <div className="menu-give sticky bottom-0 z-10 -mx-gutter mt-3 grid grid-cols-2 gap-3 px-gutter pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                  <a
+                    href="/visit/"
+                    onClick={close}
+                    data-menu-visit
+                    className="relative flex min-h-[44px] items-center justify-center rounded-sm border border-bg/70 px-[1em] py-[1.05em] text-center font-ui text-ui font-semibold text-bg transition-colors duration-[440ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-bg hover:bg-bg/10"
+                  >
+                    Plan a visit
+                  </a>
                   <a
                     href={cta.href}
                     target={ctaIsExternal ? '_blank' : undefined}
                     rel={ctaIsExternal ? 'noopener noreferrer' : undefined}
                     onClick={close}
-                    className="relative block rounded-sm bg-gold px-[1.6em] py-[1.05em] text-center font-ui text-ui font-semibold text-indigo-field shadow-[inset_0_0_0_3px_var(--color-gold),inset_0_0_0_4px_var(--color-indigo-field)]"
+                    data-menu-give
+                    className="relative flex min-h-[44px] items-center justify-center rounded-sm bg-gold px-[1em] py-[1.05em] text-center font-ui text-ui font-semibold text-indigo-field shadow-[inset_0_0_0_3px_var(--color-gold),inset_0_0_0_4px_var(--color-indigo-field)]"
                   >
                     {cta.label}
                   </a>
