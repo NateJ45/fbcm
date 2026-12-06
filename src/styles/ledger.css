@@ -501,3 +501,53 @@
     width: 40px;
   }
 }
+
+/* STEPS (2026-12-06): "How to reserve the church" on /wedding. A short list in a
+   band whose heading says so (steps-band.ts) is drawn as numbered columns: the
+   numeral in the display face (Castoro Titling) in the band's accent (gold-ink on
+   paper, remapped per ground like every .rt-band accent), a hairline above each
+   column, the matching document link under the step. One column on a phone. */
+.rt-steps {
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 3vw, 40px) clamp(20px, 2.5vw, 40px);
+  list-style: none;
+  padding: 0;
+  counter-reset: rt-step;
+}
+@media (min-width: 768px) {
+  .rt-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.rt-step {
+  counter-increment: rt-step;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair-strong);
+}
+.rt-step::before {
+  content: counter(rt-step);
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: 1;
+  color: var(--color-gold-ink);
+  font-variant-numeric: lining-nums;
+}
+.rt-step-t {
+  display: block;
+  font-size: var(--text-item);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.rt-step-doc {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: underline;
+  text-decoration-color: var(--rt-accent, var(--color-gold));
+  text-underline-offset: 0.2em;
+}

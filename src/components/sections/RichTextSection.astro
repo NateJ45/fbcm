@@ -37,6 +37,9 @@ import PortableText from '@/components/PortableText';
 import { toPt } from '@/lib/span-split';
 import type { RichGround } from '@/lib/rich-ground';
 import { isBasicBeliefsBand } from '@/lib/belief-glyphs';
+// 2026-12-06: "How to reserve the church" on /wedding is drawn as numbered
+// columns, each step carrying the page's matching document (steps-band.ts).
+import { isStepsBand } from '@/lib/steps-band';
 
 interface Props {
   eyebrow?: string;
@@ -49,6 +52,8 @@ interface Props {
   surface?: 'background' | 'muted';
   /** Derived by rich-ground.ts; 'paper' draws the cadence surface. */
   ground?: RichGround;
+  /** The page's listed documents (SectionRenderer), for a steps band's links. */
+  docs?: { title?: string | null; fileUrl?: string | null; url?: string | null }[];
   headingId: string;
 }
 
@@ -60,6 +65,7 @@ const {
   body,
   surface = 'background',
   ground = 'paper',
+  docs = [],
   headingId,
 } = Astro.props as Props;
 
@@ -71,6 +77,7 @@ const measure = layout.pieces[0];
 // small line glyph beside each of its six subheadings (src/lib/belief-glyphs.ts).
 // Scoped on the band's own heading, stega-clean; every other band gets false.
 const glyphs = isBasicBeliefsBand(heading);
+const steps = isStepsBand(heading);
 ---
 
 <section
@@ -119,7 +126,7 @@ const glyphs = isBasicBeliefsBand(heading);
             />
           </div>
         )}
-        <RichBody pieces={layout.pieces} glyphs={glyphs} />
+        <RichBody pieces={layout.pieces} glyphs={glyphs} {steps} stepDocs={docs} />
       </div>
     )}
   </div>

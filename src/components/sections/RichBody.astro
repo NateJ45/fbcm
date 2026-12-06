@@ -19,6 +19,8 @@ import { toPt, blockText } from '@/lib/span-split';
 import type { PtBlock } from '@/lib/span-split';
 import BeliefGlyph from '@/components/church/BeliefGlyph.astro';
 import { beliefGlyphFor } from '@/lib/belief-glyphs';
+import { matchStepDocs, STEPS_MAX, STEPS_MIN, type StepDoc } from '@/lib/steps-band';
+import { docAction } from '@/lib/document-doors';
 
 interface Props {
   pieces: RichPiece[];
@@ -27,8 +29,16 @@ interface Props {
    *  known subheadings then gets its small line glyph (src/lib/belief-glyphs.ts).
    *  False everywhere else, so every other band renders exactly as before. */
   glyphs?: boolean;
+  /** True only in /wedding's "How to reserve the church" band (RichTextSection
+   *  decides from the heading): a short plain list is then drawn as numbered
+   *  columns, each step with its matching document from `stepDocs`. */
+  steps?: boolean;
+  stepDocs?: StepDoc[];
 }
-const { pieces, glyphs = false } = Astro.props as Props;
+const { pieces, glyphs = false, steps = false, stepDocs = [] } = Astro.props as Props;
+/** A plain list of 2 to 4 short items in a steps band: drawn as columns. */
+const isSteps = (x: { items: PtBlock[] }) =>
+  steps && x.items.length >= STEPS_MIN && x.items.length <= STEPS_MAX;
 /** The glyph for a subheading block, or null (always null outside the band). */
 const glyphOf = (head: PtBlock) => (glyphs ? beliefGlyphFor(blockText(head)) : null);
 ---
@@ -120,6 +130,32 @@ const glyphOf = (head: PtBlock) => (glyphs ? beliefGlyphFor(blockText(head)) : n
         </li>
       ))}
     </ul>
+  ) : x.kind === 'plain' && isSteps(x) ? (
+    <ol class="rt-sub rt-steps rt-v">
+      {matchStepDocs(x.items.map(blockText), stepDocs).map((doc, i) => {
+        const action = doc ? docAction(doc) : null;
+        return (
+          <li class="rt-step">
+            <span class="rt-step-t">
+              <PortableText value={toPt(x.items[i])} variant="bare" />
+            </span>
+            {doc && action && (
+              <a
+                class="rt-step-doc hit-44 relative"
+                href={action.href}
+                download={action.kind === 'file' ? '' : undefined}
+                target={action.kind === 'link' ? '_blank' : undefined}
+                rel={action.kind === 'link' ? 'noopener noreferrer' : undefined}
+              >
+                {action.label}
+                <span class="sr-only"> {doc.title}</span>
+                <span aria-hidden="true"> &#8594;</span>
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ol>
   ) : x.kind === 'plain' && x.ordered ? (
     <ol class="rt-sub rt-ledger rt-v is-ol">
       {x.items.map((it) => (

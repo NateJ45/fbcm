@@ -173,7 +173,17 @@ const directionsCta = directionsUrl
       openInNewTab: true,
     }
   : null;
-const hasCta = !!cta?.label;
+// A button that only repeats the band's own heading ("What to expect" under the
+// "What to Expect" heading) says nothing the heading has not (2026-12-06): it is
+// hidden here, in code, and the directions link takes its place as the button.
+// Both strings are read stega-cleaned (Presentation's click-to-edit payload would
+// otherwise make them differ), and case is ignored.
+const plain = (s: string | null | undefined) =>
+  splitStega(s ?? '')
+    .cleaned.trim()
+    .toLowerCase();
+const ctaRepeatsHeading = !!cta?.label && plain(cta.label) === plain(heading);
+const hasCta = !!cta?.label && !ctaRepeatsHeading;
 const stickyPicture = hasPicture && validNotes.length === 0;
 
 // ── The doors path (2026-09-24, the Visit identity pass) ──────────────────
