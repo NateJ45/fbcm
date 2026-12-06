@@ -66,6 +66,7 @@ import { watchLiveHref } from '@/lib/live-service';
 import { socialLinksOf, socialLinkLabel } from '@/lib/social-links';
 import { urlFor } from '@/lib/sanity';
 import { publicPath } from '@/lib/page-path';
+import { navDescription } from '@/lib/nav-description';
 
 // SVG logos are passed through Astro's image pipeline for cache-busted URLs.
 // SVGs are resolution-independent so no 1x/2x variants are needed — one URL
@@ -363,7 +364,7 @@ function isGroupActive(items: { href: string }[]) {
               {/* Menu panel. Absolutely positioned under the summary so it
                   doesn't shift layout. A hairline and a flat surface, no
                   shadow: this pass draws depth with rules, not drop shadows. */}
-              <div class="site-nav__menu absolute top-full left-0 z-50 mt-2 min-w-[200px] rounded-sm border border-hair bg-background p-1 text-popover-foreground">
+              <div class="site-nav__menu absolute top-full left-0 z-50 mt-2 min-w-[260px] rounded-sm border border-hair bg-background p-1 text-popover-foreground">
                 {item.items.map((sub) => (
                   <a
                     href={withTrailingSlash(sub.href)}
@@ -375,6 +376,11 @@ function isGroupActive(items: { href: string }[]) {
                     aria-current={isActive(sub.href) ? 'page' : undefined}
                   >
                     {sub.label}
+                    {navDescription(sub.href) && (
+                      <span class="site-nav__desc mt-0.5 block font-body text-[length:var(--text-ui)] leading-snug font-normal text-muted-foreground italic">
+                        {navDescription(sub.href)}
+                      </span>
+                    )}
                   </a>
                 ))}
               </div>
@@ -495,6 +501,14 @@ function isGroupActive(items: { href: string }[]) {
   }
   .site-nav__group[open] > .site-nav__menu {
     display: block;
+  }
+
+  /* The one-line description under a dropdown link (2026-12-06, from
+     src/data/nav-descriptions.ts): muted ink on the paper panel, and the
+     link's own ink on the hover and focus wash so the pair keeps its contrast. */
+  .site-nav__menu a:hover .site-nav__desc,
+  .site-nav__menu a:focus-visible .site-nav__desc {
+    color: inherit;
   }
 </style>
 

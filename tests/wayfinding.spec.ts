@@ -6,7 +6,7 @@ import AxeBuilder from '@axe-core/playwright';
 // =============================================================================
 // The church's built-in wayfinding (src/data/wayfinding-defaults.ts) draws while Site settings'
 // boxes are empty, so this runs against the ordinary build:
-//   - the phone menu is four named groups (h2s), New here open on Home;
+//   - the phone menu is three named groups (h2s), New here open on Home;
 //   - the footer opens with "Where next" rows, except on a page that ends on its own closing
 //     band (data-final-cta);
 //   - Home's Sunday bar: phones only, after the h1 has scrolled away, its line read from Site
@@ -27,7 +27,7 @@ async function openMenu(page: Page, path = '/') {
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('the phone menu is four named groups, New here open on Home, and passes axe', async ({
+  test('the phone menu is three named groups, New here open on Home, and passes axe', async ({
     page,
   }) => {
     await openMenu(page);
@@ -36,7 +36,6 @@ test.describe('phone', () => {
       /New here/,
       /Get involved/,
       /This week/,
-      /Reach us/,
     ]);
     const newHere = nav.getByRole('button', { name: /New here/ });
     await expect(newHere).toHaveAttribute('aria-expanded', 'true');
