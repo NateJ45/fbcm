@@ -1170,13 +1170,23 @@ html:has(:focus-visible) {
    2026-10-19: strengthened from 0.62 to 0.84 at the top. The church switched the
    Beliefs hero to a full-bleed stained-glass photo, brighter at the right than
    the tower photograph, and the nav links measured 2.87:1 to 3.92:1 there;
-   at 0.84 the whole contrast spec passes again. */
+   at 0.84 the whole contrast spec passes again.
+   2026-12-06: a mid stop at 0.74 (40%). The Sunday "Live now" state shows the
+   gold dot, which pushes the label right, onto the bright cloud of the Beliefs
+   photo, and it measured 4.36:1 (the plain gradient had faded to about 0.62 by
+   the label's row). The extra stop keeps the scrim at 0.74 or more through the
+   whole bar and still fades to nothing at 1.9x the header height. */
 .site-header[data-overlay]:not([data-scrolled])::before {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
   height: calc(var(--header-h, 88px) * 1.9);
-  background: linear-gradient(to bottom, rgba(20, 18, 27, 0.84), rgba(20, 18, 27, 0));
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 18, 27, 0.84),
+    rgba(20, 18, 27, 0.74) 40%,
+    rgba(20, 18, 27, 0)
+  );
   pointer-events: none;
   z-index: -1;
 }
