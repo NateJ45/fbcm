@@ -61,6 +61,7 @@ import {
   type BodyNode,
 } from '@/lib/post-body';
 import type { PostFoot } from '@/lib/post-foot';
+import { pagerFor } from '@/lib/post-pager';
 import { linkValues, isYouTubeUrl } from '@/lib/church-links';
 import { youtubeChannelId } from '@/lib/live-status';
 import { channelVideos } from '@/lib/sermon-feed';
@@ -127,6 +128,8 @@ const scripture = Object.values(SCRIPTURE_FILES)[0] ?? null;
 // ---- Derived -----------------------------------------------------------------
 const rawBody = (entry.body ?? []) as unknown as BodyNode[];
 const isPreview = entryIsSermonPreview(entry as unknown as BlogEntry);
+// The row under the prose: previous, All posts, next (2026-12-06, src/lib/post-pager.ts).
+const pager = pagerFor(doors, isPreview);
 const primaryCategory = (entry.categories ?? [])[0] as
   { title?: string | null; slug?: { current?: string | null } | null } | undefined;
 
@@ -515,6 +518,37 @@ const PRINT_SCRIPT = `
     </div>
   </div>
 </article>
+
+{/* ------- 3b. Previous / All posts / Next (2026-12-06, UX batch A1) --------
+      One hairline row under the prose, before the closing bands, so a reader
+      who has finished can go on without scrolling to the foot. The two
+      neighbours are the build-time doors (post-neighbours.ts), by publish date.
+      Labels in the UI face, titles in the body face, every link 44px or more. */}
+<nav class="p2-pager" aria-label="More posts" data-pagefind-ignore>
+  <div class="mx-auto max-w-content px-gutter">
+    <div class="p2-pager-row">
+      {pager.prev ? (
+        <a class="p2-pager-a is-prev" href={pager.prev.href} rel="prev">
+          <span class="p2-pager-l font-ui text-ui">&larr; {pager.prev.label}</span>
+          <span class="p2-pager-t">{pager.prev.title}</span>
+        </a>
+      ) : (
+        <span class="p2-pager-gap" aria-hidden="true" />
+      )}
+      <a class="p2-pager-a is-all" href="/blog/">
+        <span class="p2-pager-l font-ui text-ui">All posts</span>
+      </a>
+      {pager.next ? (
+        <a class="p2-pager-a is-next" href={pager.next.href} rel="next">
+          <span class="p2-pager-l font-ui text-ui">{pager.next.label} &rarr;</span>
+          <span class="p2-pager-t">{pager.next.title}</span>
+        </a>
+      ) : (
+        <span class="p2-pager-gap" aria-hidden="true" />
+      )}
+    </div>
+  </div>
+</nav>
 
 {/* On paper only (display: none on screen, so no reader and no screen
       reader meets it twice): where this bulletin came from. */}
@@ -933,6 +967,84 @@ const PRINT_SCRIPT = `
   .p2-doors a:focus-visible {
     outline: 2px solid var(--color-band-ink);
     outline-offset: 4px;
+  }
+
+  /* ---- Previous / All posts / Next (2026-12-06) ----------------------------
+     A ruled row on paper: a hairline above and below, the older post at the
+     left edge, "All posts" in the middle, the newer post at the right edge.
+     No fill, no shadow. Under 640px the three stack as rows with hairlines
+     between. gold-ink for the small labels (gold is never text on paper). */
+  .p2-pager-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: clamp(16px, 2.5vw, 40px);
+    align-items: stretch;
+    margin-top: clamp(48px, 6vw, 80px);
+    margin-bottom: clamp(32px, 4vw, 56px);
+    border-top: 1px solid var(--color-hair-strong);
+    border-bottom: 1px solid var(--color-hair);
+  }
+  .p2-pager-a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 44px;
+    padding-block: 18px;
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+  .p2-pager-a.is-next {
+    text-align: right;
+  }
+  .p2-pager-a.is-all {
+    align-items: center;
+  }
+  .p2-pager-l {
+    font-weight: 600;
+    color: var(--color-gold-ink);
+  }
+  .p2-pager-t {
+    font-family: var(--font-body);
+    font-size: var(--text-item);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .p2-pager-a:hover .p2-pager-t,
+  .p2-pager-a:focus-visible .p2-pager-t,
+  .p2-pager-a.is-all:hover .p2-pager-l,
+  .p2-pager-a.is-all:focus-visible .p2-pager-l {
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  .p2-pager-a:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    .p2-pager-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .p2-pager-gap {
+      display: none;
+    }
+    .p2-pager-a.is-next {
+      text-align: left;
+    }
+    .p2-pager-a.is-all {
+      align-items: flex-start;
+    }
+    .p2-pager-a + .p2-pager-a {
+      border-top: 1px solid var(--color-hair);
+    }
+  }
+  @media print {
+    .p2-pager {
+      display: none;
+    }
   }
 
   /* ---- The reading (the body, rendered by JournalBody) --------------------- */
