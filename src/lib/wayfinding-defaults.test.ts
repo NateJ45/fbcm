@@ -42,17 +42,19 @@ test('where next: an unpublished Studio page drops out', () => {
   );
 });
 
-test('phone menu groups: four groups, every header page, Give not repeated', () => {
+test('phone menu groups: three groups, every header page but Contact, Give not repeated', () => {
   const groups = phoneMenuGroups(PHONE_MENU_GROUPS, '/give/');
   assert.deepEqual(
     groups.map((g) => g.title),
-    ['New here', 'Get involved', 'This week', 'Reach us'],
+    ['New here', 'Get involved', 'This week'],
   );
   const hrefs = groups.flatMap((g) => g.links.map((l) => l.href));
-  for (const path of ['/visit/', '/who-we-are/', '/ministries/', '/events/', '/contact/']) {
+  for (const path of ['/visit/', '/who-we-are/', '/ministries/', '/events/']) {
     assert.ok(hrefs.includes(path), path);
   }
   assert.ok(!hrefs.includes('/give/'));
+  // Contact sits in the sheet's foot beside the phone number (MobileNav.tsx), not in a group.
+  assert.ok(!hrefs.includes('/contact/'));
 });
 
 test('action bar: the Sunday line from Site settings on Home and Visit, nowhere else', () => {

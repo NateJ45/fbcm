@@ -1,7 +1,10 @@
 ---
 // Safe to edit by hand
 // Custom 404. Warm, plain, in the church's own colours, with four doors back
-// into the site. No search (there isn't one).
+// into the site. SEARCH (2026-12-06, UX batch A1): under the apology, a field
+// drawn as a button that opens the site's own search dialog (the header's
+// [data-search-open] trigger, src/components/search/trigger.ts), so there is
+// still one search implementation and no extra script on this page.
 //
 // THE LOOK (2026-09-24, the utility identity pass; rollout plan step 10).
 // Two bands, the grammar every other page opener on the site now speaks:
@@ -109,6 +112,25 @@ const doors = DOORS.map((fallback, i) => {
           wide
         />
         {body && <p class="nf-lede font-body">{body}</p>}
+        {/* A button, not an input: the dialog owns the real field, Pagefind and
+            the index, and loads on this first click (trigger.ts). Paper-ruled
+            on the indigo band, flat, 52px tall. */}
+        <button type="button" class="nf-search" data-search-open aria-haspopup="dialog">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="8.5" cy="8.5" r="6"></circle>
+            <path d="M13 13l5 5"></path>
+          </svg>
+          <span class="font-ui text-ui">Search sermons, passages, pages</span>
+        </button>
       </div>
     </div>
   </section>
@@ -172,6 +194,33 @@ const doors = DOORS.map((fallback, i) => {
     font-style: italic;
     line-height: 1.45;
     color: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  }
+
+  .nf-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 30em);
+    min-height: 52px;
+    margin-top: clamp(22px, 3vw, 34px);
+    padding: 0 16px;
+    border: 1px solid color-mix(in srgb, var(--color-bg) 55%, transparent);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--color-white-pure);
+    text-align: left;
+    cursor: pointer;
+  }
+  .nf-search:hover {
+    border-color: var(--color-bg);
+  }
+  .nf-search:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  .nf-search span {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .nf-doors {

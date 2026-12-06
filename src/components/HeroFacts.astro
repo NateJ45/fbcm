@@ -20,6 +20,13 @@ interface Fact {
    * link, with a small gold down arrow: the fact jumps to its band.
    */
   href?: string | null;
+  /**
+   * A way to reach the church (2026-12-06, UX Tier 1), derived by Hero.astro
+   * from the value (src/lib/hero-fact-contact.ts): a phone number dials, an
+   * email address writes, the church's street address opens the map. It does
+   * NOT turn the facts into the index form; only an in-page `href` does.
+   */
+  contact?: { href: string; kind: 'tel' | 'mailto' | 'map' } | null;
 }
 
 interface Props {
@@ -61,6 +68,16 @@ const index = rows.some((f) => !!f.href);
               <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
                 <path d="M6 1.5v8.5M2.5 6.5 6 10l3.5-3.5" />
               </svg>
+            </a>
+          </dd>
+        ) : f.contact ? (
+          <dd class="font-ui">
+            <a
+              href={f.contact.href}
+              class="hf-contact hit-44 relative max-w-full break-words"
+              data-contact={f.contact.kind}
+            >
+              {f.value}
             </a>
           </dd>
         ) : (
@@ -124,6 +141,24 @@ const index = rows.some((f) => !!f.href);
   /* A fact that jumps to its band on the page (the Ministries hero): the
      value in paper with the gold hairline under it, and a small gold down
      arrow for "further down this page". */
+  /* A contact fact (tel:, mailto:, the map): the same gold underline as the
+     jump link, no arrow, so the value reads as itself and as tappable. */
+  .hero-facts .hf-contact {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-gold) 70%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 440ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-facts .hf-contact:hover {
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+  }
+  .hero-facts .hf-contact:focus-visible {
+    outline: 2px solid var(--color-bg);
+    outline-offset: 3px;
+  }
   .hero-facts .hf-jump {
     display: inline;
     color: inherit;

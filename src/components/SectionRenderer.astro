@@ -193,6 +193,18 @@ const besideBrandBand = (index: number): boolean =>
 // the ImageText call below asks it before reading the block's own image.
 const spares = assignSpareImages(rows.map(({ block }) => block as unknown as { _type: string }));
 
+// Every document any documentListSection on the page lists (2026-12-06). The
+// "How to reserve the church" steps on /wedding show the document each step
+// refers to inside the step (src/lib/steps-band.ts); the documents are in a
+// different block, so the page's list is handed to each rich-text band, which
+// uses it only when its own heading says it is a steps band.
+const pageDocs = rows.flatMap(({ block }) => {
+  const b = block as unknown as { _type?: string; docs?: unknown };
+  return b._type === 'documentListSection' && Array.isArray(b.docs)
+    ? (b.docs as { title?: string | null; fileUrl?: string | null; url?: string | null }[])
+    : [];
+});
+
 // PHOTO SHAPES (2026-09-22). The picture decides the band: see
 // src/lib/photo-shape.ts. The pass runs on the picture each ImageText row will
 // ACTUALLY render (after the spare-image swap above), because a borrowed
@@ -473,6 +485,7 @@ const editKeyOf = (block: unknown) => {
           preacher={preacher}
           calendarHref={calendarHref}
           factBands={rows.map(({ block }) => block as LinkableBand)}
+          contactSettings={settings}
           heroStyle={s.heroStyle}
           glance={s.glance}
           backgroundVideo={s.backgroundVideo}
@@ -519,6 +532,7 @@ const editKeyOf = (block: unknown) => {
           align={s.align}
           surface={surface ?? 'background'}
           ground={grounds[blockIndex] ?? 'paper'}
+          docs={pageDocs}
           headingId={headingId}
         />
       ) : s._type === 'imageTextSection' ? (

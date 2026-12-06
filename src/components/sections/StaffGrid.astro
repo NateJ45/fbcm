@@ -30,6 +30,10 @@
 // at 320px (staff-band.ts headingIsLong). The eyebrow, when an editor types
 // one, is a plain small line in sentence case, never tracked capitals.
 //
+// (2026-12-06) Inside the bio, email addresses, web addresses and named social
+// handles typed as plain text are drawn as real links at render, and an "Email:"
+// line that only repeats the header's address is dropped (src/lib/staff-bio.ts).
+//
 // THE BIO STAYS BEHIND A DISCLOSURE, a native <details> closed by default
 // with "Read more" / "Read less" as on the Watchword band. No JavaScript, and
 // the keyboard works for free. Every person carries their slug as an id, so
@@ -45,6 +49,9 @@ import { H2_DISPLAY } from '@/lib/heading-grammar';
 import { surfaceClass } from '@/lib/surfaces';
 import { groupStaff, STAFF_GROUPS, type StaffGroup } from '@/lib/church-derive';
 import { headingIsLong, staffBandLook, staffSize } from '@/lib/staff-band';
+// 2026-12-06: the bio's plain-text contact lines become real links, and an
+// "Email:" line that repeats the header's address is not printed twice.
+import { enrichBio } from '@/lib/staff-bio';
 import type { PortableTextBlock } from '@portabletext/types';
 
 interface StaffMember {
@@ -239,7 +246,10 @@ const INK = {
                           <span class="sg-rl">Read less</span>
                         </summary>
                         <div class="mt-3 space-y-4 font-body text-base break-words">
-                          <PortableText value={person.bio} variant="bare" />
+                          <PortableText
+                            value={enrichBio(person.bio, person.email)}
+                            variant="bare"
+                          />
                         </div>
                       </details>
                     )}
