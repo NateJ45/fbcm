@@ -39,7 +39,7 @@ The church's old site was on Wix. This redesign has been live on [fbcmuncie.org]
 
 ## Stack
 
-Astro 7, TypeScript, Sanity v6, Tailwind 4, React 19 islands, Cloudflare Workers and R2, Playwright, Lighthouse CI.
+Astro 7, TypeScript, Sanity v7, Tailwind 4, React 19 islands, Cloudflare Workers and R2, Playwright, Lighthouse CI.
 
 Built by [Nixon Creative Studio](https://nixoncreativestudio.com).
 
@@ -76,7 +76,7 @@ Extracted and genericized from a finished client build, and hardened across ever
 ## Stack
 
 - **Astro 7** (static output plus a few SSR preview routes) + TypeScript strict mode
-- **Sanity v6** headless CMS, Studio embedded at `/studio` (schemas in `src/sanity/schemaTypes/`)
+- **Sanity v7** headless CMS, Studio embedded at `/studio` (schemas in `src/sanity/schemaTypes/`)
 - **Tailwind 4** via `@tailwindcss/vite` (brand tokens in `src/styles/globals.css`)
 - **React 19** islands for interactivity; Astro components for everything static
 - **shadcn/ui** primitives; **Cloudflare Workers** hosting via `npm run deploy`
