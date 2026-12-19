@@ -12,6 +12,7 @@ Read these on demand. They are NOT auto-loaded, and they are referenced as plain
 - The Report tool in the Studio (card 218; the church's parts and words are `src/config/board.ts`, switch `PUBLIC_BOARD_REPORT`, bench `/styleguide/report/`): `docs/agent/studio-kit.md`, "The Report".
 - The Studio's own design for this church (menu, hymn board on Home, lists, colours; built 2026-12-19): `docs/agent/studio-design.md`
 - The shared Studio interface it is built on (PORTABLE; every setting, how to update it, the bench): `docs/agent/studio-interface.md`
+- The Site Guide: how to write a guide page and a glossary entry, and what the tests check: `docs/agent/studio-guides.md`
 - The Studio kit (Home, Site Guide, Checkup, Trash, Quick update, the look, the edges; PORTABLE): `docs/agent/studio-kit.md`
 - What is safe to edit vs foundation, file by file: `docs/agent/file-map.md`
 - Stack detail + astro.config landmines: `docs/agent/stack-and-config.md`

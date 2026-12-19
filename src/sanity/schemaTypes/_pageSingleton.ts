@@ -183,7 +183,12 @@ export function definePageSingleton(
 
       // ── Publishing ────────────────────────────────────────────────────────
       // Free-tier scheduled publishing; see ./_publishAt.ts.
-      publishAtField(),
+      {
+        ...publishAtField(),
+        // The shared words promise half an hour. Here the job runs every few hours.
+        description:
+          'Set a date and time and keep the page as a draft, and it publishes itself. It can be several hours late, so look at the website afterward. Times are your own local time. Empty this box before then to call it off.',
+      },
 
       // ── Per-page extras ───────────────────────────────────────────────────
       ...(extra.fields ?? []),

@@ -34,7 +34,7 @@ export const homePage = defineType({
       type: 'array',
       group: 'pageBuilder',
       description:
-        'The sections of the home page, top to bottom. Drag one by its handle to move it, click one to change its words, or use Add item to add a new one.',
+        'The sections of the home page, top to bottom. Drag one by its handle to move it, click one to change its words, or click Add a section to add a new one.',
       of: HOME_SECTION_TYPES,
       // Grouped + searchable insert menu, in the form AND in the preview canvas.
       options: sectionArrayOptions,

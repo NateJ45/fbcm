@@ -10,8 +10,9 @@
 //
 // Each stop's `anchor` is what gets the spotlight:
 //   - a kit hook: 'home-banner', 'home-quick-actions', 'home-this-week',
-//     'home-is-it-live', 'home-recent', 'home-help', 'quick-list', 'guide-index'
-//     (a data-tour attribute);
+//     'home-is-it-live', 'home-fix-it', 'home-recent', 'home-help', 'quick-list',
+//     'guide-index', 'table-tabs', 'table-search', 'table-rows', 'page-add-section',
+//     'section-move', 'editor-history' (a data-tour attribute);
 //   - a Quick update tile: 'quick:<form id>' ('quick:sermon-preview');
 //   - a tool's row in the menu: 'tool-quick-update', 'tool-presentation',
 //     'tool-site-guide'. 'shell-rail' is the whole menu. Content has no row of its own in this
@@ -82,7 +83,7 @@ export const TOURS: TourDef[] = [
         title: 'Help is one click away',
         short: 'Help',
         meaning: 'help',
-        body: 'The Site Guide has a page for every job, with pictures where they help. Stuck? Home has a card for asking Nathan.',
+        body: 'The Site Guide has a page for every job. Stuck? `Need a hand?` at the foot of Home writes to Nathan.',
       },
     ],
   },
@@ -105,9 +106,15 @@ export const TOURS: TourDef[] = [
       },
       {
         anchor: 'home-is-it-live',
-        title: 'Is it live?',
+        title: 'Your website',
         meaning: 'publishing',
         body: 'After you publish, this says when the website has caught up, usually within a few minutes.',
+      },
+      {
+        anchor: 'home-fix-it',
+        title: 'Needs you',
+        meaning: 'step',
+        body: 'Changes nobody has published yet, and small things worth fixing. The button on a row opens the right spot. None of it is urgent.',
       },
       {
         anchor: 'home-recent',
@@ -163,7 +170,7 @@ export const TOURS: TourDef[] = [
         anchor: 'guide-index',
         title: 'A page for every job',
         meaning: 'guide',
-        body: 'Search for what you want to do, or open a group. Each page has numbered steps with pictures, and a Print button.',
+        body: 'Type what you want to do in the search box, or pick from the list. Something gone wrong? Those answers have a list of their own, further down.',
       },
     ],
   },
@@ -185,7 +192,7 @@ export const TOURS: TourDef[] = [
         title: 'Or on the page itself',
         short: 'The page',
         meaning: 'pages',
-        body: 'The Visitor page keeps its issues in a list near the top. Scroll to it, click `+ Add item` and fill in the month, the year and the file.',
+        body: 'Click the section called The Visitor. Its issues are in a list, newest first, where you can correct a month, change a file or take one off.',
       },
       {
         anchor: 'publish',
@@ -206,7 +213,21 @@ export const TOURS: TourDef[] = [
         title: 'A page is a stack of sections',
         short: 'Sections',
         meaning: 'pages',
-        body: 'Open one to change its words. Drag the dotted handle to move it. The design looks after colors and spacing.',
+        body: 'Click one to change its words. The design looks after colors and spacing.',
+      },
+      {
+        anchor: 'section-move',
+        title: 'Move a section',
+        short: 'Move',
+        meaning: 'pages',
+        body: 'Use the arrows, or drag the section by the dots at its left edge.',
+      },
+      {
+        anchor: 'page-add-section',
+        title: 'Add a section',
+        short: 'Add',
+        meaning: 'content',
+        body: 'A window shows a picture of every kind, with the ones that suit this page first. Pick one and fill in its boxes.',
       },
       {
         anchor: 'tool-presentation',
@@ -216,11 +237,11 @@ export const TOURS: TourDef[] = [
         body: 'Live preview shows the page with your draft in place, before anyone else can see it.',
       },
       {
-        anchor: 'document-menu',
+        anchor: 'editor-history',
         title: 'Changed your mind?',
         short: 'Undo',
         meaning: 'restore',
-        body: '`Discard changes` and `Duplicate` are in the `...` menu beside Publish. Earlier versions are under the clock.',
+        body: '`History` shows every change from the last few days. For a smaller step back, `Undo last change` and `Discard changes` are behind the three dots beside Publish, at the bottom right.',
       },
       {
         anchor: 'publish',
@@ -228,6 +249,34 @@ export const TOURS: TourDef[] = [
         short: 'Publish',
         meaning: 'publishing',
         body: 'The website rebuilds itself in a few minutes. Home says when it is live.',
+      },
+    ],
+  },
+  {
+    id: 'a-list',
+    title: 'Find your way round a list',
+    steps: [
+      {
+        anchor: 'table-tabs',
+        goTo: { pane: 'journal;journalEntry' },
+        title: 'See only some of them',
+        short: 'Tabs',
+        meaning: 'content',
+        body: 'The tabs narrow the list. On the blog, one tab holds only the sermon previews.',
+      },
+      {
+        anchor: 'table-search',
+        title: 'Find one by name',
+        short: 'Search',
+        meaning: 'content',
+        body: 'Type part of the title. The list shortens as you go.',
+      },
+      {
+        anchor: 'table-rows',
+        title: 'Open it, or tick several',
+        short: 'Rows',
+        meaning: 'document',
+        body: 'Click a name to open it. Tick the boxes at the start of the rows to publish several at once, or put them in the Trash.',
       },
     ],
   },
@@ -245,6 +294,16 @@ export const WELCOME: WelcomeConfig = {
 };
 
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    date: '2026-12-19',
+    title: 'The Site Guide, written again',
+    items: [
+      'One short page for each job, in the words the Studio uses now.',
+      'Search it, or look under "Something\'s wrong?" when something has gone wrong.',
+      'New pages for moving and copying sections, the deacons, and getting something back from the Trash.',
+    ],
+    tour: 'guide',
+  },
   {
     date: '2026-12-19',
     title: 'A new look, made for this church',
