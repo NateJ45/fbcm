@@ -134,27 +134,6 @@
   :is(kbd, .ash-item__icon, .ash-item__trail, .ash-collapse__icon) {
   display: none;
 }
-/* The Visitor is a page with a row of its own: while it is open, only its own row is marked. */
-[data-si-shell]
-  .ash-nav:has([aria-current='page'][href*='page-visitor'])
-  .ash-item[aria-current='page']:not([href*='page-visitor']) {
-  background: none;
-  box-shadow: none;
-}
-[data-si-shell]
-  .ash-nav:has([aria-current='page'][href*='page-visitor'])
-  .ash-item[aria-current='page']:not([href*='page-visitor'])
-  .ash-item__icon {
-  background-image: none;
-}
-[data-si-shell]
-  .ash-nav:has([aria-current='page'][href*='page-visitor'])
-  .ash-item[aria-current='page']:not([href*='page-visitor'])
-  .ash-item__icon
-  > * {
-  display: revert;
-}
-
 /* The lamp, door and window signs are drawn in indigo, so the dark look gives them a pale plate. */
 :root[data-si-scheme='dark'] .ahm-act:not(.ahm-act--main) svg {
   background: #d9cfc2;

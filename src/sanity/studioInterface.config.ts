@@ -283,7 +283,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       },
       page: {
         title: 'Pages',
-        newLabel: 'New blank page',
+        newLabel: 'New page',
         noun: 'pages',
         one: 'page',
         explain: 'Every page, in the order of the top menu.',

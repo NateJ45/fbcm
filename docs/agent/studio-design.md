@@ -27,8 +27,8 @@ Different from the plan below, and why:
 - **Help has a folded group of its own** at the end of the menu, "About the website": how the website works, and your church at a glance.
 - **The tables have one extra column each**, the most the shared tables allow. Blog shows category and author together; banners show their
   style; staff, their role. The wider "as a table" lists for posts and staff are kept, one click away in the row of links above each table.
-- **New > Page from a template opens "Start a page"**, because the shared New menu cannot show a choice of templates. "New blank page" on the Pages table
-  makes an empty one.
+- **New > Page from a template opens "Start a page"**, which groups the templates and says what each is for. "New page" on the Pages
+  table asks the same question in the shared, shorter window.
 - **Home has the shared two columns** (wide and narrow), not 7 to 5. The four jobs are a row of buttons under the greeting.
 - **"Needs a fix" is red words on a pale tint**, not solid red: a picture with no description is a job, not an alarm.
 - **Titles are in sentence case Castoro.** The all-capitals titling face is for the board only; long post titles were hard to read in it.
