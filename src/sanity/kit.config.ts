@@ -19,7 +19,13 @@
 
 import type { KitConfig } from './kit/types';
 import { genericRules, itemsOf, plural, type CheckupRule } from '../lib/studio-checkup';
-import { guides, GUIDE_CATEGORIES, GUIDE_FOR_FIELD, GUIDES_FOR_TYPE } from './guides/content';
+import {
+  guides,
+  GUIDE_CATEGORIES,
+  GUIDE_FOR_FIELD,
+  GUIDES_FOR_TYPE,
+  GUIDES_TO_START_WITH,
+} from './guides/content';
 import { makeGuideView } from './components/GuideView';
 import { envVal } from './urls';
 import { boardConfig } from '../config/board';
@@ -430,7 +436,9 @@ export const kitConfig: KitConfig = {
     rules: [
       ...genericRules({
         seoTypes: SEO_TYPES,
-        altExemptFields: ['logo', 'favicon', 'icon', 'logoImage', 'seoImage'],
+        // `photo` is the staff photo, the only field of that name: it has no description box,
+        // because the person's name is printed beside it. Without this the reminder never clears.
+        altExemptFields: ['logo', 'favicon', 'icon', 'logoImage', 'seoImage', 'photo'],
       }),
       expiredNotices,
       staffWithoutPhoto,
@@ -441,6 +449,7 @@ export const kitConfig: KitConfig = {
   guide: {
     guides,
     categories: GUIDE_CATEGORIES,
+    start: GUIDES_TO_START_WITH,
     view: makeGuideView,
     // "Help for this page" (card 110): which guides each document type shows.
     forType: GUIDES_FOR_TYPE,
@@ -620,7 +629,7 @@ export const kitConfig: KitConfig = {
     },
     {
       title: 'Help is always one click away',
-      body: 'Site Guide, at the foot of the menu, has step-by-step help for every job, and you can print any of it. Stuck? Home has a card for asking Nathan.',
+      body: 'Site Guide, at the foot of the menu, has step-by-step help for every job, and you can print any of it. Stuck? `Need a hand?` at the foot of Home writes to Nathan.',
     },
   ],
 

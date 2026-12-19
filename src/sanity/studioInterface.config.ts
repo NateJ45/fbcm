@@ -107,10 +107,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
       {
         title: 'About the website',
         fold: 'closed',
-        tools: [
-          { title: 'How the website works', to: { pane: 'help;studioGuide' } },
-          { title: 'Your church at a glance', to: { pane: 'help;studioNotes' } },
-        ],
+        tools: [{ title: 'Your church at a glance', to: { pane: 'help;studioNotes' } }],
       },
     ],
     hints: {
@@ -385,6 +382,10 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
 
   // Reminders beside Publish. They never stop anyone.
   ready: {
+    // No checklist for staff. It always asks for a description of every picture, and a staff photo
+    // has no box for one because the person's name is printed beside it, so that reminder could
+    // never be cleared. The Checkup still lists anyone without a photo (kit.config.ts).
+    skip: ['staffMember'],
     rules: {
       journalEntry: [
         {
@@ -410,16 +411,13 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
           detail: 'With a last day, it takes itself down.',
         },
       ],
-      staffMember: [
-        {
-          field: 'photo',
-          kind: 'filled',
-          what: 'a photo',
-          detail: 'A friendly face helps a visitor know who they will meet on Sunday.',
-        },
-      ],
     },
   },
+
+  // No "Add to menu" in the Live preview's page list. It only knows menu links made with the page
+  // picker, and every link in this menu is a typed address, so it would call each page "not in the
+  // menu" and offer to add it a second time. Menus are changed under Church details and menus.
+  preview: { menu: false },
 
   // Failed updates already show on Home and in the line under the bar; nothing else here rings.
   bell: { hide: true },

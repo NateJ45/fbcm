@@ -68,7 +68,7 @@ export const page = defineType({
       type: 'array',
       group: 'content',
       description:
-        'The sections of the page, top to bottom. Drag one by its handle to move it, click one to change its words, or use Add item to add a new one.',
+        'The sections of the page, top to bottom. Drag one by its handle to move it, click one to change its words, or click Add a section to add a new one.',
       of: SECTION_TYPES,
       // Grouped + searchable insert menu, in the form AND in the preview canvas.
       options: sectionArrayOptions,
@@ -185,7 +185,12 @@ export const page = defineType({
 
     // ── Publishing ────────────────────────────────────────────────────────────
     // Free-tier scheduled publishing; see ./_publishAt.ts.
-    publishAtField(),
+    {
+      ...publishAtField(),
+      // The shared words promise half an hour. Here the job runs every few hours.
+      description:
+        'Set a date and time and keep the page as a draft, and it publishes itself. It can be several hours late, so look at the website afterward. Times are your own local time. Empty this box before then to call it off.',
+    },
   ],
   preview: {
     select: {
