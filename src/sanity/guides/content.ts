@@ -93,15 +93,6 @@ export interface Guide {
   lead: string;
   diy: DiyLevel;
   body: GuideBlock[];
-  /**
-   * Optional short clip of the job being done (PORTS.md card 115). Shows under
-   * "Watch how it is done" on Studio Home and in the Site Guide; with no clips
-   * anywhere the row hides itself. Either a file in public/ (record the screen,
-   * save as MP4, put it at public/guides/<slug>.mp4 and write
-   * "/guides/<slug>.mp4"), or a YouTube (unlisted is fine) or Vimeo link. Keep
-   * clips under two minutes.
-   */
-  video?: string;
 }
 
 export const guides: Guide[] = [
@@ -261,7 +252,6 @@ export const guides: Guide[] = [
     title: 'Change the service time or the Sunday details',
     icon: 'clock',
     lead: 'Change it once, in Site settings, and every page follows.',
-    video: 'service-times',
     diy: 'self',
     body: [
       {
@@ -391,7 +381,6 @@ export const guides: Guide[] = [
     title: 'Put a notice across the top of every page',
     icon: 'notice',
     lead: 'For a closing, a change of plan, or news everyone should see.',
-    video: 'announcement',
     diy: 'self',
     body: [
       {
@@ -1087,7 +1076,6 @@ guides.push(
     title: 'Quick update from your phone',
     icon: 'bolt',
     lead: 'The weekly jobs, made small enough for a phone.',
-    video: 'quick-update-tour',
     diy: 'self',
     body: [
       {
@@ -1299,7 +1287,7 @@ guides.push(
 
 // ── The weekly and monthly jobs (2026-10-19, docs/agent/studio-plan.md) ─────
 // One guide per job in the plan that had none. Pictures are { kind: 'shot' }
-// keys from ./shots.ts; the plan says which guides also want a video.
+// keys from ./shots.ts.
 guides.push(
   {
     slug: 'sermon-preview',
@@ -1307,7 +1295,6 @@ guides.push(
     title: "Post Sunday's sermon preview",
     icon: 'scripture',
     lead: 'A few lines each week, and the home page names Sunday’s sermon from them.',
-    video: 'sermon-preview',
     diy: 'self',
     body: [
       {
@@ -1364,7 +1351,6 @@ guides.push(
     title: "Add this month's Visitor",
     icon: 'download',
     lead: 'Pick the month and year, upload the PDF. The website draws its cover.',
-    video: 'visitor-newsletter',
     diy: 'self',
     body: [
       { kind: 'h', text: 'From Quick update' },
@@ -1414,7 +1400,6 @@ guides.push(
     title: 'Snow days and changes this week',
     icon: 'place',
     lead: 'A red line across the top of every page that takes itself down after Sunday.',
-    video: 'announcement',
     diy: 'self',
     body: [
       {
@@ -1449,7 +1434,6 @@ guides.push(
     title: 'Post a photo from your phone',
     icon: 'image',
     lead: 'Straight from the camera to a page’s gallery or a new blog post.',
-    video: 'post-a-photo',
     diy: 'self',
     body: [
       {

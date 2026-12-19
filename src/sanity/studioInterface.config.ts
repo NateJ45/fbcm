@@ -182,7 +182,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     art: { src: '/studio-art/rendering-gold.webp', width: 952, height: 452 },
     cards: [
       [HymnBoard, 'recent', 'pages'],
-      ['website', 'needs', 'visitors', 'videos', 'rail'],
+      ['website', 'needs', 'visitors', 'rail'],
     ],
     // The kit's four jobs, in the church's own signs. The first is the gold one.
     actions: [

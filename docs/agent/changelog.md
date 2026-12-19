@@ -1,5 +1,7 @@
 # Change history
 
+_2026-12-19: the guide clips are gone._ The six short videos in the Studio showed it as it looked before the new interface, so the files, their entries, the "Watch how it is done" row on Home and the words and tour stops that pointed at them came out. The guides themselves are checked one by one in `docs/agent/guide-audit.md`, ready for the rewrite as wiki pages. The shared clip code and `tools/tutorial-videos/` stay until the starter removes them.
+
 _2026-12-19: copy and paste a section again (starter card 241, starter #354)._ The shared Studio interface had hidden Sanity's Copy and Paste on section lists. Copy is back in a row's "..." menu and "Paste field" in the list's own "..." menu, so a section can go from one page to another. A full list stops offering more, and labels and help text take the Studio's own font and inks. Shared files copied unedited.
 
 _2026-12-19: section rows read at any width (starter card 241, starter #351)._ Beside the live preview on a laptop the section list is narrow, and the names were squeezed. Rows now stack when the list itself is narrow, and that editor keeps at least 320px. Shared files copied unedited. The Studio bench can open the live preview (`preview` in `tools/studio-bench/screens.json`).

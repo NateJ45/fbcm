@@ -145,7 +145,7 @@ Phase 2 lists these before and after.
 
 Tour stops point at today's tabs and Home cards (`src/sanity/studio-tours.ts`). Every anchor must still find something: the
 `tool:` ones in the new menu (Pages stands in for Content), `home-banner` (the opening line), `home-this-week` (the board), `home-is-it-live` (Your website),
-`home-recent` and `home-videos` on Home. The words "Click Content in the top bar" in the tour,
+`home-recent` on Home. The words "Click Content in the top bar" in the tour,
 welcome and guides need rewording, and guide pictures of the old frame retaking.
 
 ## The top bar

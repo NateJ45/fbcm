@@ -10,8 +10,8 @@
 //
 // Each stop's `anchor` is what gets the spotlight:
 //   - a kit hook: 'home-banner', 'home-quick-actions', 'home-this-week',
-//     'home-is-it-live', 'home-recent', 'home-help', 'quick-list', 'guide-index',
-//     'guide-videos' (a data-tour attribute);
+//     'home-is-it-live', 'home-recent', 'home-help', 'quick-list', 'guide-index'
+//     (a data-tour attribute);
 //   - a Quick update tile: 'quick:<form id>' ('quick:sermon-preview');
 //   - a tool's row in the menu: 'tool-quick-update', 'tool-presentation',
 //     'tool-site-guide'. 'shell-rail' is the whole menu. Content has no row of its own in this
@@ -82,7 +82,7 @@ export const TOURS: TourDef[] = [
         title: 'Help is one click away',
         short: 'Help',
         meaning: 'help',
-        body: 'The Site Guide has a page for every job, with pictures and short videos. Stuck? Home has a card for asking Nathan.',
+        body: 'The Site Guide has a page for every job, with pictures where they help. Stuck? Home has a card for asking Nathan.',
       },
     ],
   },
@@ -114,12 +114,6 @@ export const TOURS: TourDef[] = [
         title: 'Recent edits',
         meaning: 'document',
         body: 'The last things anyone changed, newest first. Click one to open it again.',
-      },
-      {
-        anchor: 'home-videos',
-        title: 'Watch how it is done',
-        meaning: 'guide',
-        body: 'Short videos that show a job from start to finish, with captions and no sound needed.',
       },
     ],
   },
@@ -170,12 +164,6 @@ export const TOURS: TourDef[] = [
         title: 'A page for every job',
         meaning: 'guide',
         body: 'Search for what you want to do, or open a group. Each page has numbered steps with pictures, and a Print button.',
-      },
-      {
-        anchor: 'guide-videos',
-        title: 'Videos',
-        meaning: 'preview',
-        body: 'The short ones show a job from start to finish. Captions are on by default.',
       },
     ],
   },
@@ -251,7 +239,7 @@ export const WELCOME: WelcomeConfig = {
   points: [
     'Home shows what is ready for this Sunday.',
     'Quick update does the weekly jobs from a phone.',
-    'The Site Guide has pictures and short videos for every job.',
+    'The Site Guide has written steps for every job.',
   ],
   tour: 'first-run',
 };
@@ -275,7 +263,6 @@ export const WHATS_NEW: WhatsNewEntry[] = [
       "Quick update now posts Sunday's sermon preview, a short news post, a photo and a banner.",
       "It also adds this month's Visitor, takes down a banner, shows or hides a staff member and changes the service time.",
       'Show me around, on Home and in the Site Guide, walks you through the editor.',
-      'Some guides now have a short video showing the job.',
     ],
     tour: 'quick-update',
   },

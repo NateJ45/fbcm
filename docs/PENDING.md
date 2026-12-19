@@ -219,15 +219,13 @@ says what it waits on; every one of them fails closed or says "not set up yet" u
 
 ### 1g. The Studio complete pass, phase B (2026-10-19, in PR; waits on a signed-in check)
 
-Phase B is built (tours, data-only Quick update jobs, guide pictures, four clips: docs/agent/studio-plan.md).
+Phase B is built (tours, data-only Quick update jobs, guide pictures: docs/agent/studio-plan.md).
 
 - [x] **Signed-in check of Quick update** (2026-10-20, read only, nothing saved): all nine tiles open their forms with
       no errors; the staff picker lists the 17 staff; Take down a banner says there is nothing to choose while none is up.
       Home's six tour anchors, the Site Guide's two and an open page's form, Publish button and "..." menu are all on
       screen. Not exercised, because each saves: the Save and Publish clicks themselves, and the stepped tours.
-- [x] **Clips redone** (2026-10-20): `quick-update-tour` and `post-a-photo` are recorded and on their guides. Still to
-      record: script 4 (needs a picture upload the recorder cannot do) and script 7 (the staff list shows real names;
-      its rows must be mocked), in `docs/agent/studio-videos.md`.
+- [x] **Guide clips removed** (2026-12-19): they showed the Studio before its new interface. None will be recorded again.
 - [ ] **`publish-button` picture** (needs Nathan, once): it still draws the wireframe because the harness cannot show
       Publish, and an enabled Publish button only appears once a document has an unpublished change. Open any page in
       the live Studio, type a letter, screenshot the foot of the document with the green Publish button (cover the
@@ -240,9 +238,9 @@ Phase B is built (tours, data-only Quick update jobs, guide pictures, four clips
 
 The design and how it was built are in `docs/agent/studio-design.md`. Left to do:
 
-- [ ] **Guide pictures of the old frame.** The guides' words match the new Studio; pictures that show the old row of tabs
-      across the top still need retaking (`tools/guide-shots/capture.mjs`, list in `src/sanity/guides/shots.ts`), and the
-      short videos show the old frame too (`docs/agent/studio-videos.md`).
+- [ ] **Guides: rewrite as wiki pages.** Every guide and tour is checked against the new Studio in
+      `docs/agent/guide-audit.md`, with what is out of date, the pictures to retake and the proposed sections. Waits for
+      the starter's new guide layout.
 - [ ] **A signed-in look** at Live preview, the Media library and Publish, which the test bench cannot show.
 
 ## Known gaps, deliberately open
