@@ -7,7 +7,7 @@
 // exists: the editor is a church secretary, not a developer.
 
 import { defineField, defineType } from 'sanity';
-import { slugRules } from './_slugRule.ts';
+import { addressRule } from '../addressRule.ts';
 
 export const staffMember = defineType({
   name: 'staffMember',
@@ -28,7 +28,7 @@ export const staffMember = defineType({
       options: { source: 'name', maxLength: 96 },
       description:
         'Click Generate. Links to this person on the Staff page use it, so leave it alone once it is set.',
-      validation: slugRules,
+      validation: addressRule(),
     }),
     defineField({
       name: 'role',

@@ -207,9 +207,11 @@ map, which the Cloudflare adapter emits as real 301/302s. The editor can also ad
 hand under Pages -> Redirects for an address that never existed on this site. The path
 normalization rules are shared with the build and unit-tested in `src/lib/redirects.ts`.
 
-A redirect with a space in either address is left out of the build and named in the build log
-(`src/lib/redirect-spaces.ts`). A space breaks its `_redirects` line, and Cloudflare then
-refuses the whole deploy: on 2026-12-19 one such entry stopped every update.
+A redirect the Redirect form would refuse (a space, a stray percent sign, `http://`) is left out of the build
+and named in the build log (`buildRedirectMap` in `src/lib/redirects.ts`, rules in `src/lib/web-address.ts`). A space
+breaks its `_redirects` line, and Cloudflare then refuses the whole deploy: on 2026-12-19 one such entry stopped every
+update. A last build step, `scripts/check-deploy-files.mjs`, takes out any line Cloudflare would still refuse and
+names it (PORTS.md card 245); `npm run test:awkward` builds the site once from deliberately awkward content.
 
 An OLD address that looks like a file (`/index.htm`, `/about.php`) needs one more step
 (card 160). With `trailingSlash: 'always'` Astro writes it as `/index.htm/`, and the host

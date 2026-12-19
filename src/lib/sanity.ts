@@ -42,6 +42,7 @@ import {
   placeholderValues,
   type PlaceholderSettings,
 } from './settings-placeholders.ts';
+import { withoutGaps } from './sanity-gaps.ts';
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET ?? 'production';
@@ -163,7 +164,8 @@ export async function sanityFetch<T>(
     return fallback;
   }
   try {
-    const result = await fetchWithRetry<T>(query, params);
+    // A link to a deleted document leaves a null in a list; one of those stops a build (card 245).
+    const result = withoutGaps(await fetchWithRetry<T>(query, params));
     // Site settings placeholders ({time}, {address}...), filled here so every
     // page, band and SEO field gets them without any component knowing. See
     // src/lib/settings-placeholders.ts. Most results carry none, and pay only

@@ -148,7 +148,7 @@ export const upkeepGuides: Guide[] = [
     body: [
       h('Just now'),
       p(
-        'Click the three dots beside `Publish` at the bottom right and choose `Undo last change`. It steps back one change at a time, and `Redo` steps forward.',
+        'Click the three dots at the bottom right and choose `Undo last change`. It steps back one change at a time, and `Redo` steps forward.',
       ),
       h('Not published yet, and you want none of it'),
       p(
@@ -177,9 +177,7 @@ export const upkeepGuides: Guide[] = [
     diy: 'self',
     checked: CHECKED,
     body: [
-      p(
-        'Open it, and click the three dots beside the `Publish` button at the bottom right. Then choose:',
-      ),
+      p('Open it, and click the three dots at the bottom right. Then choose:'),
       table(
         ['What it is', 'Choose', 'What happens'],
         [

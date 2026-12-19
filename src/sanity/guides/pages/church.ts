@@ -40,7 +40,7 @@ export const churchGuides: Guide[] = [
       more(
         'Take someone off for good',
         p(
-          'Open them, click the three dots beside `Publish` at the bottom right and choose `Move to Trash`. If a ministry still names them, the Studio says so: take them off the ministry first.',
+          'Open them, click the three dots at the bottom right and choose `Move to Trash`. If a ministry still names them, the Studio says so: take them off the ministry first.',
         ),
       ),
       see('deacons', 'ministries', 'photos'),

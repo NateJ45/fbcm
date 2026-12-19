@@ -10,14 +10,14 @@
 
 Build and run:
 
-- `npm run dev` serves the site and the Studio (`/studio`). `npm run build` is the full chain (share cards, scripture, Visitor covers, YouTube, `astro build`, Pagefind) and does NOT chain typegen; `npm run build:full` is `typegen` then `build`.
+- `npm run dev` serves the site and the Studio (`/studio`). `npm run build` is the full chain (share cards, scripture, Visitor covers, YouTube, `astro build`, Pagefind, and last `scripts/check-deploy-files.mjs`, which takes out any `_redirects` or `_headers` line Cloudflare would refuse) and does NOT chain typegen; `npm run build:full` is `typegen` then `build`.
 - `npm run typegen` after ANY schema change, before `npm run build` (rule 7). `npm run preview` is `wrangler dev -c dist/server/wrangler.json`, the only way to exercise the SSR routes locally.
 - `npm run deploy` is `npm run build && wrangler deploy -c dist/server/wrangler.json`. Never a bare `wrangler deploy`. Never `npx sanity deploy`.
 - `npm run free-dist` clears a stale `wrangler dev` / `astro preview` holding `dist/` (Windows `EPERM ... dist\client`).
 
 Gates (what CI runs, see below):
 
-- `npm run check` (`astro check && npm run lint`), `npm run format:check`, `npm run check:links` (after a build), `npm run test:unit` (node --test, `src/lib/*.test.ts`), `npm run test:scripts` (`scripts/lib/*.test.mjs`), `npm test` (Playwright; `npm run test:ui` opens its UI; `PLAYWRIGHT_PORT` moves it off 4321). `npm run check:full` is `typegen`, build, `test:unit`, `test:scripts`.
+- `npm run check` (`astro check && npm run lint`), `npm run format:check`, `npm run check:links` (after a build), `npm run test:unit` (node --test, `src/lib/*.test.ts`), `npm run test:scripts` (`scripts/lib/*.test.mjs`), `npm test` (Playwright; `npm run test:ui` opens its UI; `PLAYWRIGHT_PORT` moves it off 4321). `npm run test:awkward` builds the site once from deliberately awkward content (card 245; run it last, it overwrites `dist/`). `npm run check:full` is `typegen`, build, `test:unit`, `test:scripts`.
 - `npm run parity:capture` / `npm run parity:compare` (and `npm run parity list | capture | compare [page]`): rendered-HTML parity, run after a build on any change meant to be render-neutral. It never builds. `npm run parity compare` is 176/176 PASS (the baseline was recaptured 2026-10-03; it said 170 before the content grew).
 - `npm run sync-check` diffs PORTABLE-marked files against the starter.
 - More gates and script detail (measure-columns, measure-tap-targets, data and tooling scripts, internal-link rule 2026-10-25, starter card 89): `docs/claude/build-and-scripts.md`. Internal links end in a slash (`trailingSlash: 'always'`); data-built hrefs go through `withTrailingSlash()`.

@@ -34,7 +34,7 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
   // have no page of their own), shoot at 1280 wide and double density, and crop to the part that matters.
   'publish-button': {
     src: '/guide-shots/publish-button.webp',
-    alt: 'A page open in the Studio with an unpublished change. Its name is at the top left and the gold Publish button at the top right.',
+    alt: 'A page open in the Studio with an unpublished change. The way back to the list is at the top left and the gold Publish button at the top right.',
     width: 995,
     height: 330,
     marks: [

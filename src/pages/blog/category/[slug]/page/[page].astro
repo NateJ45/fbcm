@@ -13,6 +13,7 @@ import { getAllJournalEntries, getAllJournalCategories, getSiteSettings } from '
 import { getSectionVisibility } from '@/lib/sectionVisibility';
 import { breadcrumbSchema } from '@/lib/schemas';
 import { site } from '@/data/site';
+import { buildableAddress } from '@/lib/web-address';
 import { paginate, PER_PAGE, clean, type RegisterEntry } from '@/lib/blog-derive';
 
 export async function getStaticPaths() {
@@ -27,7 +28,7 @@ export async function getStaticPaths() {
   const paths: Array<{ params: { slug: string; page: string } }> = [];
   for (const c of (categories ?? []) as any[]) {
     const slug = c?.slug?.current;
-    if (!slug) continue;
+    if (!buildableAddress(slug)) continue;
     const count = all.filter((e) =>
       (e.categories ?? []).some((cat: any) => clean(cat?.slug?.current) === slug),
     ).length;

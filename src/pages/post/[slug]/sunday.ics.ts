@@ -22,6 +22,7 @@ import { openingText } from '@/lib/post-body';
 import { worshipIcs } from '@/lib/worship-ics';
 import { sanityFetch } from '@/lib/sanity';
 import { site } from '@/data/site';
+import { buildableAddress } from '@/lib/web-address';
 
 export const getStaticPaths = (async () => {
   const [entries, settings, heads] = await Promise.all([
@@ -41,7 +42,7 @@ export const getStaticPaths = (async () => {
   for (const e of (entries ?? []) as (BlogEntry & { body?: unknown })[]) {
     const slug = clean(e.slug?.current).trim();
     const sunday = sundayOf(e.publishedAt);
-    if (!slug || !sunday || !entryIsSermonPreview(e)) continue;
+    if (!buildableAddress(slug) || !sunday || !entryIsSermonPreview(e)) continue;
     const ics = worshipIcs({
       settings,
       sunday,

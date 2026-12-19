@@ -317,6 +317,11 @@ const clean = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+// The eyebrow and the line under the title are not fitted to the card the way the title is, so
+// an entry with a very long category name or reading would draw a vector path of many megabytes
+// and stop the build (found by the awkward build, PORTS.md card 245). Cut them to a card's worth.
+const shorten = (s, max) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
+
 const [settings, pages] = await Promise.all([
   client.fetch(`*[_id == "siteSettings"][0]{ tagline, serviceTime, address }`).catch(() => null),
   client
@@ -334,7 +339,11 @@ const add = (pathname, card) => {
     .replace(/\.png$/, '');
   cards.push({
     name,
-    card: { eyebrow: clean(card.eyebrow), title: clean(card.title), meta: clean(card.meta) },
+    card: {
+      eyebrow: shorten(clean(card.eyebrow), 40),
+      title: clean(card.title),
+      meta: shorten(clean(card.meta), 90),
+    },
   });
 };
 

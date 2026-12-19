@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run og:pages && npm run scripture && npm run visitor && npm run youtube && node scripts/with-workerd.mjs astro build && node scripts/pagefind-index.mjs && node scripts/finish-share-cards.mjs",
+    "build": "npm run og:pages && npm run scripture && npm run visitor && npm run youtube && node scripts/with-workerd.mjs astro build && node scripts/pagefind-index.mjs && node scripts/finish-share-cards.mjs && node --experimental-strip-types scripts/check-deploy-files.mjs",
     "build:full": "npm run typegen && npm run build",
     "preview": "wrangler dev -c dist/server/wrangler.json",
     "astro": "astro",
@@ -43,6 +43,7 @@
     "test": "playwright test",
     "test:ui": "playwright test --ui",
     "test:unit": "node --experimental-strip-types --test src/lib/*.test.ts",
+    "test:awkward": "node --experimental-strip-types scripts/awkward-build.mjs",
     "test:scripts": "node --test scripts/lib/*.test.mjs",
     "restore:doc": "node scripts/restore-doc.mjs",
     "thumbnails": "node scripts/shoot-section-thumbnails.mjs",

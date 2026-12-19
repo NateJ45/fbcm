@@ -241,7 +241,7 @@ export const TOURS: TourDef[] = [
         title: 'Changed your mind?',
         short: 'Undo',
         meaning: 'restore',
-        body: '`History` shows every change from the last few days. For a smaller step back, `Undo last change` and `Discard changes` are behind the three dots beside Publish, at the bottom right.',
+        body: '`History` shows every change from the last few days. For a smaller step back, `Undo last change` and `Discard changes` are behind the three dots at the bottom right.',
       },
       {
         anchor: 'publish',

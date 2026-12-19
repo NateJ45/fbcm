@@ -5,6 +5,7 @@ import { ASK, CHECKED, type Guide } from '../types.ts';
 export const startGuides: Guide[] = [
   {
     slug: 'start-here',
+    was: ['publish-later'],
     category: 'Start here',
     title: 'Start here: how this all works',
     icon: 'bulb',
@@ -24,10 +25,13 @@ export const startGuides: Guide[] = [
       steps(
         'Open what you want to change from the menu on the left.',
         'Change the words or the photos. It saves as you go, and only people in the Studio can see it.',
-        'Press the gold `Publish` button at the top right.',
+        'Press the gold `Publish` button. On a computer it is at the top right; on a phone it is at the bottom.',
         'Give it a few minutes. The website rebuilds itself and your change appears.',
       ),
       shot('publish-button'),
+      p(
+        'Want something to go live on a set day? Leave it as a draft and press `Publish` on that day.',
+      ),
       note(
         'caution',
         'Quick update is different: it publishes for you.',
@@ -45,7 +49,7 @@ export const startGuides: Guide[] = [
       trouble(
         'I made a mess of a page',
         p(
-          'If you have not published, visitors have seen nothing. Click the three dots beside the `Publish` button at the bottom right and choose `Discard changes`. The page goes back to what is on the website now. If you did publish it, see [Undo a change](guide:undo-earlier).',
+          'If you have not published, visitors have seen nothing. Click the three dots at the bottom right and choose `Discard changes`. The page goes back to what is on the website now. If you did publish it, see [Undo a change](guide:undo-earlier).',
         ),
       ),
       see('find-your-way', 'edit-a-page', 'quick-update'),

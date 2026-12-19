@@ -188,9 +188,6 @@ Wide screens: 7 parts to 5, the site's own split, one column below 1000px. No ca
 On a phone the order is: greeting, board, jobs, Needs you, website, recent edits. The board comes first because that is the reason a
 pastor opens it.
 
-**Coming up** is off: scheduled publishing is not switched on yet (`docs/PENDING.md`, the Studio kit). It can take the place under
-the board when it is.
-
 ## Lists as tables
 
 Ledger look: hairlines between rows, no outer box, column heads in small Sofia capitals.
@@ -218,7 +215,7 @@ Writing on the left, settings on the right, one bar on top with the way back, st
 | --------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Blog post       | Title, The post                           | Status; Summary (`excerpt`); Cover picture; Filed under (`categories`, `tags`, `author`, `publishedAt`, `updatedAt`); Web address; Google |
 | Banner          | Message, internal name, link              | Status with Show this banner; Dates (`startDate`, `endDate`); Style                                                                       |
-| Page            | Title, Sections                           | Status; Web address; Menu and footer; Google and sharing; Publish later                                                                   |
+| Page            | Title, Sections                           | Status; Web address; Menu and footer; Google and sharing                                                                                  |
 | Staff member    | Name, role, About them                    | Show on the Staff page; Photo; Contact (`email`, `phone`); Group and position; Web address                                                |
 | Ministry        | Name, headline, small line, summary, text | Photo; People to talk to; Goal and position; Web address                                                                                  |
 | Everything else | One column, as now                        | none                                                                                                                                      |
@@ -291,7 +288,7 @@ have picked Dark, so it must stay readable: ground `#14121B`, menu `#1C1926`, wo
 | Inbox, Contacts, Messages in the menu | The site has no forms of its own. They would need a database, which is not set up tonight                                                            |
 | Requests, Church accounts             | Not asked for; accounts would need owner decisions                                                                                                   |
 | Newsletter sending, RSVPs             | No mail provider. The Visitor is a PDF                                                                                                               |
-| Coming up, Scheduled tab              | Scheduled publishing is not switched on for editors                                                                                                  |
+| Coming up, Scheduled tab              | There is no scheduled publishing (removed, starter card 247): leave a draft and press Publish on the day                                             |
 | A setup checklist                     | The site has launched                                                                                                                                |
 | The notification bell                 | Its sources are mostly the tools above. Failed updates already show on Home and in the status line                                                   |
 | Sanity's promo cards and paid prompts | Hidden, as the shared code does                                                                                                                      |

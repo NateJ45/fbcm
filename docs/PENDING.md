@@ -18,7 +18,7 @@ sequence).
 
 ### 0c. Nathan: two workflow secrets are unset, `API_BIBLE_KEY` and `LOCKFILE_REPAIR_TOKEN` (found 2026-12-05)
 
-`deploy.yml` references `API_BIBLE_KEY`, which is not set. `dependabot-lockfile.yml` reads `LOCKFILE_REPAIR_TOKEN` as a **Dependabot** secret (card 232), not set on any family repo yet, so repair pushes still wait for a manual approve. Set them only if those features are wanted. (The same pass found `SANITY_API_WRITE_TOKEN` unset, so scheduled publishing had been skipping; it was set on 2026-12-05 and a manual `publish-due` run reached the publish step.)
+`deploy.yml` references `API_BIBLE_KEY`, which is not set. `dependabot-lockfile.yml` reads `LOCKFILE_REPAIR_TOKEN` as a **Dependabot** secret (card 232), not set on any family repo yet, so repair pushes still wait for a manual approve. Set them only if those features are wanted. (The same pass found `SANITY_API_WRITE_TOKEN` unset; it was set on 2026-12-05. Scheduled publishing is gone since 2026-12-19, but the weekly link check and "put it back the way it was" still use it.)
 
 ### 0a. Nathan: should Home open on the photo hero with a This Sunday card? (2026-10-27)
 
@@ -173,12 +173,6 @@ says what it waits on; every one of them fails closed or says "not set up yet" u
 - [ ] **Visitors card**: the site in Cloudflare Web Analytics, `CF_WEB_ANALYTICS_SITE_TAG` in
       `wrangler.jsonc` vars, the `CF_ANALYTICS_TOKEN` Worker secret (`CF_ACCOUNT_ID` is set).
       OPERATIONS.md, "Visitor numbers".
-- [ ] **Scheduled publishing is unproven, and slow.** Looked into 2026-12-19. The token works and the code reads
-      right, but no page has ever had a date to publish, so every run so far says "nothing scheduled is due". The job
-      asks for every 30 minutes and GitHub runs it about every 6 hours (200 runs since 2026-10-22, the longest gap 26
-      hours). The guide "Publish a page at a set time" and the box itself say it can be hours late and to look at the
-      page afterward. To prove it: the next time the office really wants a page later, watch that run. Then decide on
-      `features.comingUp`, and on a timer that keeps time (a Cloudflare cron trigger would).
 - [ ] **The publish webhook's filter** gains `"studioWeek"` and `"previewShare"` (OPERATIONS.md,
       "Rebuild webhook filter"), or every Sunday-checklist tick and every share link rebuilds the site.
 - [ ] **Morning change note**: needs the `SANITY_AUTH_TOKEN` read secret (the backup's), then
@@ -238,7 +232,7 @@ The design and how it was built are in `docs/agent/studio-design.md`. Left to do
 
 - [x] **Guides rewritten as wiki pages** (2026-12-19), with a glossary. How to write one: `docs/agent/studio-guides.md`.
 - [ ] **Four guides to follow signed in**, because the test bench cannot show them: what an office account sees under
-      `History` (it may be limited to administrators on this plan), the menu beside the bottom Publish on a post and on
+      `History` (it may be limited to administrators on this plan), the three dots at the bottom right on a post and on
       Church details, `Share a preview`, and editing in `Live preview`. Guides with a part nobody has followed carry no
       "checked" date; add it once they have been.
 - [ ] **"Add to menu" stays off in Live preview** (`preview.menu: false`): it only knows menu links made with the page
@@ -596,9 +590,7 @@ leaves open, with what closes each.
   item is missing `_type` or `_key`, and there are no orphan fields (data the schema does not
   declare), so no backfill and no unset was needed. `scripts/backfill-array-types.mjs` dry run:
   0 changes. Re-run the audit after any schema field is removed or any seed script changes.
-- **Not gated, on purpose.** `scripts/publish-due.mjs` (PORTABLE, run every 30 minutes by
-  `publish-due.yml` with `--apply`): adding the second factor means the workflow sets the
-  variable, which is a starter change plus a CI edit. `scripts/restore-dataset.mjs` (PORTABLE)
+- **Not gated, on purpose.** `scripts/restore-dataset.mjs` (PORTABLE)
   already refuses `production` without `--i-understand-this-overwrites-production`.
   `scripts/lib/pdf-pages.mjs` never writes to Sanity (it reads PDFs), despite the triage list.
 - **`seed-pages` dry run against the live dataset, 2026-10-13 (from a worktree).** Of the 11
@@ -776,7 +768,6 @@ changing the guide that mentions it in the same commit.
 - ~~**A new post's Author defaults to "Your Name"**~~ Fixed 2026-09-22
   (feat/settings-placeholders): no initial value; blank means no byline. All
   142 existing posts already carry a real author.
-- **"Publish automatically at"**: see "Scheduled publishing is unproven, and slow" in item 1f.
 - ~~**The workspace is still titled "My Studio"**~~ Fixed 2026-09-22
   (feat/studio-readability): now "First Baptist Studio", which is also what
   every image menu calls the Studio's own photo source. Since 2026-10-18 (card 110) the title is brand.config.json `name`, "First Baptist Church Muncie".

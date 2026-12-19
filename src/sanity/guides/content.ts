@@ -62,7 +62,6 @@ export const GUIDES_FOR_TYPE: Record<string, string[]> = {
     'photos',
     'copy-a-section',
     'share-a-preview',
-    'publish-later',
     'take-it-down',
   ],
   journalPage: ['blog-post'],
@@ -101,7 +100,6 @@ export const GUIDE_FOR_FIELD: FieldGuideMap = {
     alt: { guide: 'photos', section: 'Why every photo needs a description' },
     // The "Documents to download" section's list: The Visitor's issues live in one.
     docs: { guide: 'visitor-newsletter' },
-    publishAt: { guide: 'publish-later' },
   },
   types: {},
 };

@@ -13,6 +13,7 @@
 
 import { ClientRouter } from 'astro:transitions';
 import { withTrailingSlash } from '@/lib/href';
+import { pageTitle } from '@/lib/page-title';
 import { site } from '@/data/site';
 import { urlFor } from '@/lib/sanity';
 import { localBusinessSchema } from '@/lib/schemas';
@@ -146,20 +147,13 @@ const absOg = resolvedOg.startsWith('http') ? resolvedOg : new URL(resolvedOg, s
 const ogIsCard = resolvedOg === routeCard;
 const ogIsPng = ogIsCard || resolvedOg === site.assets.ogDefault;
 
-// Build the document title. If the editor-supplied seoTitle already contains
-// the brand name anywhere, use it verbatim. Otherwise append " | {site.name}"
-// so the tab + search-result line carries the brand. Strips a trailing suffix
-// once before evaluating so any legacy pre-baked suffix is handled.
-// ' | ', not an em-dash: CLAUDE.md rule 2 bans em-dashes in site copy, and a
-// <title> is the first copy a visitor reads. It was in all 142 post titles.
-const brandSuffix = ` | ${site.name}`;
-const cleanTitle = title.endsWith(brandSuffix)
-  ? title.slice(0, -brandSuffix.length)
-  : title;
-const hasBrandInline = cleanTitle.toLowerCase().includes(site.name.toLowerCase());
-const fullTitle = cleanTitle === site.name || hasBrandInline
-  ? cleanTitle
-  : `${cleanTitle}${brandSuffix}`;
+// Build the document title (src/lib/page-title.ts, card 246). If the editor-supplied seoTitle already
+// contains the brand name anywhere, it is used verbatim. Otherwise " | {site.name}" is added so the tab
+// and search-result line carry the brand, and a legacy pre-baked suffix is tidied once. No title at all
+// (an entry published with the box empty) gives the site's name, so one such entry cannot stop a build.
+// ' | ', not an em-dash: CLAUDE.md rule 2 bans em-dashes in site copy, and a <title> is the first copy
+// a visitor reads. It was in all 142 post titles.
+const { full: fullTitle } = pageTitle(title, site.name, '|');
 
 // The share picture's alt text: the page's full title, which is what a card
 // sets (the title over the wordmark) and the nearest honest words for a photo.

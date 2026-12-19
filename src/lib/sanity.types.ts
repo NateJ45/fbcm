@@ -2137,7 +2137,6 @@ export type Page = {
     _type: 'image';
   };
   hideFromSearch?: boolean;
-  publishAt?: string;
 };
 
 export type JournalCategoryReference = {
