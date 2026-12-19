@@ -1,8 +1,10 @@
 // Safe to edit by hand. How to write an entry: docs/agent/studio-guides.md, "The glossary".
 // The words every site shares (draft, publish, section and the like) come with the shared Studio.
 
+import type { GlossaryEntry } from '../../lib/guide-glossary.ts';
+
 /** This site's own words. An entry with the same `word` as a shared one replaces what it gives. */
-export const GLOSSARY = [
+export const GLOSSARY: GlossaryEntry[] = [
   {
     word: 'Studio',
     means:
@@ -59,10 +61,6 @@ export const GLOSSARY = [
       'The youth ministry newsletter. It is written in Church Trac, and the website copies it in.',
     also: ["Moose's Message"],
     guide: 'church-trac-content',
-  },
-  {
-    word: 'Wednesday Night Live',
-    means: "The church's Wednesday evening program.",
   },
   {
     word: 'Church Trac',
@@ -147,19 +145,43 @@ export const GLOSSARY = [
     means: 'The strip at the bottom of every page, with the address, the office hours and links.',
     guide: 'menus#The footer',
   },
+  // Shared words, said for this site and pointed at its own guides.
   {
-    word: 'Dropdown',
-    means: 'A word in the top menu that opens a short list of pages, like Our Church or News.',
-    guide: 'menus',
+    word: 'Alt text',
+    means:
+      'A sentence that says what a photo shows, for people who cannot see it. A screen reader reads it aloud.',
+    guide: 'photos',
   },
   {
-    word: 'Report',
+    word: 'Hotspot',
     means:
-      'A screen for administrators that shows how many people came to the website and what they did there.',
-    guide: 'reading-your-report',
-    mark: false,
+      'The spot you mark on a photo as the part that matters, usually a face, so it stays in view when the photo is cropped.',
+    guide: 'photos',
+  },
+  {
+    word: 'Redirect',
+    means:
+      'An old web address that sends people on to the right page, so a printed or saved link still works.',
+    guide: 'old-web-addresses',
+  },
+  {
+    word: 'Web address',
+    means: 'The end of a page\'s address, like "visit" in fbcmuncie.org/visit.',
+    guide: 'old-web-addresses',
+  },
+  {
+    word: 'Checkup',
+    means:
+      'A list of small things on the website worth fixing, like a link to a page that is gone.',
+    guide: 'needs-you',
   },
 ];
 
 /** Shared words this Studio has no use for, by `word`. */
-export const GLOSSARY_LEAVE_OUT: string[] = ['Popup', 'Hero', 'Share link', 'Banner message'];
+export const GLOSSARY_LEAVE_OUT: string[] = [
+  'Banner message',
+  'Hero',
+  'Popup',
+  'Short link',
+  'Slug',
+];
