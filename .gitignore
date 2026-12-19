@@ -120,3 +120,6 @@ tools/tutorial-videos/work/
 tools/tutorial-videos/chk/
 tools/**/*.mp3
 tools/**/*.wav
+
+# Pictures from tools/studio-bench/shoot.mjs (starter card 241)
+.studio-shots/

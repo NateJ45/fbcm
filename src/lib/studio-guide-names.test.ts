@@ -53,7 +53,16 @@ const SANITY_UI = new Set([
  * own buttons, kit/QuickUpdateTool.tsx), and the top-bar names set by
  * kit.config.ts toolTitles.
  */
-const KIT_UI = new Set(['Open it in the full editor', 'Post a photo', 'Content', 'Live preview']);
+const KIT_UI = new Set([
+  'Open it in the full editor',
+  'Post a photo',
+  'Content',
+  'Live preview',
+  'Photos and files',
+  // The interface's top bar (shell/BarMenus.tsx) and a table's links (studio-places.ts).
+  'New',
+  'Built-in pages',
+]);
 
 /** The phone's own menu items, quoted in the Quick update guide's home-screen tip. */
 const PHONE_UI = new Set(['Add to Home Screen', 'Add to Home screen']);
@@ -81,14 +90,14 @@ function files(dir: string, ext: RegExp): string[] {
   );
 }
 
-/** Every quoted string on a `title:` / `label:` / `.title(` line of the Studio source. */
+/** Every quoted string on a `title:` / `label:` / `newLabel:` / `.title(` line of the Studio source. */
 function studioNames(): Set<string> {
   const sources = [
     ...files('src/sanity', /\.(ts|tsx)$/).filter((f) => !f.includes(`${join('sanity', 'guides')}`)),
     join(ROOT, 'sanity.config.ts'),
   ];
   const names = new Set<string>();
-  const line = /(?:\btitle:|\blabel:|\bsubmitLabel:|\.title\(|\btext=)[^\n]*/g;
+  const line = /(?:\btitle:|\blabel:|\bsubmitLabel:|\bnewLabel:|\.title\(|\btext=)[^\n]*/g;
   const quoted = /'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g;
   for (const file of sources) {
     const text = readFileSync(file, 'utf8');

@@ -60,7 +60,7 @@ Site Guide, Checkup. Their Sanity user ids go into `staff` once they have accept
   Sermon Preview category so the home page names the sermon), a banner, a change this week, a short news post (new,
   filed under FBCM Events). Builders and tests: `src/lib/quick-updates.ts`, `quick-updates.test.ts`. A taken web
   address gets the date added (looked up with the client in `build`).
-- **Sunday checklist** gains "Post Sunday's sermon preview", ticked by a sermon preview published this week, with its
+- **Sunday checklist** (drawn as the hymn board on Home since 2026-12-19, `studio-design.md`) gains "Post Sunday's sermon preview", ticked by a sermon preview published this week, with its
   button opening Quick update.
 - **Home's big buttons**: "Update the staff list" made way for "Add this month's Visitor" (staff changes are rarer and
   stay on Your pages).

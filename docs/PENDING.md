@@ -236,11 +236,14 @@ Phase B is built (tours, data-only Quick update jobs, guide pictures, four clips
 - [ ] **The "How to" chip's marker draws as a long gold bar** (seen 2026-10-19): card 137 boxed it at 14 by 10; check
       signed in that it is fixed.
 
-### 1i. The new Studio interface (2026-12-18, designed, not built)
+### 1i. The new Studio interface (built 2026-12-19)
 
-The design is `docs/agent/studio-design.md`. It waits for the starter's shared shell, tables and editor to
-merge. Then: copy them in, fill in this site's config, run the checks at the foot of that page, reword the
-tour and guide lines that say "Click Content in the top bar", and retake the guide pictures of the old frame.
+The design and how it was built are in `docs/agent/studio-design.md`. Left to do:
+
+- [ ] **Guide pictures of the old frame.** The guides' words match the new Studio; pictures that show the old row of tabs
+      across the top still need retaking (`tools/guide-shots/capture.mjs`, list in `src/sanity/guides/shots.ts`), and the
+      short videos show the old frame too (`docs/agent/studio-videos.md`).
+- [ ] **A signed-in look** at Live preview, the Media library and Publish, which the test bench cannot show.
 
 ## Known gaps, deliberately open
 

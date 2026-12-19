@@ -132,7 +132,7 @@ export const guides: Guide[] = [
         items: [
           'Open the thing you want to change from the menu on the left.',
           'Edit the boxes. Your typing saves itself as a draft as you go.',
-          'When it looks right, click the green `Publish` button at the bottom right.',
+          'When it looks right, click the gold `Publish` button at the top right.',
           'Wait a few minutes, usually about two. The website rebuilds itself and your change appears.',
         ],
       },
@@ -150,22 +150,20 @@ export const guides: Guide[] = [
       {
         kind: 'bullets',
         items: [
-          '**Pages**: Home, the Blog page, and under `All other pages` every other page of the site (Visit, Who We Are, Beliefs, History, Staff, Ministries, Wedding, Give, The Visitor, Contact).',
-          '**Blog**: the posts, including the sermon previews, and their categories.',
-          '**People**: the staff members shown on the Staff page.',
-          '**Ministries**: each ministry’s words, photo and the people to talk to. The Ministries page reads from here.',
-          '**Church Trac forms**: the forms from Church Trac that can sit on a page, like the connection card.',
-          '**Site settings**: the service time, the address, office hours, the links to Church Trac, the menus, the notice banner and old web addresses.',
-          '**Help**: an overview of how the website works, and your church at a glance.',
+          '**Week by week**: the `Blog`, with the sermon previews in it, the `Banners` across the top of the website, and `The Visitor`.',
+          '**The website’s pages**: every page, in the order of the top menu. `Built-in pages`, above the list, has the home page and the Blog page. `Live preview` and `Photos and files` are here too.',
+          '**People and ministries**: the `Staff`, each of the `Ministries` with the people to talk to, and the `Church Trac forms` that can sit on a page.',
+          '**The church office**: `Church details and menus` has the service time, the address, office hours, the links to Church Trac, the menus and the footer. `Old web addresses`, the `Checkup` and the `Trash` are here too.',
+          '**About the website**: how the website works, and your church at a glance. Press the heading to open it.',
         ],
       },
-      { kind: 'h', text: 'The top bar' },
+      { kind: 'h', text: 'The screens you will use most' },
       {
         kind: 'bullets',
         items: [
-          '**Home** opens first: the Sunday checklist, whether your last change is on the website yet, and anything that needs fixing.',
+          '**Home** opens first: the hymn board for this coming Sunday, whether your last change is on the website yet, and anything that needs fixing.',
           '**Quick update** is for the weekly jobs done from a phone: the sermon preview, a banner, a change this week, a short news post or a photo.',
-          '**Content** is the menu on the left described above.',
+          '**Search**, at the top, finds any page, post or screen by name. **New**, beside it, starts a post, a banner or a page.',
           '**Live preview** shows the website with your unpublished changes in place.',
           '**Site Guide** is these guides, searchable and printable.',
           '**Checkup** looks over the whole website for things worth fixing.',
@@ -200,7 +198,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Click `Presentation` in the bar along the top of the Studio.',
+          'Click `Live preview` in the menu on the left.',
           'Pick the page from the list on the left. The real page appears in the middle.',
           'Click any words on the page. The boxes that hold them open on the right.',
           'Type. The page redraws as you go.',
@@ -210,13 +208,13 @@ export const guides: Guide[] = [
       {
         kind: 'callout',
         tone: 'primary',
-        title: 'Presentation shows your draft, not the live site.',
+        title: 'Live preview shows your draft, not the live site.',
         text: 'What you see there includes changes you have not published yet. That is the point: you see the page as it will be before anyone else does.',
       },
       { kind: 'h', text: 'Moving, adding and removing sections' },
       {
         kind: 'path',
-        items: ['Pages', 'All other pages', 'the page', 'Sections'],
+        items: ['Pages', 'the page', 'Sections'],
       },
       {
         kind: 'bullets',
@@ -274,13 +272,13 @@ export const guides: Guide[] = [
       },
       {
         kind: 'path',
-        items: ['Site settings', 'Site settings', 'Church details'],
+        items: ['The church office', 'Church details and menus', 'Church details'],
         link: { doc: 'siteSettings' },
       },
       {
         kind: 'steps',
         items: [
-          'Open `Site settings`, then `Site settings` again, then the `Church details` tab.',
+          'Open `Church details and menus`, under `The church office` in the menu. It opens on the `Church details` tab.',
           'Change `Service time`. Type it the way it should read, like "Sundays at 10:45 am".',
           "Check `How long the service runs`, `Street address`, `Office hours` and `Pastors' office hours` while you are there.",
           'Publish.',
@@ -296,7 +294,7 @@ export const guides: Guide[] = [
       { kind: 'h', text: 'Words the site fills in for you' },
       {
         kind: 'p',
-        text: 'Open a section that mentions the time and you will see something like `{time}` where the time goes. That is a **placeholder**: the site swaps it for the real value from Site settings. In `Presentation` you see the real value; in the box you see the placeholder. The same goes for the `Title in Google` and `Description in Google` boxes under `Search and sharing`. You can type these into any text box yourself:',
+        text: 'Open a section that mentions the time and you will see something like `{time}` where the time goes. That is a **placeholder**: the site swaps it for the real value from Site settings. In `Live preview` you see the real value; in the box you see the placeholder. The same goes for the `Title in Google` and `Description in Google` boxes under `Search and sharing`. You can type these into any text box yourself:',
       },
       {
         kind: 'bullets',
@@ -322,7 +320,7 @@ export const guides: Guide[] = [
       { kind: 'h', text: 'The brown section with the Sunday times' },
       {
         kind: 'p',
-        text: 'The brown `Sunday times and location` section ("Doors, parking and access" on the Visit page, "Find us on Sunday" on the Contact page) is changed on its page in `Presentation`. Each row on it has a `Small label`, a `Big line` and a line of `Text`. The row whose time matches the `Service time` in Site settings is drawn largest, so it moves by itself when the time changes.',
+        text: 'The brown `Sunday times and location` section ("Doors, parking and access" on the Visit page, "Find us on Sunday" on the Contact page) is changed on its page in `Live preview`. Each row on it has a `Small label`, a `Big line` and a line of `Text`. The row whose time matches the `Service time` in Site settings is drawn largest, so it moves by itself when the time changes.',
       },
       {
         kind: 'bullets',
@@ -398,13 +396,13 @@ export const guides: Guide[] = [
     body: [
       {
         kind: 'path',
-        items: ['Site settings', 'Announcement banner'],
+        items: ['Week by week', 'Banners'],
         link: { pane: 'settings;announcement' },
       },
       {
         kind: 'steps',
         items: [
-          'Open `Site settings`, then `Announcement banner`, then click the pencil button at the top of the list to start a new one.',
+          'Open `Banners` in the menu and press `New banner`.',
           'Give it an `Internal name` so you can find it later, like "Snow closing, January". Visitors never see this.',
           'Type the `Message`. Keep it to one sentence.',
           'Pick a `Style`: `Info` for everyday news, `Highlight` for good news, `Urgent` (red) for a closing or a warning.',
@@ -451,7 +449,7 @@ export const guides: Guide[] = [
     body: [
       {
         kind: 'path',
-        items: ['Site settings', 'Site settings', 'Church systems'],
+        items: ['The church office', 'Church details and menus', 'Church systems'],
         link: { doc: 'siteSettings' },
       },
       {
@@ -462,7 +460,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open `Site settings`, then `Site settings` again, then the `Church systems` tab.',
+          'Open `Church details and menus` in the menu, then the `Church systems` tab.',
           'Paste the new address into the box, for example the new giving page into `Online giving`.',
           'Publish. When the site rebuilds, every link that uses that box goes to the new address.',
           'Open the live site and click one of those links to check it lands where you expect.',
@@ -547,7 +545,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open `Church Trac forms` in the menu on the left and click the pencil button at the top of the list to make a new one.',
+          'Open `Church Trac forms` in the menu on the left and press `New form`.',
           'Give it a `Form name`, like "Connection card".',
           'Paste the code into `Embed code from Church Trac`. If the box turns red, read the message under it: it is usually the wrong code copied.',
           'Pick a `Form size`, then Publish.',
@@ -557,7 +555,7 @@ export const guides: Guide[] = [
       {
         kind: 'steps',
         items: [
-          'Open the page in `Presentation`, or under `Pages`.',
+          'Open the page in `Live preview`, or under `Pages`.',
           'Add a section and choose `Church Trac form` from the `Church` group.',
           'Type a `Heading`, and a few words beside the form if you like, then pick the form under `Form`.',
           'Publish. The form appears on the page after the rebuild.',
@@ -598,7 +596,7 @@ export const guides: Guide[] = [
     body: [
       {
         kind: 'path',
-        items: ['Blog', 'Posts'],
+        items: ['Week by week', 'Blog'],
         link: { pane: 'blog;journalEntry' },
       },
       {
@@ -632,7 +630,7 @@ export const guides: Guide[] = [
         items: [
           '`Date` fills itself in with today. Change it only if the post belongs to another date. A later date does not hold the post back: it goes live when you publish.',
           '`Tags` are optional short labels, like "Advent" or "Mark". Press Enter after each one.',
-          'To see the post in the site’s design before you publish it, click `Presentation` at the top and open the post from there. It needs its `Web address` first, and your changes show as you type.',
+          'To see the post in the site’s design before you publish it, click `Live preview` in the menu and open the post from there. It needs its `Web address` first, and your changes show as you type.',
         ],
       },
       {
@@ -660,7 +658,7 @@ export const guides: Guide[] = [
     body: [
       {
         kind: 'path',
-        items: ['People', 'Staff members'],
+        items: ['People and ministries', 'Staff'],
         link: { pane: 'people;staffMember' },
       },
       {
@@ -699,7 +697,7 @@ export const guides: Guide[] = [
       { kind: 'h', text: 'Deacons' },
       {
         kind: 'p',
-        text: 'The deacons are not staff members. They are listed in the "Our deacons" section on the Staff page, under the group photograph, with the deacon chair’s email. To change the list, open the Staff page in `Presentation`, click the names and type. If the photograph changes, keep the "left to right" order of the names matching it.',
+        text: 'The deacons are not staff members. They are listed in the "Our deacons" section on the Staff page, under the group photograph, with the deacon chair’s email. To change the list, open the Staff page in `Live preview`, click the names and type. If the photograph changes, keep the "left to right" order of the names matching it.',
       },
       {
         kind: 'seealso',
@@ -718,7 +716,7 @@ export const guides: Guide[] = [
     body: [
       {
         kind: 'path',
-        items: ['Ministries', 'the ministry'],
+        items: ['People and ministries', 'Ministries', 'the ministry'],
         link: { pane: 'ministry' },
       },
       {
@@ -747,7 +745,7 @@ export const guides: Guide[] = [
         kind: 'bullets',
         items: [
           'A ministry with no `Photo` shows its text on its own, full width. Adult and Outreach are like that today.',
-          'Everything else on the Ministries page (the Sunday timeline, "Sunday, room by room", the parents’ questions) is ordinary page sections. Change those on the page in `Presentation`.',
+          'Everything else on the Ministries page (the Sunday timeline, "Sunday, room by room", the parents’ questions) is ordinary page sections. Change those on the page in `Live preview`.',
         ],
       },
       { kind: 'seealso', items: ['Add, change or remove a staff member'] },
@@ -764,12 +762,12 @@ export const guides: Guide[] = [
     body: [
       {
         kind: 'path',
-        items: ['Pages', 'All other pages', 'Who we are'],
+        items: ['Pages', 'Who we are'],
         link: { doc: 'page-who-we-are', type: 'page' },
       },
       {
         kind: 'p',
-        text: 'Like every page, open it in `Presentation` and click the words to change them, or open the page and add one of these four sections from the `Church` group in the `Add item...` menu.',
+        text: 'Like every page, open it in `Live preview` and click the words to change them, or open the page and add one of these four sections from the `Church` group in the `Add item...` menu.',
       },
       { kind: 'h', text: 'Watchword (Praise and Proclaim)' },
       {
@@ -828,7 +826,7 @@ export const guides: Guide[] = [
       { kind: 'h', text: 'Choosing from the church’s photos' },
       {
         kind: 'p',
-        text: 'Every photo ever uploaded is kept in the **Media library**: click `Media` in the bar along the top of the Studio to see them all. Photos there can carry **tags**, short labels such as a year, an event or a ministry. The `Tags` list on the right of the Media screen shows them, and `Add filter` at the top narrows the photos to one tag. When you choose `Media` from inside a page, the same library opens, with the same tags and the same search box.',
+        text: 'Every photo ever uploaded is kept in the **Media library**: click `Photos and files` in the menu to see them all. Photos there can carry **tags**, short labels such as a year, an event or a ministry. The `Tags` list on the right of the Media screen shows them, and `Add filter` at the top narrows the photos to one tag. When you choose `Media` from inside a page, the same library opens, with the same tags and the same search box.',
       },
       {
         kind: 'p',
@@ -885,13 +883,13 @@ export const guides: Guide[] = [
       },
       {
         kind: 'path',
-        items: ['Site settings', 'Old web addresses'],
+        items: ['The church office', 'Old web addresses'],
         link: { pane: 'settings;redirect' },
       },
       {
         kind: 'steps',
         items: [
-          'Open `Site settings`, then `Old web addresses`, then the `+` button.',
+          'Open `Old web addresses` in the menu, then press `New old address`.',
           'In `Old address (that should forward)`, type the old address starting with a slash, like /easter.',
           'In `Send them to`, type where it should go, like /visit, or a full address starting with https://.',
           'Leave `Permanent move?` on unless the forward is only for a few weeks.',
@@ -985,11 +983,11 @@ guides.push(
       {
         kind: 'bullets',
         items: [
-          '**Sunday checklist**: the weekly jobs that keep the website current. Most check themselves.',
+          '**The hymn board**: this coming Sunday, with the weekly jobs that keep the website current. Most fill in by themselves.',
           '**Is it live?**: whether the change you last published is on the website yet.',
           '**Fix-it list**: the things the Checkup found, by name, like a picture with no description. `Edit` opens it at the right spot.',
           '**Visitors**: how many people visited in the last 7 days against the week before, the most-read pages and how people found the website.',
-          '**Your pages**: every page you can change, in groups, one click each. Pages you build yourself are added to it automatically.',
+          '**Your pages**: every page you can change, one click each. Pages you build yourself are added to it automatically.',
           '**Pick up where you left off**: anything you changed but have not published yet.',
         ],
       },
@@ -1117,7 +1115,7 @@ guides.push(
       { kind: 'shot', key: 'quick-update-tiles' },
       {
         kind: 'p',
-        text: 'Fill in the boxes and press the button at the bottom. Everything but a photo is published straight away, and the website updates in a few minutes. To change it later, press `Open it in the full editor`, or find it in `Content`: banners under Site settings, `Announcement banner`, posts under `Blog`.',
+        text: 'Fill in the boxes and press the button at the bottom. Everything but a photo is published straight away, and the website updates in a few minutes. To change it later, press `Open it in the full editor`, or find it under `Banners` or `Blog` in the menu.',
       },
       {
         kind: 'callout',
@@ -1145,7 +1143,7 @@ guides.push(
     body: [
       {
         kind: 'p',
-        text: 'Home has a card called **Sunday checklist** with the jobs that keep the website current each week. Three check themselves when the website can see they are done:',
+        text: 'Home opens with a **hymn board** for this coming Sunday: the service time, and the jobs that keep the website current each week. The small window at the end of a row turns gold when that job is done. Three fill in by themselves when the website can see they are done:',
       },
       {
         kind: 'bullets',
@@ -1157,7 +1155,7 @@ guides.push(
       },
       {
         kind: 'p',
-        text: "The website cannot see inside YouTube or Church Trac, so **Sunday's livestream** and **this week's events** have a box you check yourself. Checks start fresh every Monday.",
+        text: "The website cannot see inside YouTube or Church Trac, so **Sunday's livestream** and **this week's events** have a window you press yourself. The board is wiped clean every Monday.",
       },
       { kind: 'shot', key: 'home-checklist' },
       {
@@ -1211,7 +1209,7 @@ guides.push(
       {
         kind: 'steps',
         items: [
-          'Go to `Pages`, then `All other pages`, and press the `+` button at the top of the list.',
+          'Press `New` at the top of the Studio, then `Page from a template`.',
           'Pick a starting point. They are grouped: Visitors (a special service, an event), Ministries, Life events (baptism, membership, funerals), Church year (Christmas, Easter, VBS and more), News and records, and Blank.',
           'Give the page a title and press `Generate` beside the web address.',
           'Go through the sections and replace every line that starts with **Example:**. A yellow note marks each one until you do.',
@@ -1320,7 +1318,7 @@ guides.push(
       {
         kind: 'steps',
         items: [
-          'Open the Studio and tap `Quick update` (on Home it is also a button on the Sunday checklist).',
+          'Open the Studio and tap `Quick update` (on Home it is also a link on the hymn board).',
           "Tap `Post Sunday's sermon preview`.",
           "Type the sermon's title, the Bible passage, who is preaching and a sentence or two about it.",
           'Add more if you like. Leave a blank line between paragraphs.',
@@ -1383,7 +1381,7 @@ guides.push(
       { kind: 'h', text: 'Or on the page itself' },
       {
         kind: 'path',
-        items: ['Pages', 'All other pages', 'The Visitor', 'The Visitor'],
+        items: ['Week by week', 'The Visitor'],
         link: { doc: 'page-visitor', type: 'page' },
       },
       {
@@ -1484,7 +1482,7 @@ guides.push(
       {
         kind: 'bullets',
         items: [
-          '**Watch live**: the home page’s Watch live link goes to the church’s next scheduled stream. Schedule Sunday’s stream on YouTube during the week, and check it on the Sunday checklist.',
+          '**Watch live**: the home page’s Watch live link goes to the church’s next scheduled stream. Schedule Sunday’s stream on YouTube during the week, and tick it on the hymn board on Home.',
           '**Last Sunday**: after the service, the website finds the recording on the church’s YouTube channel and shows it as last Sunday’s replay. It looks again on Sunday afternoon and Monday morning.',
           '**The YouTube channel**: the address is in Site settings, `Church details`, `YouTube channel`. Change it only if the church moves to a new channel.',
         ],
@@ -1576,13 +1574,13 @@ guides.push(
     body: [
       {
         kind: 'path',
-        items: ['Site settings', 'Site settings', 'Menus'],
+        items: ['The church office', 'Church details and menus', 'Menus'],
         link: { doc: 'siteSettings', field: 'navItems' },
       },
       {
         kind: 'steps',
         items: [
-          'Open `Site settings`, then `Site settings` again, then the `Menus` tab.',
+          'Open `Church details and menus` in the menu, then the `Menus` tab.',
           '`Top menu` has the links along the top. "Our Church" and "News" are dropdowns: open one to see its links.',
           'To add a link, click `Add item`, type the `Label`, choose `A page on this site` and pick the page.',
           'Drag the dotted handle on the left of a row to move it.',

@@ -1,9 +1,44 @@
 # The Studio's own design: First Baptist Church Muncie
 
-Written 2026-12-18, before the build (phase 1 of the family-wide Studio interface work). Status: **design only, nothing here is
-live yet.** The shared structure (side menu, top bar, command palette, tables, focused editor) comes from
+Written 2026-12-18, built 2026-12-19. The design is live in the code; **"As built", right below, lists where the build differs from
+the plan**, and wins where the two disagree. The shared structure (side menu, top bar, command palette, tables, focused editor) comes from
 `ncs-astro-sanity-starter`; this page says what fills it here and how it looks. It builds on `studio-plan.md` (who edits and their
 jobs), `studio-kit.md` (the tools that exist today) and `DESIGN.md` (the site's design language).
+
+## As built (2026-12-19)
+
+Where things are:
+
+| What                                                        | File                                                                       |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Menu, colours, Home's cards, tables, editor, reminders      | `src/sanity/studioInterface.config.ts`                                     |
+| What the settings cannot say: faces, gold button, the board | `src/sanity/office/office.css`                                             |
+| The hymn board on Home                                      | `src/sanity/office/HymnBoard.tsx`, words in `src/lib/studio-hymn-board.ts` |
+| The masthead                                                | `src/sanity/office/Masthead.tsx`                                           |
+| "Start a page", every page template on one screen           | `src/sanity/office/StartAPage.tsx`                                         |
+| The order of pages and staff, shared by lists and tables    | `src/lib/desk-order.ts`                                                    |
+| The shared interface (PORTABLE, never edited here)          | `src/sanity/interface/`, guide in `studio-interface.md`                    |
+
+`src/lib/hymn-board.ts` is the WEBSITE's hymn board ("What to Expect"), not this one.
+
+Different from the plan below, and why:
+
+- **One row for Church details and menus.** Two rows opening the same document would both show as the open one.
+- **Help has a folded group of its own** at the end of the menu, "About the website": how the website works, and your church at a glance.
+- **The tables have one extra column each**, the most the shared tables allow. Blog shows category and author together; banners show their
+  style; staff, their role. The wider "as a table" lists for posts and staff are kept, one click away in the row of links above each table.
+- **New > Page from a template opens "Start a page"**, because the shared New menu cannot show a choice of templates. "New blank page" on the Pages table
+  makes an empty one.
+- **Home has the shared two columns** (wide and narrow), not 7 to 5. The four jobs are a row of buttons under the greeting.
+- **"Needs a fix" is red words on a pale tint**, not solid red: a picture with no description is a job, not an alarm.
+- **Titles are in sentence case Castoro.** The all-capitals titling face is for the board only; long post titles were hard to read in it.
+- **Messages is not listed anywhere**, search included, because the shared menu hides a tool from both. It still opens at
+  `/studio/messages`. The site has no forms, so it has nothing to show.
+- **Field comments stay on** because `OPERATIONS.md` ("Field comments") tells the office how to use them. Sanity's Tasks panel is off: nothing here used it.
+- **Phones** open the menu with the person's name at the top, as the shared drawer does, not the masthead.
+- **No bell.** A failed website update already shows on Home and in the line under the top bar.
+
+To look at it without signing in: `node tools/studio-bench/shoot.mjs` (this site's screens are in `tools/studio-bench/screens.json`).
 
 ## The idea in one paragraph
 

@@ -91,6 +91,7 @@ person or a document type; everything site-specific comes in through `kitConfig`
   the type. **A site's publish webhook filter must skip it too**, or a tick rebuilds the site: add `"studioWeek"` to
   the deny-list (and `"studioStaff"`, the marks document, card 175). `KIT_BOOKKEEPING_TYPES` in `studio-kit.ts` lists
   both for the kit's own queries. `thisWeekTitle` renames the card ("Sunday checklist").
+  Here Home draws the same checklist as the hymn board (`src/sanity/office/HymnBoard.tsx`, `studio-design.md`).
 - **Is it live?**: `/build-info.json` against the newest published `_updatedAt`. Up to date, Updating, or (after
   `liveSlowAfterMinutes`) "taking longer than usual". Re-checks every minute. Until the Sanity publish webhook is set
   up, a publish waits for the next deploy, and the card says so after `liveSlowAfterMinutes`. Card 111: when the
