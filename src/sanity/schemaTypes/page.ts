@@ -18,9 +18,9 @@
 import { defineType, defineField } from 'sanity';
 import { DocumentsIcon } from '@sanity/icons/Documents';
 import { SECTION_TYPES, sectionArrayOptions } from './sections';
-import { PUBLISH_AT_GROUP, publishAtField } from './_publishAt';
 import { seoFields } from './_seoFields';
 import { RESERVED_SLUGS } from '../../lib/reservedSlugs';
+import { addressRule } from '../addressRule';
 import { pageBuilderAuthoring } from '../pageBuilderAuthoring';
 
 export const page = defineType({
@@ -32,7 +32,6 @@ export const page = defineType({
     { name: 'content', title: 'Page', default: true },
     { name: 'menu', title: 'Footer and archive' },
     { name: 'seo', title: 'Search and sharing' },
-    PUBLISH_AT_GROUP,
   ],
   fields: [
     defineField({
@@ -52,15 +51,8 @@ export const page = defineType({
       description:
         "The end of the page's address, like visit for fbcmuncie.org/visit. Click Generate to make one from the title. Once the page is published, changing this files a forward from the old address for you.",
       options: { source: 'title', maxLength: 96 },
-      validation: (Rule) =>
-        Rule.required().custom((slug) => {
-          const v = slug?.current;
-          if (!v) return 'Click Generate to make the web address.';
-          if (RESERVED_SLUGS.has(v))
-            return `"${v}" is already taken by a part of the website. Pick a different address.`;
-          if (!/^[a-z0-9-]+$/.test(v)) return 'Use only small letters, numbers and dashes.';
-          return true;
-        }),
+      // Small letters, numbers and dashes; a page already live at an untidy address only warns.
+      validation: addressRule({ reserved: RESERVED_SLUGS }),
     }),
     defineField({
       name: 'pageBuilder',
@@ -138,7 +130,7 @@ export const page = defineType({
       type: 'boolean',
       group: 'menu',
       description:
-        'An archived page comes off the website but stays here, so it can be put back. Use Archive and Restore in the menu beside Publish, then publish.',
+        'An archived page comes off the website but stays here, so it can be put back. Use Archive and Restore in the three dots at the bottom right, then publish.',
     }),
 
     // ── Search & sharing ──────────────────────────────────────────────────────
@@ -182,15 +174,6 @@ export const page = defineType({
         }),
       },
     }),
-
-    // ── Publishing ────────────────────────────────────────────────────────────
-    // Free-tier scheduled publishing; see ./_publishAt.ts.
-    {
-      ...publishAtField(),
-      // The shared words promise half an hour. Here the job runs every few hours.
-      description:
-        'Set a date and time and keep the page as a draft, and it publishes itself. It can be several hours late, so look at the website afterward. Times are your own local time. Empty this box before then to call it off.',
-    },
   ],
   preview: {
     select: {

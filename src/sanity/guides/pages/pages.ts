@@ -1,6 +1,6 @@
 // Safe to edit by hand. Guides: Pages. How to write one: docs/agent/studio-guides.md.
 import { h, more, note, p, see, shot, steps, table, trouble, where } from '../blocks.ts';
-import { ASK, CHECKED, type Guide } from '../types.ts';
+import { CHECKED, type Guide } from '../types.ts';
 
 export const pageGuides: Guide[] = [
   {
@@ -83,7 +83,7 @@ export const pageGuides: Guide[] = [
       trouble(
         'I removed the wrong section',
         p(
-          'Click the three dots beside `Publish` at the bottom right and choose `Undo last change`. It steps back one change at a time.',
+          'Click the three dots at the bottom right and choose `Undo last change`. It steps back one change at a time.',
         ),
       ),
       see('copy-a-section', 'reuse-sections', 'edit-a-page'),
@@ -178,35 +178,6 @@ export const pageGuides: Guide[] = [
     ],
   },
   {
-    slug: 'publish-later',
-    category: 'Pages',
-    title: 'Publish a page at a set time',
-    icon: 'clock',
-    lead: 'Get a page ready now and let it publish itself. Look afterwards to be sure it did.',
-    diy: 'self',
-    body: [
-      steps(
-        'Open the page and click its `Publishing` tab.',
-        'Under `Publish automatically at`, pick the day and time.',
-        'Leave it there. Pressing `Publish` would publish it now.',
-        'After that time, open the page on the website and check that it is there.',
-      ),
-      note(
-        'caution',
-        'It can be several hours late.',
-        'The website looks for pages to publish a few times a day, not on the minute. If it has to be up by a certain hour, set it for the day before or press `Publish` yourself.',
-      ),
-      trouble(
-        'The page did not publish itself',
-        p(
-          `Open it and press \`Publish\`. Then tell ${ASK} which page it was and the time you had picked.`,
-        ),
-      ),
-      p('To call it off, empty the box before the time comes.'),
-      see('website-status', 'share-a-preview', 'take-it-down'),
-    ],
-  },
-  {
     slug: 'share-a-preview',
     category: 'Pages',
     title: 'Show someone before it goes live',
@@ -216,7 +187,7 @@ export const pageGuides: Guide[] = [
     body: [
       steps(
         'Open the page you are working on.',
-        'In the row of small icons at its top right, click `Share a preview`.',
+        'Click the three dots at the bottom right and choose `Share a preview`.',
         'Pick how long the link should work.',
         'Click `Make the link`, then `Copy`, and paste it into an email or a message.',
       ),
@@ -232,7 +203,7 @@ export const pageGuides: Guide[] = [
       more(
         'It says preview links are not set up',
         p(
-          'Use `Copy share link` instead. It is behind the three dots beside `Publish` at the bottom right, and the link works for about an hour.',
+          'Use `Copy share link` instead. It is behind the three dots at the bottom right, and the link works for about an hour.',
         ),
       ),
       see('live-preview', 'edit-a-page'),
@@ -250,7 +221,7 @@ export const pageGuides: Guide[] = [
       h('Save one'),
       steps(
         'Open the page that has the section you like.',
-        'Click the three dots beside `Publish` at the bottom right, and choose `Save a section as preset...`.',
+        'Click the three dots at the bottom right, and choose `Save a section as preset...`.',
         'Pick the section and give it a name you will know later.',
         'Click `Save section`.',
       ),

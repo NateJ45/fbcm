@@ -88,7 +88,6 @@ const FIELD_HELPERS = {
   proseBody: 'first-arg',
   headingAccentField: ['headingAccent'],
   columnsField: ['columns'],
-  publishAtField: ['publishAt'],
   anchorField: ['anchor'],
   seoFields: ['seoPreview', 'seoTitle', 'seoDescription', 'seoImage', 'hideFromSearch'],
 };

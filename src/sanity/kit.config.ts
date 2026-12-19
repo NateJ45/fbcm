@@ -13,12 +13,13 @@
 //
 // Honest placeholders (2026-10-18): giving, forms, the calendar and prayer
 // requests move to Church Trac when the church has set it up, so nothing here
-// pretends they work in the Studio. "Publish automatically at" waits on a
-// GitHub secret (docs/PENDING.md), so Home's Coming up card is off until then.
+// pretends they work in the Studio.
 // =============================================================================
 
 import type { KitConfig } from './kit/types';
 import { genericRules, itemsOf, plural, type CheckupRule } from '../lib/studio-checkup';
+import { addressRules } from '../lib/studio-checkup-addresses';
+import { RESERVED_SLUGS } from '../lib/reservedSlugs';
 import {
   guides,
   GUIDE_CATEGORIES,
@@ -442,6 +443,16 @@ export const kitConfig: KitConfig = {
       }),
       expiredNotices,
       staffWithoutPhoto,
+      // Card 245: redirects the build had to leave out, and untidy addresses. A route for every
+      // type with a page of its own (src/pages), no trailing slash.
+      ...addressRules({
+        reserved: RESERVED_SLUGS,
+        routes: {
+          page: (slug) => `/${slug}`,
+          journalEntry: (slug) => `/post/${slug}`,
+          journalCategory: (slug) => `/blog/category/${slug}`,
+        },
+      }),
     ],
     ignoreTypes: ['sectionPreset', 'studioGuide', 'studioNotes', 'redirect'],
   },
@@ -649,10 +660,6 @@ export const kitConfig: KitConfig = {
     // The Report tool (card 218): on when the build has PUBLIC_BOARD_REPORT=true
     // (deploy.yml passes the repository variable). Its parts are src/config/board.ts.
     report: envVal('PUBLIC_BOARD_REPORT') === 'true',
-    // Off until scheduled publishing works (the SANITY_API_WRITE_TOKEN repo
-    // secret, docs/PENDING.md): a card listing drafts that never publish
-    // themselves would mislead. Switch on with the secret.
-    comingUp: false,
     // Card 110: the status line under the top bar, and the help panel.
     navbarStatus: true,
     helpPanel: true,

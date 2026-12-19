@@ -26,7 +26,6 @@
 //   - A hero group: background image, eyebrow, headline, subhead, script accent
 //   - A page-builder group: the full SECTION_TYPES (general blocks) + additionalSections
 //   - A SEO group: seoTitle, seoDescription, seoImage
-//   - A Publishing group: publishAt (free-tier scheduled publishing)
 //   - Any extra groups / fields you append via the `extra` argument
 //
 // IMPORTANT: after adding a new singleton you must run `npm run typegen` and
@@ -37,7 +36,6 @@
 import { defineType, defineField } from 'sanity';
 import { SECTION_TYPES, additionalSectionsField, sectionArrayOptions } from './sections';
 import { pageBuilderAuthoring } from '../pageBuilderAuthoring';
-import { PUBLISH_AT_GROUP, publishAtField } from './_publishAt';
 
 interface PageDefaults {
   heroEyebrow?: string;
@@ -76,7 +74,6 @@ export function definePageSingleton(
       { name: 'hero', title: 'Hero' },
       { name: 'builder', title: 'Page sections' },
       { name: 'seo', title: 'SEO' },
-      PUBLISH_AT_GROUP,
       ...(extra.groups ?? []),
     ],
     fields: [
@@ -180,15 +177,6 @@ export function definePageSingleton(
         options: { hotspot: true },
         fields: [defineField({ name: 'alt', title: 'Alt text', type: 'string' })],
       }),
-
-      // ── Publishing ────────────────────────────────────────────────────────
-      // Free-tier scheduled publishing; see ./_publishAt.ts.
-      {
-        ...publishAtField(),
-        // The shared words promise half an hour. Here the job runs every few hours.
-        description:
-          'Set a date and time and keep the page as a draft, and it publishes itself. It can be several hours late, so look at the website afterward. Times are your own local time. Empty this box before then to call it off.',
-      },
 
       // ── Per-page extras ───────────────────────────────────────────────────
       ...(extra.fields ?? []),
