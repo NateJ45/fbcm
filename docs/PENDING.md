@@ -236,6 +236,12 @@ Phase B is built (tours, data-only Quick update jobs, guide pictures, four clips
 - [ ] **The "How to" chip's marker draws as a long gold bar** (seen 2026-10-19): card 137 boxed it at 14 by 10; check
       signed in that it is fixed.
 
+### 1i. The new Studio interface (2026-12-18, designed, not built)
+
+The design is `docs/agent/studio-design.md`. It waits for the starter's shared shell, tables and editor to
+merge. Then: copy them in, fill in this site's config, run the checks at the foot of that page, reword the
+tour and guide lines that say "Click Content in the top bar", and retake the guide pictures of the old frame.
+
 ## Known gaps, deliberately open
 
 ### 1h. The e2e job is pinned to ubuntu-24.04 (2026-10-30)
