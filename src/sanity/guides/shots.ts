@@ -5,7 +5,7 @@
 // A guide asks for a picture by KEY, so the guide text stays the same on every
 // site while each site draws its own screenshots:
 //
-//     { kind: 'shot', key: 'publish-button' }          // in guides/content.ts
+//     { kind: 'shot', key: 'publish-button' }          // in guides/pages/*.ts
 //
 // and this file says what that key shows on THIS site: the image in
 // public/guide-shots/ and the marks laid over it. A key with no entry here
@@ -27,104 +27,107 @@
 import type { GuideShotData } from '../../lib/studio-look.ts';
 
 export const GUIDE_SHOTS: Record<string, GuideShotData> = {
-  // Captured 2026-10-19 from the kit harness (/kit-harness/studio/, a pretend
-  // administrator reading the public dataset; avatar hidden). The rest of the
-  // keys the guides ask for are below; each was taken with tools/guide-shots/capture.mjs
-  // (tools/guide-shots/shots.json) on 2026-10-19. Only publish-button still draws the wireframe.
-  'quick-update-tiles': {
-    src: '/guide-shots/quick-update-tiles.webp',
-    alt: 'Quick update on a phone: big buttons for Post a photo, the sermon preview, a banner, a change this week and a short news post.',
-    width: 390,
-    height: 877,
+  // Taken 2026-12-19 on the Studio test bench (tools/studio-bench/, `--hold`), which shows the real
+  // Studio over made-up data, so nothing typed for a picture is saved. The Studio there is signed in
+  // as a pretend "Ann Harness".
+  // To retake one: hold the bench open, go to the screen from inside the Studio (its inner addresses
+  // have no page of their own), shoot at 1280 wide and double density, and crop to the part that matters.
+  'publish-button': {
+    src: '/guide-shots/publish-button.webp',
+    alt: 'A page open in the Studio with an unpublished change. Its name is at the top left and the gold Publish button at the top right.',
+    width: 995,
+    height: 330,
     marks: [
-      { kind: 'ring', x: 26.7, y: 24.3, w: 63.6, h: 6.7 },
-      { kind: 'stone', x: 94, y: 27.7, label: 'The sermon preview, every week.' },
-      { kind: 'ring', x: 26.7, y: 60.8, w: 63.6, h: 9.7 },
-      { kind: 'stone', x: 94, y: 65.6, label: 'A snow day: red, and gone after Sunday.' },
+      { kind: 'ring', x: 88.2, y: 4.8, w: 11.3, h: 13.3 },
+      { kind: 'stone', x: 85.5, y: 25, label: 'Gold means there is something to publish.' },
     ],
   },
   'home-checklist': {
     src: '/guide-shots/home-checklist.webp',
-    alt: "Home's Sunday checklist: the sermon preview, a blog post, banners that have ended, the livestream and this week's events, with one already checked.",
-    width: 526,
-    height: 712,
+    alt: "The hymn board on Home, headed with the coming Sunday's date. Rows for worship, sermon, blog, banner, stream and dates, with a small window at the end of each. One window is gold.",
+    width: 594,
+    height: 628,
     marks: [
-      { kind: 'stone', x: 94, y: 12.2, label: 'Ticks itself once the preview is published.' },
-      { kind: 'stone', x: 94, y: 66.2, label: 'Tick this one yourself.' },
+      { kind: 'ring', x: 65.5, y: 28.3, w: 20.9, h: 5.1 },
+      { kind: 'stone', x: 86.4, y: 28.3, label: 'Click this to do the job.' },
+      { kind: 'ring', x: 88.4, y: 67.2, w: 5.7, h: 6.1 },
+      { kind: 'stone', x: 94.1, y: 67.2, label: 'Tick this one yourself.' },
     ],
   },
-  'quick-sermon-form': {
-    src: '/guide-shots/quick-sermon-form.webp',
-    alt: 'The sermon preview form on Quick update, filled in with a sample title, passage, preacher and summary, with the button to post it below.',
-    width: 600,
-    height: 1100,
+  'quick-update-tiles': {
+    src: '/guide-shots/quick-update-tiles.webp',
+    alt: "Quick update on a phone: a column of large buttons for a photo, Sunday's sermon preview, a banner and a change this week.",
+    width: 390,
+    height: 1005,
     marks: [
-      { kind: 'ring', x: 2.8, y: 14.1, w: 94.3, h: 9.4 },
-      { kind: 'stone', x: 98, y: 13.7, label: "The sermon's title." },
-      { kind: 'ring', x: 2.8, y: 25.9, w: 94.3, h: 9.4 },
-      { kind: 'stone', x: 98, y: 25.5, label: 'The passage.' },
-      { kind: 'ring', x: 2.8, y: 87.7, w: 94.3, h: 5.2 },
-      { kind: 'stone', x: 98, y: 87.3, label: 'Post it.' },
+      { kind: 'ring', x: 5.1, y: 50, w: 89.7, h: 16.9 },
+      { kind: 'stone', x: 94.9, y: 50, label: 'The sermon preview, every week.' },
+      { kind: 'ring', x: 5.1, y: 81.9, w: 89.7, h: 17.3 },
+      { kind: 'stone', x: 94.9, y: 81.9, label: 'A snow day: red, and gone after Sunday.' },
     ],
   },
   'banner-form': {
     src: '/guide-shots/banner-form.webp',
-    alt: 'The Put up a banner form: a box for the message, the last day to show it, an optional link and the button that puts it on the website.',
-    width: 600,
-    height: 900,
+    alt: 'A new banner open in the Studio, with boxes for the Internal name and the Message, and the switch and dates at the right.',
+    width: 995,
+    height: 725,
     marks: [
-      { kind: 'ring', x: 2.8, y: 17.2, w: 94.3, h: 20.5 },
-      { kind: 'stone', x: 98, y: 16.8, label: 'One short sentence.' },
-      { kind: 'ring', x: 2.8, y: 40.6, w: 94.3, h: 9.3 },
-      { kind: 'stone', x: 98, y: 40.2, label: 'It comes down after this day.' },
-      { kind: 'ring', x: 2.8, y: 67.2, w: 94.3, h: 6.3 },
-      { kind: 'stone', x: 98, y: 66.8, label: 'Press this.' },
-    ],
-  },
-  'quick-visitor-form': {
-    src: '/guide-shots/quick-visitor-form.webp',
-    alt: "The Add this month's Visitor form: the month, the year, the newsletter PDF and the button that adds it.",
-    width: 600,
-    height: 900,
-    marks: [
-      { kind: 'ring', x: 2.8, y: 17.2, w: 94.3, h: 10.9 },
-      { kind: 'stone', x: 98, y: 16.8, label: 'The month on the front.' },
-      { kind: 'ring', x: 2.8, y: 45.5, w: 94.3, h: 10.9 },
-      { kind: 'stone', x: 98, y: 45, label: 'The PDF.' },
-      { kind: 'ring', x: 2.8, y: 59.3, w: 94.3, h: 6.3 },
-      { kind: 'stone', x: 98, y: 58.8, label: 'Add it.' },
+      { kind: 'ring', x: 3.2, y: 67.2, w: 52, h: 5.8 },
+      { kind: 'stone', x: 55.2, y: 67.2, label: 'One short sentence.' },
+      { kind: 'ring', x: 62.6, y: 33.5, w: 35.2, h: 16 },
+      { kind: 'stone', x: 97, y: 33.5, label: 'This has to be on.' },
+      { kind: 'ring', x: 88.2, y: 2.2, w: 11.3, h: 6.1 },
+      { kind: 'stone', x: 85.5, y: 11.5, label: 'Then publish.' },
     ],
   },
   'new-post-form': {
     src: '/guide-shots/new-post-form.webp',
-    alt: 'A new blog post open in the editor, with the Title, Web address and Short summary boxes.',
-    width: 839,
-    height: 820,
+    alt: 'A new blog post open in the Studio, with a title typed in and the Web address box beside it, still empty.',
+    width: 995,
+    height: 470,
     marks: [
-      { kind: 'ring', x: 13.9, y: 43.4, w: 72.2, h: 16.6 },
-      { kind: 'stone', x: 86.8, y: 42.9, label: 'Type the title, then press Generate.' },
+      { kind: 'ring', x: 3.2, y: 76.4, w: 52, h: 8.5 },
+      { kind: 'stone', x: 55.2, y: 76.4, label: 'Type the title.' },
+      { kind: 'ring', x: 89.8, y: 90.6, w: 8.2, h: 8.1 },
+      { kind: 'stone', x: 86.2, y: 94, label: 'Then press Generate.' },
     ],
   },
-  'church-details': {
-    src: '/guide-shots/church-details.webp',
-    alt: 'The Service time box in Site settings, Church details, with its How to button.',
-    width: 648,
-    height: 186,
+  'add-section': {
+    src: '/guide-shots/add-section.webp',
+    alt: 'The Add a section window: kinds of section down the left, a search box at the top, and pictures of three sections suggested for this page.',
+    width: 987,
+    height: 500,
     marks: [
-      { kind: 'ring', x: 4.2, y: 15, w: 93.2, h: 70.4 },
-      { kind: 'stone', x: 98, y: 12.8, label: 'Type it the way it should read.' },
+      { kind: 'ring', x: 23.5, y: 12.2, w: 74.6, h: 10 },
+      { kind: 'stone', x: 97, y: 12.2, label: 'Type what you are after.' },
+      { kind: 'ring', x: 23.3, y: 48, w: 23.9, h: 49.2 },
+      { kind: 'stone', x: 47.2, y: 48, label: 'Or click a picture.' },
+    ],
+  },
+  'section-row': {
+    src: '/guide-shots/section-row.webp',
+    alt: 'Three sections of a page in a list. Each has a handle to drag at the left, a small picture, its name, three dots and two arrows.',
+    width: 545,
+    height: 420,
+    marks: [
+      { kind: 'ring', x: 3.7, y: 13.8, w: 5.1, h: 12.9 },
+      { kind: 'stone', x: 8.8, y: 13.8, label: 'Drag by this.' },
+      { kind: 'ring', x: 74.7, y: 16.2, w: 5.5, h: 7.6 },
+      { kind: 'stone', x: 80.2, y: 16.2, label: 'Duplicate and Remove are in here.' },
+      { kind: 'ring', x: 82.9, y: 14.8, w: 14.7, h: 10 },
+      { kind: 'stone', x: 97, y: 14.8, label: 'Or move it one place.' },
     ],
   },
   'visitor-issues': {
     src: '/guide-shots/visitor-issues.webp',
-    alt: 'The Visitor page open on its Documents list, newest issue first, with Add item under the list.',
-    width: 640,
-    height: 820,
+    alt: 'The Visitor page open on its list of issues, newest first, with Add item under the list.',
+    width: 975,
+    height: 640,
     marks: [
-      { kind: 'ring', x: 2.7, y: 71.2, w: 80.3, h: 5.4 },
-      { kind: 'stone', x: 84, y: 70.7, label: 'Add the new issue here.' },
+      { kind: 'ring', x: 43.7, y: 94.5, w: 9.2, h: 4.4 },
+      { kind: 'stone', x: 57, y: 95.5, label: 'Add the new issue here.' },
+      { kind: 'ring', x: 90.9, y: 49.8, w: 3.5, h: 4.7 },
+      { kind: 'stone', x: 87.4, y: 52, label: 'Remove is in here.' },
     ],
   },
-  // The Publish button (publish-button) cannot be captured in the kit harness: its pretend
-  // administrator may not publish, so the footer never draws. It keeps the wireframe.
 };
