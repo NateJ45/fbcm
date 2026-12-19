@@ -20,6 +20,7 @@
 // exists: the editor is a church secretary, not a developer.
 
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { slugRules } from './_slugRule.ts';
 import { linkRule, LINK_TOKEN_HINT } from './_linkRule.ts';
 
 /**
@@ -92,7 +93,7 @@ export const ministry = defineType({
       type: 'slug',
       options: { source: 'title', maxLength: 96 },
       description: 'Click Generate.',
-      validation: (Rule) => Rule.required().error('Click Generate to make the web address.'),
+      validation: slugRules,
     }),
     defineField({
       name: 'eyebrow',

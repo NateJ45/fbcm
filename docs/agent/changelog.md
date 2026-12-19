@@ -1,5 +1,7 @@
 # Change history
 
+_2026-12-19: post titles, web addresses._ A post's title is sized to its longest word (`headingFit`), so none breaks in the middle ("CANDLELIGH / T"). The web address of a post, category, ministry or staff member takes only small letters, numbers and dashes (`schemaTypes/_slugRule.ts`, `src/lib/address-rule.ts`); one that is already live and breaks the rule gets a warning and can still be published.
+
 _2026-12-19: the guides are a wiki, written again (starter cards 242 and 243)._ The Site Guide took the shared wiki layout: contents at the side, search, "On this page", fold-outs, and a glossary with meanings on hover. Every guide was rewritten for the new Studio, one job to a page, in 8 sections (`src/sanity/guides/pages/`); old addresses still work. The tours were corrected and one for lists added, and the pictures taken again. Also: "How the website works" left the menu (its document is untouched), the staff photo no longer asks for a description it has no box for, and "Publish automatically at" says it can be hours late. `docs/agent/guide-audit.md` is done and gone.
 
 _2026-12-19: the guide clips are gone._ The six short videos in the Studio showed it as it looked before the new interface, so the files, their entries, the "Watch how it is done" row on Home and the words and tour stops that pointed at them came out. The guides themselves are checked one by one in `docs/agent/guide-audit.md`, ready for the rewrite as wiki pages. The shared clip code and `tools/tutorial-videos/` stay until the starter removes them.

@@ -11,6 +11,7 @@
 // renders category chips automatically based on what's been used.
 
 import { defineType, defineField } from 'sanity';
+import { slugRules } from './_slugRule.ts';
 
 export const journalCategory = defineType({
   name: 'journalCategory',
@@ -36,7 +37,7 @@ export const journalCategory = defineType({
       description:
         "The end of the category page's address, like sermon-preview for /blog/category/sermon-preview. Click Generate.",
       options: { source: 'title', maxLength: 64 },
-      validation: (Rule) => Rule.required().error('Click Generate to make the web address.'),
+      validation: slugRules,
     }),
     defineField({
       name: 'description',
