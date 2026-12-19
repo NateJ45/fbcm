@@ -17,6 +17,8 @@ import { faqSchema } from '@/lib/schemas'; // scaffold: church
 import { sundayOnOrAfter } from '@/lib/church-schema';
 import { sanityFetch } from '@/lib/sanity';
 import { site } from '@/data/site';
+import { buildableAddress } from '@/lib/web-address';
+import { firstText } from '@/lib/page-title';
 import { shouldOverlayHeader } from '@/lib/heroOverlay';
 import SundayWeather from '@/components/visit/SundayWeather.astro';
 import { hasSundayEvent } from '@/lib/sunday-ics';
@@ -49,7 +51,11 @@ export async function getStaticPaths() {
     '_astro',
   ]);
   const slugs = await getAllPageSlugs();
-  return slugs.filter((slug) => !RESERVED.has(slug)).map((slug) => ({ params: { slug } }));
+  // An address Cloudflare cannot build (a slash, a percent sign, 300 letters) is left out so one
+  // page cannot stop the whole site (card 245).
+  return slugs
+    .filter((slug) => buildableAddress(slug) && !RESERVED.has(slug))
+    .map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
@@ -66,7 +72,7 @@ if (!pageDoc && import.meta.env.PROD) {
 }
 if (!pageDoc) return Astro.redirect('/404');
 
-const title = (pageDoc as any).seoTitle ?? (pageDoc as any).title ?? site.name;
+const title = firstText((pageDoc as any).seoTitle, (pageDoc as any).title) ?? site.name;
 const description = (pageDoc as any).seoDescription ?? '';
 const seoImage = (pageDoc as any).seoImage ?? undefined;
 // "Keep this page out of Google" (page.hideFromSearch). The other half of that
@@ -108,7 +114,7 @@ const calendarHref =
 const schemas = [
   breadcrumbSchema([
     { name: 'Home', url: site.url },
-    { name: (pageDoc as any).title ?? 'Page', url: `${site.url}/${slug}/` },
+    { name: firstText((pageDoc as any).title) ?? 'Page', url: `${site.url}/${slug}/` },
   ]),
   ...(worship ? [worship] : []),
   ...(faq ? [faq] : []),

@@ -32,6 +32,8 @@ import { breadcrumbSchema, blogPostingSchema } from '@/lib/schemas';
 import type { BlogEntry } from '@/lib/blog-derive';
 import { postFeet, type PostFoot, type PostHead } from '@/lib/post-foot';
 import { site } from '@/data/site';
+import { buildableAddress } from '@/lib/web-address';
+import { firstText } from '@/lib/page-title';
 import { urlFor, sanityFetch } from '@/lib/sanity';
 
 // Enumerate slugs, and carry the foot of each page (doors + series rows).
@@ -57,7 +59,7 @@ export async function getStaticPaths() {
       params: { slug: e.slug?.current ?? '' },
       props: { foot: footOf(e) },
     }))
-    .filter((entry) => entry.params.slug);
+    .filter((entry) => buildableAddress(entry.params.slug));
 }
 
 const { slug } = Astro.params;
@@ -85,7 +87,8 @@ if (!entry) {
 // Meta
 // "Blog" is what this section is called here: the route is /blog and the nav
 // says Blog.
-const title = entry.seoTitle ?? `${entry.title} · Blog`;
+// A post can be published with its title box empty: firstText() gives it words (card 246).
+const title = firstText(entry.seoTitle) ?? `${firstText(entry.title) ?? 'News and notes'} · Blog`;
 const description = entry.seoDescription ?? entry.excerpt ?? `Writing from ${site.name}.`;
 const coverOg = entry.coverImage?.asset
   ? urlFor(entry.coverImage).width(1200).height(630).fit('crop').quality(80).format('webp').url()
@@ -95,7 +98,7 @@ const schemas = [
   breadcrumbSchema([
     { name: 'Home', url: site.url },
     { name: 'Blog', url: `${site.url}/blog/` },
-    { name: entry.title ?? slug, url: `${site.url}/post/${slug}/` },
+    { name: firstText(entry.title) ?? slug, url: `${site.url}/post/${slug}/` },
   ]),
   blogPostingSchema(entry, coverOg ?? null),
 ];

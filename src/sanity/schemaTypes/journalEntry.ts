@@ -11,7 +11,7 @@
 // actual post copy; everything else is metadata.
 
 import { defineType, defineField, defineArrayMember } from 'sanity';
-import { slugRules } from './_slugRule.ts';
+import { addressRule } from '../addressRule.ts';
 import { linkRule, LINK_TOKEN_HINT } from './_linkRule.ts';
 
 export const journalEntry = defineType({
@@ -50,7 +50,7 @@ export const journalEntry = defineType({
         'Click Generate. The post lives at /post/ followed by this. Once the post is published, leave it alone.',
       options: { source: 'title', maxLength: 96 },
       group: 'meta',
-      validation: slugRules,
+      validation: addressRule(),
     }),
     defineField({
       name: 'excerpt',
