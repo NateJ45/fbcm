@@ -173,10 +173,12 @@ says what it waits on; every one of them fails closed or says "not set up yet" u
 - [ ] **Visitors card**: the site in Cloudflare Web Analytics, `CF_WEB_ANALYTICS_SITE_TAG` in
       `wrangler.jsonc` vars, the `CF_ANALYTICS_TOKEN` Worker secret (`CF_ACCOUNT_ID` is set).
       OPERATIONS.md, "Visitor numbers".
-- [ ] **Scheduled publishing: switch it on for editors.** The `SANITY_API_WRITE_TOKEN` secret
-      is set (2026-12-05, in the `production` environment, card 233). What is left: switch
-      `features.comingUp` on in `kit.config.ts` and drop the "Leave Publish automatically at
-      empty" callout from the "Who to ask" guide, then tell the office it works.
+- [ ] **Scheduled publishing is unproven, and slow.** Looked into 2026-12-19. The token works and the code reads
+      right, but no page has ever had a date to publish, so every run so far says "nothing scheduled is due". The job
+      asks for every 30 minutes and GitHub runs it about every 6 hours (200 runs since 2026-10-22, the longest gap 26
+      hours). The guide "Publish a page at a set time" and the box itself say it can be hours late and to look at the
+      page afterward. To prove it: the next time the office really wants a page later, watch that run. Then decide on
+      `features.comingUp`, and on a timer that keeps time (a Cloudflare cron trigger would).
 - [ ] **The publish webhook's filter** gains `"studioWeek"` and `"previewShare"` (OPERATIONS.md,
       "Rebuild webhook filter"), or every Sunday-checklist tick and every share link rebuilds the site.
 - [ ] **Morning change note**: needs the `SANITY_AUTH_TOKEN` read secret (the backup's), then
@@ -226,11 +228,7 @@ Phase B is built (tours, data-only Quick update jobs, guide pictures: docs/agent
       Home's six tour anchors, the Site Guide's two and an open page's form, Publish button and "..." menu are all on
       screen. Not exercised, because each saves: the Save and Publish clicks themselves, and the stepped tours.
 - [x] **Guide clips removed** (2026-12-19): they showed the Studio before its new interface. None will be recorded again.
-- [ ] **`publish-button` picture** (needs Nathan, once): it still draws the wireframe because the harness cannot show
-      Publish, and an enabled Publish button only appears once a document has an unpublished change. Open any page in
-      the live Studio, type a letter, screenshot the foot of the document with the green Publish button (cover the
-      small avatar beside "Last published"), then discard the change. Save as a WebP under 150 KB and add the entry
-      in `src/sanity/guides/shots.ts` with numbered marks and alt text. No agent session edits a live document.
+- [x] **`publish-button` picture** (2026-12-19): taken on the test bench with the rest of the guide pictures.
 - [ ] **The "How to" chip's marker draws as a long gold bar** (seen 2026-10-19): card 137 boxed it at 14 by 10; check
       signed in that it is fixed.
 
@@ -238,9 +236,13 @@ Phase B is built (tours, data-only Quick update jobs, guide pictures: docs/agent
 
 The design and how it was built are in `docs/agent/studio-design.md`. Left to do:
 
-- [ ] **Guides: rewrite as wiki pages.** Every guide and tour is checked against the new Studio in
-      `docs/agent/guide-audit.md`, with what is out of date, the pictures to retake and the proposed sections. Waits for
-      the starter's new guide layout.
+- [x] **Guides rewritten as wiki pages** (2026-12-19), with a glossary. How to write one: `docs/agent/studio-guides.md`.
+- [ ] **Four guides to follow signed in**, because the test bench cannot show them: what an office account sees under
+      `History` (it may be limited to administrators on this plan), the menu beside the bottom Publish on a post and on
+      Church details, `Share a preview`, and editing in `Live preview`. Guides with a part nobody has followed carry no
+      "checked" date; add it once they have been.
+- [ ] **"Add to menu" stays off in Live preview** (`preview.menu: false`): it only knows menu links made with the page
+      picker, and this menu's links are typed addresses. Re-pick them and it could come on.
 - [ ] **A signed-in look** at Live preview, the Media library and Publish, which the test bench cannot show.
 
 ## Known gaps, deliberately open
@@ -774,13 +776,7 @@ changing the guide that mentions it in the same commit.
 - ~~**A new post's Author defaults to "Your Name"**~~ Fixed 2026-09-22
   (feat/settings-placeholders): no initial value; blank means no byline. All
   142 existing posts already carry a real author.
-- **"Publish automatically at" is switched on, waiting on one secret.**
-  2026-09-22 (feat/settings-placeholders): `publish-due.yml` runs every half
-  hour and falls back to the existing `PUBLIC_SANITY_PROJECT_ID` variable. It
-  skips with a warning until the `SANITY_API_WRITE_TOKEN` repo secret (an Editor
-  token; renamed from SANITY_AUTH_TOKEN on 2026-10-18, item 1f) exists. When it
-  does, replace the `who-to-ask` guide's "leave it empty for now" callout with a
-  short how-to.
+- **"Publish automatically at"**: see "Scheduled publishing is unproven, and slow" in item 1f.
 - ~~**The workspace is still titled "My Studio"**~~ Fixed 2026-09-22
   (feat/studio-readability): now "First Baptist Studio", which is also what
   every image menu calls the Studio's own photo source. Since 2026-10-18 (card 110) the title is brand.config.json `name`, "First Baptist Church Muncie".

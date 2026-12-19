@@ -197,9 +197,8 @@ an editor fills in **Publish automatically at** on a page's Publishing tab and l
    `op read "op://Business/<fbcm item>/SANITY_API_WRITE_TOKEN" | gh secret set SANITY_API_WRITE_TOKEN --env production -R NateJ45/fbcm`.
    (Until 2026-10-18 the workflow read `SANITY_AUTH_TOKEN`; that name is the nightly backup's READ token, and cannot publish.)
 3. Actions, "Publish scheduled drafts", Run workflow. The log should end "nothing scheduled is due".
-4. Still open: switch the Studio's "Coming up" card on (`features.comingUp` in `src/sanity/kit.config.ts`) and take the
-   "Leave Publish automatically at empty for now" callout out of the "Who to ask" guide
-   (`src/sanity/guides/content.ts`).
+4. Expect it to be late: GitHub runs this job about every 6 hours, not every 30 minutes, and no page has been published
+   by it yet. The guide "Publish a page at a set time" says so. Open: `docs/PENDING.md`, "Scheduled publishing".
 
 ### When an update does not go through
 
@@ -220,8 +219,8 @@ run, so GitHub emails Nathan. Detail: `docs/agent/studio-kit.md` (PORTS.md card 
 
 ### Undo a change from earlier in the week (restore one document)
 
-The free plan keeps three days of history, administrators only, so the office's guide ("Undo a change from earlier in
-the week") says to ask Nathan with the page's name and the day it was right. The nightly backup
+The free plan keeps three days of history, so for anything older the office's guide ("Undo a change") says to ask
+Nathan with the page's name and the day it was right. The nightly backup
 (`sanity-backup.yml`) is the source, and `scripts/restore-doc.mjs` (card 111) puts ONE document back as a draft:
 
 1. Find the id: open the document in the Studio; the id is the last part of the address bar (`...;<id>`).
