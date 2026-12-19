@@ -198,7 +198,7 @@ export const pageGuides: Guide[] = [
       ),
       h('Stop a link early'),
       p(
-        'Open `Share a preview` on the same page. Under `Links for this page that still work`, click `Stop this link`.',
+        'Open `Share a preview` from the same menu. Under `Links for this page that still work`, click `Stop this link`.',
       ),
       more(
         'It says preview links are not set up',
