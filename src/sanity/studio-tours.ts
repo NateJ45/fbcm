@@ -13,8 +13,9 @@
 //     'home-is-it-live', 'home-recent', 'home-help', 'quick-list', 'guide-index',
 //     'guide-videos' (a data-tour attribute);
 //   - a Quick update tile: 'quick:<form id>' ('quick:sermon-preview');
-//   - a tool tab: 'tool:structure', 'tool:quick-update', 'tool:presentation',
-//     'tool:site-guide';
+//   - a tool's row in the menu: 'tool-quick-update', 'tool-presentation',
+//     'tool-site-guide'. 'shell-rail' is the whole menu. Content has no row of its own in this
+//     Studio (studioInterface.config.ts), so nothing points at 'tool-structure';
 //   - Sanity's own UI: 'publish', 'document-menu', 'document-form', 'pane:list'
 //     (SANITY_ANCHORS in src/lib/studio-tour.ts).
 // No anchor (or one not on screen): the popover sits in the middle.
@@ -39,17 +40,17 @@ export const TOURS: TourDef[] = [
         title: 'This is Home',
         short: 'Home',
         meaning: 'home',
-        body: 'Home opens first every time. It shows the Sunday checklist, whether your last change is on the website yet, and anything that needs fixing.',
+        body: 'Home opens first every time. It shows what is ready for Sunday, whether your last change is on the website yet, and anything that needs fixing.',
       },
       {
         anchor: 'home-this-week',
-        title: 'The Sunday checklist',
-        short: 'Checklist',
+        title: 'The hymn board',
+        short: 'Sunday',
         meaning: 'step',
-        body: 'The jobs that keep the website current each week. Most check themselves when they are done, and the list starts fresh every Monday.',
+        body: 'This coming Sunday, and the jobs that keep the website current. Most rows fill in by themselves, a gold window means done, and the board is wiped clean every Monday.',
       },
       {
-        anchor: 'tool:quick-update',
+        anchor: 'tool-quick-update',
         goTo: { tool: 'home' },
         title: 'Quick update, for your phone',
         short: 'Quick update',
@@ -57,14 +58,14 @@ export const TOURS: TourDef[] = [
         body: 'The sermon preview, a banner, a snow day, a short news post, a photo or this month’s Visitor: a few boxes and one button each.',
       },
       {
-        anchor: 'tool:structure',
-        title: 'Content is where everything else lives',
-        short: 'Content',
+        anchor: 'shell-rail',
+        title: 'Everything else is in the menu',
+        short: 'Menu',
         meaning: 'content',
-        body: 'Every page, the blog, the staff, the ministries and Church details, where the service time and the address are kept.',
+        body: 'The blog, the banners, every page, the staff, the ministries and Church details, where the service time and the address are kept.',
       },
       {
-        anchor: 'tool:presentation',
+        anchor: 'tool-presentation',
         title: 'Live preview',
         short: 'Preview',
         meaning: 'preview',
@@ -74,10 +75,10 @@ export const TOURS: TourDef[] = [
         title: 'Nothing is public until you press Publish',
         short: 'Publish',
         meaning: 'publishing',
-        body: 'Your typing saves as a private draft. Press the green Publish button and the website updates itself in a few minutes. Quick update publishes for you, so read it over before you press its button.',
+        body: 'Your typing saves as a private draft. Press the gold Publish button and the website updates itself in a few minutes. Quick update publishes for you, so read it over before you press its button.',
       },
       {
-        anchor: 'tool:site-guide',
+        anchor: 'tool-site-guide',
         title: 'Help is one click away',
         short: 'Help',
         meaning: 'help',
@@ -94,13 +95,13 @@ export const TOURS: TourDef[] = [
         anchor: 'home-quick-actions',
         title: 'The jobs you do most',
         meaning: 'post',
-        body: 'Four big buttons: a blog post, the service time, a banner and this month’s Visitor. Quick update has the rest.',
+        body: 'A blog post, a banner, this month’s Visitor and the service time. Quick update has the rest.',
       },
       {
         anchor: 'home-this-week',
-        title: 'Sunday checklist',
+        title: 'The hymn board',
         meaning: 'step',
-        body: 'Each job checks itself when it is done. The livestream and the Church Trac calendar live outside the website, so those two you check by hand.',
+        body: 'Each row fills in when its job is done. The livestream and the Church Trac calendar live outside the website, so those two you press yourself.',
       },
       {
         anchor: 'home-is-it-live',
@@ -220,7 +221,7 @@ export const TOURS: TourDef[] = [
         body: 'Open one to change its words. Drag the dotted handle to move it. The design looks after colors and spacing.',
       },
       {
-        anchor: 'tool:presentation',
+        anchor: 'tool-presentation',
         title: 'See it first',
         short: 'Preview',
         meaning: 'preview',
@@ -248,7 +249,7 @@ export const WELCOME: WelcomeConfig = {
   title: 'Welcome to the church website’s Studio',
   body: 'This is where the website is kept up to date: the sermon preview, banners, the blog, The Visitor and every page. Nothing you do here reaches the website until you press Publish, so you can look around freely.',
   points: [
-    'Home shows the Sunday checklist.',
+    'Home shows what is ready for this Sunday.',
     'Quick update does the weekly jobs from a phone.',
     'The Site Guide has pictures and short videos for every job.',
   ],
@@ -256,6 +257,17 @@ export const WELCOME: WelcomeConfig = {
 };
 
 export const WHATS_NEW: WhatsNewEntry[] = [
+  {
+    date: '2026-12-19',
+    title: 'A new look, made for this church',
+    items: [
+      'Home opens on a hymn board: this coming Sunday, and what is ready for it.',
+      'Everything is in the menu on the left, in the order of a week in the office.',
+      'Search finds any page, post or screen. New starts a post, a banner or a page.',
+      'Posts, pages and staff are lists you can search and sort, and Publish is at the top right.',
+    ],
+    tour: 'first-run',
+  },
   {
     date: '2026-10-19',
     title: 'The weekly jobs from your phone',

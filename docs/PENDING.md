@@ -236,6 +236,15 @@ Phase B is built (tours, data-only Quick update jobs, guide pictures, four clips
 - [ ] **The "How to" chip's marker draws as a long gold bar** (seen 2026-10-19): card 137 boxed it at 14 by 10; check
       signed in that it is fixed.
 
+### 1i. The new Studio interface (built 2026-12-19)
+
+The design and how it was built are in `docs/agent/studio-design.md`. Left to do:
+
+- [ ] **Guide pictures of the old frame.** The guides' words match the new Studio; pictures that show the old row of tabs
+      across the top still need retaking (`tools/guide-shots/capture.mjs`, list in `src/sanity/guides/shots.ts`), and the
+      short videos show the old frame too (`docs/agent/studio-videos.md`).
+- [ ] **A signed-in look** at Live preview, the Media library and Publish, which the test bench cannot show.
+
 ## Known gaps, deliberately open
 
 ### 1h. The e2e job is pinned to ubuntu-24.04 (2026-10-30)

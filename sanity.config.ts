@@ -47,6 +47,8 @@ import './src/sanity/studioFonts.css';
 // Home's banner set in the church's grammar: eyebrow, italic greeting, the gold
 // square button, the rendering behind the words (site-owned, 2026-10-19).
 import './src/sanity/studioHomeBanner.css';
+// What the church adds to the shared interface: the masthead, the hymn board, the gold button.
+import './src/sanity/office/office.css';
 import brand from './brand/brand.config.json';
 import { CharacterCountInput } from './src/sanity/components/CharacterCountInput';
 import { documentBadges } from './src/sanity/components/documentBadges';
@@ -62,7 +64,10 @@ import { CheckPageAction } from './src/sanity/actions/checkPage';
 import { UndoAction, RedoAction, undoRedoShortcuts } from './src/sanity/components/UndoRedo';
 import { PAGE_BUILDER_TYPES } from './src/sanity/pageBuilderConfig';
 import { ncsStudioKit } from './src/sanity/kit';
-import { kitConfig } from './src/sanity/kit.config';
+import { kitConfig as siteKit } from './src/sanity/kit.config';
+import { studioInterface } from './src/sanity/interface';
+import { archivePageActionWithPublish } from './src/sanity/interface/editor/archiveAction';
+import { studioInterfaceConfig } from './src/sanity/studioInterface.config';
 import { ncsWorkflowTools } from './src/sanity/workflow';
 import { brandIcons, typeIcon, withBrandPreviews } from './src/sanity/brandIcons';
 
@@ -97,8 +102,40 @@ const STUDIO_FONTS = { display: DISPLAY_STACK, body: BODY_STACK };
 /** The rich-text editor's faces: the site's own reading serif for body text. */
 const EDITOR_FONTS = { display: DISPLAY_STACK, body: '"Castoro", Georgia, serif' };
 
-const studioTheme = buildStudioTheme(STUDIO_FONTS);
 seedLightScheme();
+
+// Singleton document types - one instance each, not duplicable.
+const SINGLETON_TYPES = new Set<string>([
+  'siteSettings',
+  'businessInfo',
+  'homePage',
+  'aboutPage',
+  'processPage',
+  'servicesPage',
+  'faqPage',
+  'journalPage',
+  'notFoundPage',
+  'privacyPage',
+  'studioGuide',
+  'studioNotes',
+]);
+
+// The Studio interface (src/sanity/interface/, PORTABLE, starter PORTS.md card 241): the side menu,
+// the top bar, Home, the tables, the editor and the preview's outline. The church's own choices and
+// the on/off switches are src/sanity/studioInterface.config.ts; the design is
+// docs/agent/studio-design.md. Each `studio.*` below is one of its pieces; switched off, each
+// hands back the Studio as it was before.
+const studio = studioInterface(studioInterfaceConfig, {
+  kit: siteKit,
+  desk: deskStructure,
+  theme: buildStudioTheme(STUDIO_FONTS),
+  singletons: SINGLETON_TYPES,
+  navbar: StudioWordmarkNavbar,
+  navigator: PreviewNavigator,
+  archive: { from: archivePageAction, to: archivePageActionWithPublish },
+});
+// The kit's settings as the interface wants them (its Publish note says more than the kit's).
+const kitConfig = studio.kit;
 
 // The Studio tab's title and icons come from the site's own /studio page
 // (src/pages/studio/index.astro, card 120), so no runtime swap is needed.
@@ -129,22 +166,25 @@ export default defineConfig({
   // The line under the name on the sign-in card (card 120).
   subtitle: wording.subtitle,
   // The site's words on Sanity's screens: signed-out notice, user menu.
-  i18n: { bundles: wording.bundles },
-  // The wordmark beside the icon. At the ROOT on purpose: the root's middleware
+  i18n: { bundles: [...wording.bundles, ...studio.bundles] },
+  // The interface's bar, or the wordmark bar when it is off. At the ROOT on purpose: the root's middleware
   // sits innermost, right around Sanity's bar (see StudioLook.tsx).
-  studio: { components: { navbar: StudioWordmarkNavbar } },
+  studio: { components: { navbar: studio.navbar } },
 
   // Content Releases and Scheduled Drafts are paid Sanity features: on the free
   // plan they only show an "Upgrade to unlock" screen. Scheduling is the site's
   // own "Publish automatically at" field and publish-due.yml instead.
   releases: { enabled: false },
   scheduledDrafts: { enabled: false },
+  // Sanity's Tasks panel: nothing here uses it. Field comments stay ON, because OPERATIONS.md
+  // ("Field comments") tells the office how to use them.
+  tasks: { enabled: false },
 
   projectId:
     envVal('SANITY_STUDIO_PROJECT_ID', 'PUBLIC_SANITY_PROJECT_ID') || 'placeholder-project-id',
   dataset: envVal('SANITY_STUDIO_DATASET', 'PUBLIC_SANITY_DATASET') || 'production',
 
-  theme: studioTheme,
+  theme: studio.theme,
 
   // Global form customization. Registering the character-count input once here
   // applies it to every capped text field across all schemas. The component
@@ -158,8 +198,10 @@ export default defineConfig({
 
   plugins: [
     structureTool({
-      structure: deskStructure,
+      structure: studio.structure,
     }),
+    // The focused, two-column editor. BEFORE presentationTool, so the preview's edit panel has it too.
+    ...studio.editorPlugins,
     // Click-to-edit live preview against the Studio-only /preview/* routes
     // (never the real public pages: see src/sanity/resolve.ts and the site's
     // src/pages/preview/). previewMode only sets `enable`, because `disable` is
@@ -176,15 +218,9 @@ export default defineConfig({
         initial: '/preview',
         previewMode: { enable: '/api/draft-mode/enable/' },
       },
-      // The Squarespace-style page list beside the preview: click a page, the
-      // preview jumps there and the edit panel follows.
-      components: {
-        unstable_navigator: {
-          component: PreviewNavigator,
-          minWidth: 160,
-          maxWidth: 280,
-        },
-      },
+      // The page list beside the preview (click a page, the preview jumps there and the edit panel
+      // follows), the open page's outline under it, and the bar above.
+      components: studio.preview,
     }),
     // Unsplash plugin - adds an "Unsplash" tab to every image picker. The
     // package's correct registration is via the plugins array (not
@@ -218,22 +254,26 @@ export default defineConfig({
         'page',
       ],
     }),
-    // The Studio kit (src/sanity/kit/, settings in src/sanity/kit.config.ts):
+    // "Ready to publish", the section windows and the section list, then
+    // the Studio kit (src/sanity/kit/, settings in src/sanity/kit.config.ts):
     // Home, Site Guide and Checkup tools, plain tool names, the staff view,
     // Trash instead of Delete, the note after Publish and the first-run tour.
-    // KEEP IT LAST: its tools reducer has to see every other plugin's tools.
+    // KEEP IT AFTER every plugin that adds a tool: its tools reducer has to see them all.
     // See docs/agent/studio-kit.md and PORTS.md card 106.
+    ...studio.beforeKit,
     ncsStudioKit(kitConfig),
     // Icons by meaning on every tool, and on plugin-registered types (card 119,
     // src/sanity/brandIcons.tsx). After the kit so its tools get icons too; it
     // only swaps icons, so the kit still decides what shows and in what order.
     brandIcons(),
+    // The menu, the top bar and Home (card 241). LAST: it draws whatever tools are left.
+    ...studio.last,
   ],
 
   schema: {
     // Portable Text styles drawn in the site's fonts (StudioLook.tsx, card 116).
     // Every document type gets its icon and a picture in list rows (card 119).
-    types: withBrandPreviews(withEditorTypography(schemaTypes, EDITOR_FONTS)),
+    types: withBrandPreviews(studio.types(withEditorTypography(schemaTypes, EDITOR_FONTS))),
     // Page templates (the authoring kit, PORTS.md card 109): the starting
     // points offered when someone makes a new page, under All other pages. The
     // list is the church's own, in src/sanity/pageTemplates.ts, shown as
@@ -261,6 +301,7 @@ export default defineConfig({
     // rendered next to the publish status. Keep Sanity's built-in badges and
     // append ours.
     badges: (prev) => [...prev, ...documentBadges],
+    inspectors: (prev) => studio.inspectors(prev),
     newDocumentOptions: (prev, { creationContext }) => {
       // New pages are made from a page template; the bare stock one is hidden
       // because "Blank page" is the same thing with a clearer name.
@@ -322,32 +363,16 @@ export default defineConfig({
         ? [SaveSectionPresetAction, CheckPageAction, UndoAction, RedoAction]
         : [];
 
-      return [
+      return studio.actions([
         ...base,
         duplicatePageAction,
         archivePageAction,
         ...pageHelpers,
         shareDraftLinkAction,
-      ];
+      ]);
     },
   },
 });
-
-// Singleton document types - one instance each, not duplicable.
-const SINGLETON_TYPES = new Set<string>([
-  'siteSettings',
-  'businessInfo',
-  'homePage',
-  'aboutPage',
-  'processPage',
-  'servicesPage',
-  'faqPage',
-  'journalPage',
-  'notFoundPage',
-  'privacyPage',
-  'studioGuide',
-  'studioNotes',
-]);
 
 // Types that are made from somewhere better than the global "Create" menu, so
 // they are left out of it. A saved section is made from a page's publish menu

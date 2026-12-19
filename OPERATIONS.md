@@ -265,12 +265,13 @@ Until the Worker has three settings, the card says "Not set up yet". `CF_ACCOUNT
 - **Messages** is registered but left off the tool list (`kit.config.ts` `toolOrder`): the church's forms are Church
   Trac's and the site keeps no inbox. `migrations/0001_message_status.sql` is there for a future form of the site's
   own and has not been applied anywhere.
-- **Table views.** Blog posts and Staff members each have "... as a table" under the normal list. Columns live in
+- **Table views.** Every list opens as a table (`src/sanity/studioInterface.config.ts`). Blog posts and Staff members also keep a wider
+  "... as a table" view with more columns, in the row of links above the table. Columns live in
   `src/sanity/tables.config.ts`.
 
 ### Field comments
 
-Sanity Studio includes a built-in Comments feature (the speech-bubble icon that appears next to field labels when you hover). Available by default in Sanity v5, no plugin or config needed.
+Sanity Studio includes a built-in Comments feature (the speech-bubble icon that appears next to field labels when you hover). Available by default, no plugin or config needed. (Sanity's separate Tasks panel is switched off in `sanity.config.ts`.)
 
 **How to use it:**
 

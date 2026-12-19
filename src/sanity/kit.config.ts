@@ -150,7 +150,7 @@ export const kitConfig: KitConfig = {
     'checkup',
     'media',
   ],
-  toolTitles: { structure: 'Content', presentation: 'Live preview' },
+  toolTitles: { structure: 'Content', presentation: 'Live preview', media: 'Photos and files' },
 
   // Desk items only a developer needs (ids from src/sanity/structure.ts).
   // Old web addresses stay visible: the guides send the office there.
@@ -604,11 +604,11 @@ export const kitConfig: KitConfig = {
   tourSteps: [
     {
       title: 'This is Home',
-      body: 'Home opens first every time. It shows the Sunday checklist, whether your last change is on the website yet, and anything that needs fixing.',
+      body: 'Home opens first every time. It shows the hymn board for this coming Sunday, whether your last change is on the website yet, and anything that needs fixing.',
     },
     {
-      title: 'Content is where you edit',
-      body: 'Click Content in the top bar to change the words and pictures on any page, write a blog post, update the staff or put up a banner.',
+      title: 'The menu is where you edit',
+      body: 'The menu on the left has everything on the website: the blog and the banners, every page, the staff, the ministries and the church’s details.',
     },
     {
       title: 'Live preview shows the real page',
@@ -616,11 +616,11 @@ export const kitConfig: KitConfig = {
     },
     {
       title: 'Nothing is public until you press Publish',
-      body: 'Your changes are private until you press the green Publish button. After that the website updates itself in a few minutes. Changed your mind? Use Undo, or move a thing to the Trash and bring it back later.',
+      body: 'Your changes are private until you press the gold Publish button. After that the website updates itself in a few minutes. Changed your mind? Use Undo, or move a thing to the Trash and bring it back later.',
     },
     {
       title: 'Help is always one click away',
-      body: 'Site Guide in the top bar has step-by-step help for every job, and you can print any of it. Stuck? Home has a card for asking Nathan.',
+      body: 'Site Guide, at the foot of the menu, has step-by-step help for every job, and you can print any of it. Stuck? Home has a card for asking Nathan.',
     },
   ],
 

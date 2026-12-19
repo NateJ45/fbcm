@@ -1,0 +1,12 @@
+{
+  "blog": "structure/blog;journalEntry",
+  "banners": "structure/settings;announcement",
+  "pages": "structure/pages;page",
+  "staff": "structure/people;staffMember",
+  "start": "structure/pages;new-page",
+  "editor": "structure/pages;page;page-visit",
+  "visitor": "structure/pages;page;page-visitor",
+  "post": "structure/blog;journalEntry;post-blue-christmas-hope-mental-health-for-the-holidays",
+  "details": "structure/settings;siteSettings",
+  "quick": "quick-update"
+}

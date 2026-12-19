@@ -46,7 +46,9 @@ import { kitConfig } from './kit.config';
 import { STAFF_TYPE, WEEK_TYPE } from '../lib/studio-kit';
 import { TRASH_TYPE } from '../lib/studio-trash';
 import { trashListItem } from './kit/trash';
-import { STAFF_GROUPS } from '../lib/church-derive'; // scaffold: church
+import { NAV_PAGE_RANK } from '../lib/desk-order';
+import { STAFF_GROUP_RANK } from '../lib/desk-order'; // scaffold: church
+import { StartAPage } from './office/StartAPage';
 import { site } from '../data/site';
 
 const SINGLETON_TYPES = [
@@ -139,22 +141,8 @@ function singletonWithPreview(
 // page whose slug isn't below (one plan 2b hasn't created yet, or a future
 // one added later) still shows up; it just sorts to the end until someone
 // gives it a nav slot.
-const NAV_PAGE_ORDER = [
-  'visit',
-  'who-we-are',
-  'beliefs',
-  'history',
-  'staff',
-  'ministries',
-  'wedding',
-  'give',
-  'visitor',
-  'contact',
-];
-
-const NAV_PAGE_RANK = `select(${NAV_PAGE_ORDER.map(
-  (slug, i) => `slug.current == "${slug}" => ${i}`,
-).join(', ')}, ${NAV_PAGE_ORDER.length})`;
+//
+// The list and the expression are src/lib/desk-order.ts, shared with the tables.
 
 // A custom sort expression cannot go in `defaultOrdering`: the Studio checks
 // each ordering `field` as a real field path, a `select(...)` fails that check,
@@ -216,9 +204,7 @@ function navOrderedPagesList(S: StructureBuilder, context: StructureResolverCont
 // the one place that order is written down. Importing it here (rather than
 // re-typing "pastors", "coordination", "support" in a second place) means the
 // desk can never drift from what the live Staff page actually shows.
-const STAFF_GROUP_RANK = `select(${STAFF_GROUPS.map(
-  (group, i) => `group == "${group}" => ${i}`,
-).join(', ')}, ${STAFF_GROUPS.length})`;
+// The expression is STAFF_GROUP_RANK in src/lib/desk-order.ts, shared with the table.
 // scaffold:end
 
 // The Studio kit's staff view hides kitConfig.staffHiddenPanes from this desk
@@ -244,6 +230,14 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
               S.divider(),
 
               navOrderedPagesList(S, context),
+
+              // Every page template on one screen (office/StartAPage.tsx). New > Page opens it;
+              // the id is load-bearing (studioInterface.config.ts).
+              S.listItem()
+                .id('new-page')
+                .title('Start a page from a template')
+                .icon(typeIcon('page'))
+                .child(S.component(StartAPage).id('new-page').title('Start a page')),
 
               S.divider(),
 
@@ -344,7 +338,8 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
         .id('ministry')
         .title('Ministries')
         .icon(typeIcon('ministry'))
-        .child(
+        // A function, so the interface may draw this list as a table (interface/desk/readDesk.ts).
+        .child(() =>
           S.documentList()
             .apiVersion(DESK_API_VERSION)
             .title('Ministries')
@@ -364,7 +359,7 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
         .id('churchTracForm')
         .title('Church Trac forms')
         .icon(typeIcon('churchTracForm'))
-        .child(
+        .child(() =>
           S.documentList()
             .apiVersion(DESK_API_VERSION)
             .title('Church Trac forms')
