@@ -39,7 +39,7 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
     height: 330,
     marks: [
       { kind: 'ring', x: 88.2, y: 4.8, w: 11.3, h: 13.3 },
-      { kind: 'stone', x: 97, y: 4.8, label: 'Gold means there is something to publish.' },
+      { kind: 'stone', x: 85.5, y: 25, label: 'Gold means there is something to publish.' },
     ],
   },
   'home-checklist': {
@@ -77,7 +77,7 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
       { kind: 'ring', x: 62.6, y: 33.5, w: 35.2, h: 16 },
       { kind: 'stone', x: 97, y: 33.5, label: 'This has to be on.' },
       { kind: 'ring', x: 88.2, y: 2.2, w: 11.3, h: 6.1 },
-      { kind: 'stone', x: 97, y: 3, label: 'Then publish.' },
+      { kind: 'stone', x: 85.5, y: 11.5, label: 'Then publish.' },
     ],
   },
   'new-post-form': {
@@ -89,7 +89,7 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
       { kind: 'ring', x: 3.2, y: 76.4, w: 52, h: 8.5 },
       { kind: 'stone', x: 55.2, y: 76.4, label: 'Type the title.' },
       { kind: 'ring', x: 89.8, y: 90.6, w: 8.2, h: 8.1 },
-      { kind: 'stone', x: 97, y: 90.6, label: 'Then press Generate.' },
+      { kind: 'stone', x: 86.2, y: 94, label: 'Then press Generate.' },
     ],
   },
   'add-section': {
@@ -125,9 +125,9 @@ export const GUIDE_SHOTS: Record<string, GuideShotData> = {
     height: 640,
     marks: [
       { kind: 'ring', x: 43.7, y: 94.5, w: 9.2, h: 4.4 },
-      { kind: 'stone', x: 52.9, y: 94.5, label: 'Add the new issue here.' },
+      { kind: 'stone', x: 57, y: 95.5, label: 'Add the new issue here.' },
       { kind: 'ring', x: 90.9, y: 49.8, w: 3.5, h: 4.7 },
-      { kind: 'stone', x: 94.4, y: 49.8, label: 'Remove is in here.' },
+      { kind: 'stone', x: 87.4, y: 52, label: 'Remove is in here.' },
     ],
   },
 };
