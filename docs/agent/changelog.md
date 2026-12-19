@@ -1,5 +1,7 @@
 # Change history
 
+_2026-12-19: copy and paste a section again (starter card 241, starter #354)._ The shared Studio interface had hidden Sanity's Copy and Paste on section lists. Copy is back in a row's "..." menu and "Paste field" in the list's own "..." menu, so a section can go from one page to another. A full list stops offering more, and labels and help text take the Studio's own font and inks. Shared files copied unedited.
+
 _2026-12-19: section rows read at any width (starter card 241, starter #351)._ Beside the live preview on a laptop the section list is narrow, and the names were squeezed. Rows now stack when the list itself is narrow, and that editor keeps at least 320px. Shared files copied unedited. The Studio bench can open the live preview (`preview` in `tools/studio-bench/screens.json`).
 
 _2026-12-19: the Studio has its own look (starter card 241)._ The editing side only; no public page changed. The family's shared Studio interface came in as PORTABLE files (`src/sanity/interface/`), filled in for this church: a paper menu under an indigo masthead, ordered by the office's week; Home built round a hymn board for the coming Sunday (the Sunday checklist redrawn, same rules, same saved ticks); ledger-style tables; a two-column editor with Publish at the top right; and "Start a page", every template on one screen. Guides, tours and the welcome were reworded to match, and `studio-guide-names.test.ts` now reads the tables' button names too. What differs from the plan: `docs/agent/studio-design.md`, "As built".
