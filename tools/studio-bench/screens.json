@@ -8,5 +8,6 @@
   "visitor": "structure/pages;page;page-visitor",
   "post": "structure/blog;journalEntry;post-blue-christmas-hope-mental-health-for-the-holidays",
   "details": "structure/settings;siteSettings",
-  "quick": "quick-update"
+  "quick": "quick-update",
+  "preview": "presentation/page/page-visit?preview=/preview/visit/"
 }

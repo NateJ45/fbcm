@@ -1,5 +1,7 @@
 # Change history
 
+_2026-12-19: section rows read at any width (starter card 241, starter #351)._ Beside the live preview on a laptop the section list is narrow, and the names were squeezed. Rows now stack when the list itself is narrow, and that editor keeps at least 320px. Shared files copied unedited. The Studio bench can open the live preview (`preview` in `tools/studio-bench/screens.json`).
+
 _2026-12-19: the Studio has its own look (starter card 241)._ The editing side only; no public page changed. The family's shared Studio interface came in as PORTABLE files (`src/sanity/interface/`), filled in for this church: a paper menu under an indigo masthead, ordered by the office's week; Home built round a hymn board for the coming Sunday (the Sunday checklist redrawn, same rules, same saved ticks); ledger-style tables; a two-column editor with Publish at the top right; and "Start a page", every template on one screen. Guides, tours and the welcome were reworded to match, and `studio-guide-names.test.ts` now reads the tables' button names too. What differs from the plan: `docs/agent/studio-design.md`, "As built".
 
 _2026-12-06: the site stylesheet inlines again (`perf/inline-css-ceiling`, rule 20)._
