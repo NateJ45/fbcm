@@ -179,26 +179,20 @@ The site has a section visibility system that lets you launch now and finish sec
 
 **Why this is useful:** lets you launch the site while a section is still being built, without pressure to finish everything at once.
 
-### Scheduled publishing
+### No scheduled publishing
 
-Sanity's own scheduling is a paid-plan feature (`sanity.config.ts` switches its Releases and Scheduled Drafts screens
-off, since on the free plan they only say "Upgrade"), so this site has the free version (`src/sanity/schemaTypes/_publishAt.ts`):
-an editor fills in **Publish automatically at** on a page's Publishing tab and leaves it unpublished;
-`.github/workflows/publish-due.yml` runs every half hour, publishes any draft whose time has passed
-(`scripts/publish-due.mjs`, behind the production write gate, PORTS.md card 114) and then starts `deploy.yml`
-(card 111) so the change reaches the website.
+The Studio has no "publish at a set time" (removed 2026-12-19, starter card 247): the job that did it ran about every
+8 hours, not every half hour, so the time an editor picked meant little. To have something go live on a day, leave
+it as a draft and press Publish that day. `sanity.config.ts` keeps `scheduledDrafts: { enabled: false }` so Sanity's
+own paid Schedule Publish button never shows, and `src/lib/no-scheduled-publishing.test.ts` fails if the field, its
+guide or the job comes back. What stays: `Show from` and the end date on notices, banners and popups (the website
+reads those; nothing publishes) and every event date.
 
-**The token is set (2026-12-05)** and a manual run reached the publish step. For the record, and for a rotation:
-
-1. sanity.io/manage, project `7jw947g5`, API, Tokens: the token is `GitHub Actions publish (write)`, permission
-   **Editor**. Its copy is the `SANITY_API_WRITE_TOKEN` field of the fbcm item in 1Password (Business).
-2. It is a secret of the GitHub **environment** `production`, not a repository secret (PORTS.md card 233): that
-   environment only accepts runs on `main`, so a workflow on another branch cannot read it. Set or rotate it with
-   `op read "op://Business/<fbcm item>/SANITY_API_WRITE_TOKEN" | gh secret set SANITY_API_WRITE_TOKEN --env production -R NateJ45/fbcm`.
-   (Until 2026-10-18 the workflow read `SANITY_AUTH_TOKEN`; that name is the nightly backup's READ token, and cannot publish.)
-3. Actions, "Publish scheduled drafts", Run workflow. The log should end "nothing scheduled is due".
-4. Expect it to be late: GitHub runs this job about every 6 hours, not every 30 minutes, and no page has been published
-   by it yet. The guide "Publish a page at a set time" says so. Open: `docs/PENDING.md`, "Scheduled publishing".
+The `SANITY_API_WRITE_TOKEN` secret stays too: the weekly link check and "put it back the way it was" use it. It is
+a secret of the GitHub **environment** `production`, not a repository secret (PORTS.md card 233): that environment
+only accepts runs on `main`, so a workflow on another branch cannot read it. Its copy is the `SANITY_API_WRITE_TOKEN`
+field of the fbcm item in 1Password (Business); set or rotate it with
+`op read "op://Business/<fbcm item>/SANITY_API_WRITE_TOKEN" | gh secret set SANITY_API_WRITE_TOKEN --env production -R NateJ45/fbcm`.
 
 ### When an update does not go through
 
