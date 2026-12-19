@@ -48,6 +48,7 @@
 // string compared or measured below goes through clean() first, because in
 // the preview the post's own fields (title, excerpt, author, tags, category
 // titles) carry stega.
+import { headingFit } from '../../lib/heading-grammar.ts';
 import { entryIsSermonPreview, weekOfEyebrow, clean, type BlogEntry } from '@/lib/blog-derive';
 import { withTrailingSlash } from '@/lib/href';
 import { readingTimeFromPortableText } from '@/lib/reading-time';
@@ -385,7 +386,14 @@ const PRINT_SCRIPT = `
         <p class="p2-cat font-ui text-ui text-gold-ink" data-pagefind-ignore>
           <a href={isPreview || !categoryHref ? '/blog/' : categoryHref}>{eyebrowLabel}</a>
         </p>
-        <h1 class:list={['p2-title', { 'p2-title-long': titleIsLong }]}>{entry.title}</h1>
+        {/* h-fit: the size is capped so the longest word fits the column whole ("Candlelight" broke
+            before its last letter). src/lib/heading-grammar.ts. */}
+        <h1
+          class:list={['p2-title h-fit', { 'p2-title-long': titleIsLong }]}
+          style={headingFit(entry.title)}
+        >
+          <span class="h-fit-in">{entry.title}</span>
+        </h1>
         {showLede && <p class="p2-lede">{entry.excerpt}</p>}
       </div>
 
