@@ -15,6 +15,7 @@
 import type { StudioInterfaceConfig } from '../lib/studio-interface';
 import { CHURCH_TIME_ZONE } from '../lib/church-calendar';
 import { NAV_PAGE_RANK, STAFF_RANK } from '../lib/desk-order';
+import { largeArtFrom } from '../lib/studio-large-art';
 import { brandIcon, typeIcon } from './brandIcons';
 import { HymnBoard } from './office/HymnBoard';
 import { Masthead } from './office/Masthead';
@@ -25,6 +26,11 @@ const ONE_COLUMN = { cards: { status: [], web: [], image: [], organize: [], goog
 
 export const studioInterfaceConfig: StudioInterfaceConfig = {
   timeZone: CHURCH_TIME_ZONE,
+
+  // The church's large drawings (card 249): home, rest, empty, first and done. There is no `edit`
+  // drawing: the hymn board is a Home card built from the week's pages, not a document type, so
+  // there is nothing to name in `lists`.
+  largeArt: largeArtFrom('/studio-art/large'),
 
   menu: {
     treatment: 'light',
@@ -176,7 +182,6 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     arrangement: 'split',
     greeting: 'plain',
     thumbnail: false,
-    art: { src: '/studio-art/rendering-gold.webp', width: 952, height: 452 },
     cards: [
       [HymnBoard, 'recent', 'pages'],
       ['website', 'needs', 'visitors', 'rail'],

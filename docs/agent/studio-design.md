@@ -14,6 +14,7 @@ Where things are:
 | Menu, colours, Home's cards, tables, editor, reminders      | `src/sanity/studioInterface.config.ts`                                     |
 | What the settings cannot say: faces, gold button, the board | `src/sanity/office/office.css`                                             |
 | The hymn board on Home                                      | `src/sanity/office/HymnBoard.tsx`, words in `src/lib/studio-hymn-board.ts` |
+| The large pencil drawings (Home, empty, first, done)        | `public/studio-art/large/` (from craft-studio), `largeArt` in the config   |
 | The masthead                                                | `src/sanity/office/Masthead.tsx`                                           |
 | "Start a page", every page template on one screen           | `src/sanity/office/StartAPage.tsx`                                         |
 | The order of pages and staff, shared by lists and tables    | `src/lib/desk-order.ts`                                                    |

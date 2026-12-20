@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+<path fill="#E4DACA" d="M18.9 99.2l54.4 13.8 27.7-18.1 0-3.8-54.4-13.8-27.7 18 0 3.9z"/>
+<path fill="#FFFDF7" d="M18.9 99.2l54.4 13.8 0-3.8-54.4-13.9 0 3.9z"/>
+<path fill="#ffffff" d="M73.3 109.2l-54.4-13.9 27.7-18 54.4 13.8z"/>
+<path d="M18.9 99.2q27.2 6.7 54.4 13.8M73.3 113q13.8-9.1 27.7-18.1M73.3 113q-.1-1.9 0-3.8M101 94.9q.2-1.9 0-3.8M73.3 109.2q13.9-9.1 27.7-18.1M73.3 109.2q-27.2-6.9-54.4-13.9M101 91.1q-27.1-7-54.4-13.8M18.9 95.3q13.9-8.9 27.7-18M18.9 95.3q-.1 1.9 0 3.9" stroke="#292854" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#D3C6B1" d="M45 80.9l48.7 12.4 4.5-2.9 0-71-48.7-12.4-4.5 2.9 0 71z"/>
+<path fill="#EFE7DA" d="M45 80.9l48.7 12.4 0-71-48.7-12.4 0 71z"/>
+<path fill="#FBF7EF" d="M93.7 22.3l-48.7-12.4 4.5-2.9 48.7 12.4z"/>
+<path d="M45 80.9q24.3 6.3 48.7 12.4M93.7 93.3q2.2-1.5 4.5-2.9M93.7 93.3q.1-35.5 0-71M98.2 90.4q.1-35.5 0-71M93.7 22.3q2.1-1.6 4.5-2.9M93.7 22.3q-24.3-6.3-48.7-12.4M98.2 19.4q-24.4-6.2-48.7-12.4M45 9.9q2.3-1.3 4.5-2.9M45 9.9q-.2 35.5 0 71" stroke="#292854" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#E2A935" d="M55.7 72.9l0-27.8c0-10.7 5.1-19.3 13.6-22.8 8.5 7.8 13.6 19 13.6 29.7l0 27.8-27.2-6.9z"/>
+<path d="M55.7 72.9q.2-13.9 0-27.8M55.7 45.1c.1-10.7 5.2-19.2 13.6-22.8M69.3 22.3c8.6 7.7 13.6 19.1 13.6 29.7M82.9 52q.1 13.9 0 27.8M82.9 79.8q-13.6-3.3-27.2-6.9" stroke="#292854" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#F8DF9F" d="M59.2 69.9l0-24.7c0-7.8 3.8-14.2 10.1-16.7 6.2 5.7 10 14 10 21.8l0 24.7-20.1-5.1z"/>
+<path d="M59.2 69.9q-.1-12.3 0-24.7M59.2 45.2c0-7.9 4-14.2 10.1-16.7M69.3 28.5c6.3 5.8 9.9 13.9 10 21.8M79.3 50.3q0 12.4 0 24.7M79.3 75q-10-2.5-20.1-5.1" stroke="#292854" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.2 72.5q0-22.7 0-45.5" stroke="#292854" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59.2 52.2q10.1 2.4 20 5.1" stroke="#292854" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#F8DF9F" d="M55.6 85.9l-6.5 8.1c-1.1 2.6 4.1 6.7 6.1 9.7 5.2-1.1 14.2-1.7 16.8-3.9l6.5-8-22.9-5.9z"/>
+<path d="M67 88.8q-5.8 7-11.3 14.2" stroke="#E2A935" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50.7 92q11.5 2.7 22.9 5.8" stroke="#E2A935" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
