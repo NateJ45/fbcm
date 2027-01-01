@@ -161,6 +161,33 @@ export type Slug = {
   source?: string;
 };
 
+export type JournalEntryReference = {
+  _ref: string;
+  _type: 'reference';
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: 'journalEntry';
+};
+
+export type PodcastEpisode = {
+  _id: string;
+  _type: 'podcastEpisode';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  sermon?: JournalEntryReference;
+  audio?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: 'file';
+  };
+  title?: string;
+  date?: string;
+  preacher?: string;
+  scripture?: string;
+  description?: string;
+  guid?: string;
+};
+
 export type JournalCategory = {
   _id: string;
   _type: 'journalCategory';
@@ -1966,13 +1993,6 @@ export type PrivacyPage = {
   }>;
 };
 
-export type JournalEntryReference = {
-  _ref: string;
-  _type: 'reference';
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: 'journalEntry';
-};
-
 export type CtaBlock = {
   _type: 'ctaBlock';
   label?: string;
@@ -2827,6 +2847,8 @@ export type AllSanitySchemaTypes =
   | SanityImageCrop
   | SanityImageHotspot
   | Slug
+  | JournalEntryReference
+  | PodcastEpisode
   | JournalCategory
   | Announcement
   | StudioNotes
@@ -2891,7 +2913,6 @@ export type AllSanitySchemaTypes =
   | RichTextSection
   | HeroSection
   | PrivacyPage
-  | JournalEntryReference
   | CtaBlock
   | Page
   | JournalCategoryReference

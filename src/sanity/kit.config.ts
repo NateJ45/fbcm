@@ -168,6 +168,7 @@ export const kitConfig: KitConfig = {
     announcement: 'Banner',
     journalEntry: 'Blog post',
     journalCategory: 'Blog category',
+    podcastEpisode: 'Podcast episode',
     staffMember: 'Staff member',
     ministry: 'Ministry',
     churchTracForm: 'Church Trac form',
@@ -496,6 +497,7 @@ export const kitConfig: KitConfig = {
       title: 'Blog, people and ministries',
       links: [
         { title: 'Blog posts', target: { pane: 'blog;journalEntry' } },
+        { title: 'Podcast episodes', target: { pane: 'blog;podcastEpisode' } },
         { title: 'Staff members', target: { pane: 'people;staffMember' } },
         { title: 'Ministries', target: { pane: 'ministry' } },
         { title: 'Church Trac forms', target: { pane: 'churchTracForm' } },

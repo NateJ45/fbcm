@@ -15,6 +15,7 @@ import { page } from './page';
 import { pageSectionSchemas, syncedSection } from './sections';
 import { richSectionSchemas } from './richSections';
 import { notFoundPage } from './notFoundPage';
+import { podcastEpisode } from './podcastEpisode'; // scaffold: journal
 import { privacyPage } from './privacyPage';
 import { redirect } from './redirect';
 import { sectionPreset } from './sectionPreset';
@@ -49,6 +50,7 @@ export const schemaTypes = [
   announcement, // site-wide banner collection (enabled + date-windowed)
   journalCategory, // scaffold: journal
   journalEntry, // scaffold: journal
+  podcastEpisode, // scaffold: journal -- a sermon recording, listed in /podcast.xml
   ministry, // church ministries/programs. No sermon/event type: see Task 7 brief.
   staffMember, // church staff directory.
   churchTracForm, // scaffold: church -- a Church Trac form, shown by churchTracFormSection

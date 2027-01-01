@@ -69,13 +69,15 @@ function baseHeaders(name: string, dl: string): Headers {
     // no script, no styles, no forms, no frames (security review, 2026-09-26).
     // A PDF still renders in the browser's own viewer.
     'Content-Security-Policy':
-      "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:",
+      "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:" +
+      // An MP3 opened at its own address plays in the browser's own player.
+      (name.endsWith('.mp3') ? "; media-src 'self'" : ''),
     'Content-Type': fileType(name),
   });
   const safe = downloadName(dl === '' ? null : dl);
   if (safe) h.set('Content-Disposition', `attachment; filename="${safe}"`);
-  // Only a PDF opens in the browser; any other document always downloads.
-  else if (name.endsWith('.pdf')) h.set('Content-Disposition', `inline; filename="${name}"`);
+  // A PDF opens and an MP3 plays in the browser; any other document always downloads.
+  else if (/\.(pdf|mp3)$/.test(name)) h.set('Content-Disposition', `inline; filename="${name}"`);
   else h.set('Content-Disposition', `attachment; filename="${name}"`);
   return h;
 }

@@ -94,6 +94,18 @@ export const resolve: PresentationPluginOptions['resolve'] = {
     // Other collection docs have no draft-preview route of their own. Send
     // each to the page it renders on.
     journalCategory: { locations: [{ title: 'Blog', href: '/preview/blog' }] }, // scaffold: journal
+    // An episode's player is drawn on its sermon preview.
+    // scaffold: journal
+    podcastEpisode: defineLocations({
+      select: { title: 'sermon.title', slug: 'sermon.slug.current' },
+      resolve: (doc) =>
+        doc?.slug
+          ? {
+              locations: [{ title: doc.title ?? doc.slug, href: `/preview/post/${doc.slug}` }],
+            }
+          : { locations: [], message: 'Pick the sermon preview to see the player on it.' },
+    }),
+    // scaffold:end
     // A ministry is drawn on the Ministries page by its "Ministry" band
     // (ministrySection), so that is where opening one points the preview.
     ministry: { locations: [{ title: 'Ministries', href: '/preview/ministries' }] }, // scaffold: church

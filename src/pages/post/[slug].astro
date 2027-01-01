@@ -31,6 +31,7 @@ import { getSectionVisibility } from '@/lib/sectionVisibility';
 import { breadcrumbSchema, blogPostingSchema } from '@/lib/schemas';
 import type { BlogEntry } from '@/lib/blog-derive';
 import { postFeet, type PostFoot, type PostHead } from '@/lib/post-foot';
+import { allEpisodes } from '@/lib/podcast-data';
 import { site } from '@/data/site';
 import { buildableAddress } from '@/lib/web-address';
 import { firstText } from '@/lib/page-title';
@@ -84,6 +85,9 @@ if (!entry) {
   return Astro.redirect('/404');
 }
 
+// The sermon's recording, once its podcast episode is published.
+const episode = (await allEpisodes()).find((e) => e.slug === slug);
+
 // Meta
 // "Blog" is what this section is called here: the route is /blog and the nav
 // says Blog.
@@ -113,5 +117,5 @@ const schemas = [
   ogType="article"
   ogArticle={{ publishedAt: entry.publishedAt, author: entry.author }}
 >
-  <PostView {entry} slug={slug as string} {siteSettings} {journalPage} {foot} />
+  <PostView {entry} slug={slug as string} {siteSettings} {journalPage} {foot} {episode} />
 </BaseLayout>

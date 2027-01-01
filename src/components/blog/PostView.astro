@@ -62,6 +62,7 @@ import {
   type BodyNode,
 } from '@/lib/post-body';
 import type { PostFoot } from '@/lib/post-foot';
+import { lengthLabel, type Episode } from '@/lib/podcast';
 import { linkValues, isYouTubeUrl } from '@/lib/church-links';
 import { youtubeChannelId } from '@/lib/live-status';
 import { channelVideos } from '@/lib/sermon-feed';
@@ -100,10 +101,12 @@ interface Props {
   journalPage: { stickyCtaLabel?: string | null } | null;
   /** The doors, the series rows and the reading's anchor (src/lib/post-foot.ts). */
   foot: PostFoot;
+  /** The sermon's podcast episode, when it has one: the player above the body. */
+  episode?: Episode;
   /** Preview only: the post's id and type, for the body's and the cover's `data-sanity`. */
   edit?: { id: string; type: string };
 }
-const { entry, slug, siteSettings, journalPage, foot, edit } = Astro.props as Props;
+const { entry, slug, siteSettings, journalPage, foot, episode, edit } = Astro.props as Props;
 const { doors, series, readingAnchor } = foot;
 
 // Preview only (see the header): click-to-edit targets for the parts that
@@ -455,6 +458,23 @@ const PRINT_SCRIPT = `
   <div class="mx-auto max-w-content px-gutter">
     <div class="p2-grid p2-main">
       <div class="p2-body" data-sanity={bodyEditAttr}>
+        {/* The sermon itself. preload="none": nothing is downloaded until Play. */}
+        {episode && (
+          <section class="p2-sermon" aria-labelledby="p2-sermon-h" data-pagefind-ignore>
+            <h2 id="p2-sermon-h" class="font-ui text-ui text-gold-ink">
+              Hear the sermon
+              {lengthLabel(episode) && <span> · {lengthLabel(episode)}</span>}
+            </h2>
+            <audio
+              controls
+              preload="none"
+              src={episode.audioUrl}
+              aria-label={`Sermon: ${episode.title}`}
+            >
+              <a href={episode.audioUrl}>Download the recording</a>
+            </audio>
+          </section>
+        )}
         {/* Static HTML, built once: no JavaScript ships for the body. Only
               a before/after slider, if a post ever has one, hydrates
               (JournalBody.astro, 2026-09-24). */}
@@ -735,6 +755,25 @@ const PRINT_SCRIPT = `
   .p2-tags a:hover,
   .p2-related a:hover {
     color: var(--color-gold-ink);
+  }
+
+  /* ---- The sermon recording (the podcast episode) ---- */
+  .p2-sermon {
+    margin-bottom: 32px;
+    border-block: 1px solid color-mix(in srgb, var(--color-brown-ink) 35%, transparent);
+    padding: 14px 0 18px;
+  }
+  .p2-sermon h2 {
+    margin: 0 0 10px;
+  }
+  .p2-sermon audio {
+    display: block;
+    width: 100%;
+  }
+  @media print {
+    .p2-sermon {
+      display: none;
+    }
   }
 
   /* ---- The tools: Listen, Share, Add to calendar (2026-09-24) -------------

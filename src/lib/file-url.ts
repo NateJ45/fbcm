@@ -17,13 +17,13 @@
 // PURE: no Astro, no env; the project and dataset are passed in.
 
 /**
- * A Sanity file's stored name (its sha1 and extension) of a DOCUMENT type.
+ * A Sanity file's stored name (its sha1 and extension) of a DOCUMENT type, or an MP3.
  * Only these are rewritten and served: /files/ answers from this site's own
  * origin, so an HTML or SVG file in the media library would run as script on
  * the church's domain (security review, 2026-09-26). The route also forces the
  * type and sandboxes every response; this list is the first gate.
  */
-export const FILE_NAME = /^[a-f0-9]{40}\.(pdf|docx?|xlsx?|pptx?)$/;
+export const FILE_NAME = /^[a-f0-9]{40}\.(pdf|docx?|xlsx?|pptx?|mp3)$/;
 
 /** The only Content-Type /files/ sends for each allowed extension. */
 export const FILE_TYPES: Record<string, string> = {
@@ -34,6 +34,7 @@ export const FILE_TYPES: Record<string, string> = {
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   ppt: 'application/vnd.ms-powerpoint',
   pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  mp3: 'audio/mpeg', // the sermon podcast
 };
 
 /** The Content-Type for an allowed file name. */

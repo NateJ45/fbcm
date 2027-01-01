@@ -53,10 +53,13 @@ import {
   JOURNAL_CARD_PROJECTION,
   JOURNAL_ENTRY_FIELDS,
   JOURNAL_HEADS_QUERY,
+  PODCAST_EPISODE_PROJECTION,
   SITE_SETTINGS_PROJECTION,
 } from '@/lib/queries';
 import { clean, type BlogEntry } from '@/lib/blog-derive';
 import { postFeet, type PostHead } from '@/lib/post-foot';
+import { episodesOf, type EpisodeDoc } from '@/lib/podcast';
+import { withLength } from '@/lib/podcast-data';
 import type { SanityResult } from '@/lib/sanity';
 
 const config = previewConfig();
@@ -117,6 +120,7 @@ const [entry, rest] = await Promise.all([
     heads: PostHead[] | null;
     settings: SanityResult | null;
     journalPage: { stickyCtaLabel?: string | null } | null;
+    episodes: EpisodeDoc[] | null;
     postedBody: unknown[] | null;
   }>(
     draftMode,
@@ -126,6 +130,7 @@ const [entry, rest] = await Promise.all([
       "heads": ${JOURNAL_HEADS_QUERY},
       "settings": *[_type == "siteSettings"][0]${SITE_SETTINGS_PROJECTION},
       "journalPage": *[_type == "journalPage"][0]{ stickyCtaLabel },
+      "episodes": *[_type == "podcastEpisode" && sermon->slug.current == $slug] ${PODCAST_EPISODE_PROJECTION},
       "postedBody": ${posted ? `$postedDraft{${JOURNAL_BODY_PROJECTION}}.body` : 'null'}
     }`,
     posted ? { slug, postedDraft: posted } : { slug },
@@ -144,6 +149,8 @@ if (!entry) {
 const body = usedPosted ? rest.postedBody : rest.body;
 const post = { ...entry, body: body ?? [] };
 const all = rest.all ?? [];
+const recording = episodesOf(rest.episodes)[0];
+const episode = recording ? await withLength(recording) : undefined;
 const foot = postFeet(all, rest.heads)(post as BlogEntry);
 
 // The id the overlay and /preview/live listen on. The draft perspective can
@@ -159,6 +166,7 @@ const title = `${clean(entry.title) || slug} - Preview`;
     siteSettings={rest.settings}
     journalPage={rest.journalPage}
     {foot}
+    {episode}
     edit={{ id: pageId, type: 'journalEntry' }}
   />
 </PreviewLayout>

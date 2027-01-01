@@ -63,6 +63,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         fold: 'open',
         tools: [
           { title: 'Blog', to: { pane: 'blog;journalEntry' }, icon: brandIcon('text') },
+          { title: 'Podcast', to: { pane: 'blog;podcastEpisode' }, icon: brandIcon('music') },
           { title: 'Banners', to: { pane: 'settings;announcement' }, icon: brandIcon('notice') },
           {
             title: 'The Visitor',
@@ -228,6 +229,7 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     newItems: [
       { title: 'Sermon preview', to: { tool: 'quick-update' }, icon: brandIcon('scripture') },
       { type: 'journalEntry', title: 'Blog post' },
+      { type: 'podcastEpisode', title: 'Podcast episode' },
       { type: 'announcement', title: 'Banner' },
       { title: 'Page from a template', to: { pane: 'pages;new-page' }, icon: typeIcon('page') },
       { type: 'staffMember', title: 'Staff member' },
@@ -252,6 +254,20 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         groq: {
           extra:
             'array::join([array::join(categories[]->title, ", "), author][defined(@) && @ != ""], " · ")',
+        },
+      },
+      podcastEpisode: {
+        title: 'Podcast',
+        newLabel: 'New episode',
+        noun: 'episodes',
+        one: 'episode',
+        explain: 'Sermon recordings, for the website and podcast apps.',
+        emptyLead: "Add a Sunday's recording and it goes on that week's sermon preview.",
+        extraLabel: 'Preacher',
+        tabs: ['all', 'live', 'drafts'],
+        groq: {
+          title: 'coalesce(title, sermon->title)',
+          extra: 'coalesce(preacher, sermon->author)',
         },
       },
       announcement: {
