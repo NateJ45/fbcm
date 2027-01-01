@@ -130,7 +130,7 @@ export const siteSettings = defineType({
       type: 'url',
       group: 'church',
       description:
-        "The address of the church's Church Center page, if it still has one. Normally left blank now the church uses Church Trac.",
+        "The address of the church's Church Center page, if it still has one. Normally left blank, now that the church uses Church Trac.",
     }),
     defineField({
       name: 'churchTracUrl',
