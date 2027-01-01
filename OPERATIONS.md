@@ -305,6 +305,8 @@ Since 2026-12-05 the church's Jonathan can work on this repo with his own Claude
   in the `production` environment, usable only by runs on `main` (PORTS.md card 233). Unreviewed site code can reach
   only the Worker's own runtime secrets, which are all limited to this site.
 - **Nathan merges his own PRs** through the repository-admin bypass on the ruleset.
+- **Sanity writes:** none from a collaborator's Claude, apart from two for the sermon podcast (2027-01-01): a one-time
+  import of the old episodes, and a weekly draft-only upload. Conditions are in CLAUDE.md, "Working as a collaborator".
 - **Undo a bad deploy:** revert the PR on GitHub; the revert merges on green and redeploys in a few minutes.
 
 ---
