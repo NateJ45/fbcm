@@ -62,7 +62,7 @@ name: Sanity dataset backup
 # secrets are Nathan's to set. Until they exist the gate skips with a warning.
 
 # BACKUP KINDS (2026-10-13, after the account-wide GitHub artifact quota filled).
-#   -full  documents + assets. Built by the Monday scheduled run and by every
+#   -full  documents + assets (FBCM: minus the podcast MP3s). Built by the Monday scheduled run and by every
 #          manual (workflow_dispatch) run. The only kind copied to R2 (weekly).
 #   -docs  documents only (`--raw`: asset documents and references kept, asset
 #          files not downloaded). Built by the other six scheduled nights.
@@ -170,6 +170,14 @@ jobs:
           # runs from the repo root and writes the tarball there.
           ./node_modules/.bin/sanity dataset export production "sanity-backup-$STAMP-$KIND.tar.gz" \
             --project-id "$SANITY_STUDIO_PROJECT_ID" $EXPORT_FLAGS
+
+          # FBCM: the full backup leaves the sermon podcast MP3s out (Nathan,
+          # 2027-01-01; OPERATIONS.md "Sermon podcast audio"). If the step
+          # fails the complete export goes on as it was.
+          if [ "$KIND" = "full" ]; then
+            node scripts/strip-podcast-audio.mjs "sanity-backup-$STAMP-full.tar.gz" \
+              || echo "::warning::Could not leave the podcast audio out; this backup includes it."
+          fi
 
       # Encrypt BEFORE upload, see the header warning. AES-256-CBC with a
       # PBKDF2-stretched passphrase; openssl ships on every runner and every
