@@ -317,7 +317,7 @@ The full backup (Monday and manual runs) leaves out the MP3 files of `podcastEpi
 
 - **Restore into production:** the audio is still in Sanity, so the episodes come back complete.
 - **Restore anywhere else:** episodes arrive without audio.
-- **An MP3 deleted from Sanity is gone from the backups.** Upload it again from the church's own copy (the episodes up to 2027-01-01 also have an archive copy held by Nathan).
+- **An MP3 deleted from Sanity is gone from the backups.** Upload it again from the church's own copy (Nathan also holds an archive of the 62 episodes from the old Planning Center feed, none of the newer ones).
 
 ## Seed placeholder content
 
