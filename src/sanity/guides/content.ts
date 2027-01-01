@@ -67,6 +67,7 @@ export const GUIDES_FOR_TYPE: Record<string, string[]> = {
   journalPage: ['blog-post'],
   journalEntry: ['blog-post', 'sermon-preview', 'photos', 'take-it-down'],
   journalCategory: ['blog-post'],
+  podcastEpisode: ['podcast-episode', 'sermon-preview'],
   staffMember: ['staff', 'deacons', 'photos'],
   ministry: ['ministries', 'photos'],
   churchTracForm: ['church-trac-forms', 'church-trac-content'],

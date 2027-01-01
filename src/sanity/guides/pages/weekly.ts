@@ -160,6 +160,33 @@ export const weeklyGuides: Guide[] = [
     ],
   },
   {
+    slug: 'podcast-episode',
+    category: 'Every week',
+    title: 'Add a sermon to the podcast',
+    icon: 'music',
+    lead: 'One recording, on the sermon preview and in podcast apps.',
+    diy: 'self',
+    checked: CHECKED,
+    takes: 'About 5 minutes',
+    ready: ['The sermon as an MP3', "That Sunday's sermon preview, already published"],
+    body: [
+      where(['Podcast'], { pane: 'blog;podcastEpisode' }),
+      steps(
+        'Open `Podcast` and press `New episode`.',
+        "Pick that Sunday's sermon preview.",
+        'Drag the MP3 onto `Recording (MP3)` and wait for it to finish.',
+        {
+          text: 'Press `Publish`.',
+          see: 'a player on the sermon preview in a few minutes. Podcast apps can take a day.',
+        },
+      ),
+      p(
+        'The title, date, preacher and passage come from the sermon preview. To say something different, use `Change the details`.',
+      ),
+      see('sermon-preview'),
+    ],
+  },
+  {
     slug: 'this-week-change',
     category: 'Every week',
     title: 'Snow days and changes this week',

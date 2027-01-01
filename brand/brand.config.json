@@ -105,7 +105,8 @@
       "types": {
         "staffMember": "person",
         "ministry": "service",
-        "churchTracForm": "form"
+        "churchTracForm": "form",
+        "podcastEpisode": "music"
       },
       "tile": {
         "dark": "#D9CFC2"

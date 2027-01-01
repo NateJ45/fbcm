@@ -76,6 +76,7 @@ const HIDDEN_FROM_DEFAULT = new Set<string>([
   'announcement', // placed explicitly under "Site settings"
   'journalEntry', // scaffold: journal -- placed explicitly under "Blog"
   'journalCategory', // scaffold: journal -- placed explicitly under "Blog"
+  'podcastEpisode', // scaffold: journal -- placed explicitly under "Blog"
   'page', // custom pages, placed explicitly under "Pages"
   'sectionPreset', // saved sections, placed explicitly under "Pages"
   'redirect', // placed explicitly under "Site settings" -> Old web addresses
@@ -289,6 +290,16 @@ const fullDesk = (S: StructureBuilder, context: StructureResolverContext) =>
               }),
               // The same list as a sortable table (card 117, tables.config.ts).
               ...TABLES.filter((c) => c.type === 'journalEntry').map((c) => tableListItem(S, c)),
+
+              emptyAwareList(S, context, {
+                id: 'podcastEpisode',
+                type: 'podcastEpisode',
+                title: 'Podcast episodes',
+                icon: typeIcon('podcastEpisode'),
+                explain:
+                  'Sermon recordings. Publishing one puts a player on its sermon preview and sends it to podcast apps.',
+                createLabel: 'Add the first episode',
+              }),
 
               emptyAwareList(S, context, {
                 id: 'journalCategory',

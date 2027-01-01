@@ -660,6 +660,23 @@ export async function getJournalEntryBySlug(slug: string) {
 }
 // scaffold:end
 
+// The sermon podcast (src/lib/podcast.ts). "opening" is where a preview names its passage.
+// scaffold: journal
+export const PODCAST_EPISODE_PROJECTION = `{
+  _id, title, date, preacher, scripture, description, guid,
+  "audioUrl": audio.asset->url,
+  "audioSize": audio.asset->size,
+  "sermon": sermon->{
+    title, "slug": slug.current, publishedAt, author, excerpt,
+    "opening": pt::text(body[0...6])
+  }
+}`;
+
+export async function getPodcastEpisodes() {
+  return sanityFetch(`*[_type == "podcastEpisode"] ${PODCAST_EPISODE_PROJECTION}`, {}, []);
+}
+// scaffold:end
+
 // Static path generation for /post/[slug]. Returns just the slugs.
 // scaffold: journal
 export async function getAllJournalSlugs(): Promise<string[]> {
