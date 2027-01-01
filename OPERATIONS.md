@@ -311,6 +311,14 @@ Since 2026-12-05 the church's Jonathan can work on this repo with his own Claude
 
 ---
 
+## Sermon podcast audio is not in the backups (2027-01-01)
+
+The full backup (Monday and manual runs) leaves out the MP3 files of `podcastEpisode` documents to stay small (`scripts/strip-podcast-audio.mjs`, run by `sanity-backup.yml`). Everything else about an episode is backed up, and each one keeps a weak link to its audio.
+
+- **Restore into production:** the audio is still in Sanity, so the episodes come back complete.
+- **Restore anywhere else:** episodes arrive without audio.
+- **An MP3 deleted from Sanity is gone from the backups.** Upload it again from the church's own copy (the episodes up to 2027-01-01 also have an archive copy held by Nathan).
+
 ## Seed placeholder content
 
 Seed scripts bootstrap document types with placeholder content for a fresh dataset. The reusable scripts in `scripts/` cover the core content types. Modules may include their own seed scripts documented in `docs/modules/`.
