@@ -5,7 +5,7 @@
 //
 // Built only from routes this site really has (the Studio pages visit, who-we-are, beliefs,
 // ministers, history, ministries, wedding, give, contact, visitor, and the built routes /events/,
-// /blog/, /kids-corner/, /youth-news/), with the labels the church's own menu already uses.
+// /sermons/, /blog/, /kids-corner/, /youth-news/), with the labels the church's own menu already uses.
 // Nothing here is a church fact: the service time, the YouTube channel and the directions link
 // are read from Site settings, and a row or bar whose fact is empty is simply left out.
 //
@@ -53,6 +53,7 @@ export const PHONE_MENU_GROUPS: RawPhoneMenuGroup[] = [
   {
     title: 'This week',
     links: [
+      { label: 'Sermons', href: '/sermons' },
       { label: "What's On", href: '/events' },
       { label: 'Blog', href: '/blog' },
       { label: 'The Visitor', href: '/visitor' },

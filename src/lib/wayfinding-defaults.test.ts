@@ -49,7 +49,7 @@ test('phone menu groups: three groups, every header page but Contact, Give not r
     ['New here', 'Get involved', 'This week'],
   );
   const hrefs = groups.flatMap((g) => g.links.map((l) => l.href));
-  for (const path of ['/visit/', '/who-we-are/', '/ministries/', '/events/']) {
+  for (const path of ['/visit/', '/who-we-are/', '/ministries/', '/events/', '/sermons/']) {
     assert.ok(hrefs.includes(path), path);
   }
   assert.ok(!hrefs.includes('/give/'));
