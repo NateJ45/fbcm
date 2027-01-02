@@ -1,0 +1,98 @@
+---
+// scaffold-file: journal
+// Safe to edit by hand
+// The sermon player: play, a scrubber, back 15, forward 30 and a speed. It sits
+// under the title on a sermon's page (PostView.astro) and at the top of
+// /sermons/. What the buttons do is src/scripts/sermon-player.ts; how it looks
+// is src/styles/sermon-player.css, shared with the Studio's episode form.
+//
+// Nothing of the recording is downloaded until Play. With no JavaScript the
+// browser's own player takes its place.
+import '@/styles/sermon-player.css';
+import {
+  BACK_ICON,
+  DOOR_ICON,
+  FORWARD_ICON,
+  SKIP_BACK,
+  SKIP_FORWARD,
+  SPEEDS,
+} from '@/lib/sermon-player-art';
+import { lengthLabel, playerFacts, type Episode } from '@/lib/podcast';
+
+interface Props {
+  episode: Episode;
+  /** On the church's indigo: the gold door and white marks. */
+  dark?: boolean;
+}
+const { episode, dark = false } = Astro.props as Props;
+---
+
+<div class:list={['sp-box', { 'is-dark': dark }]} data-pagefind-ignore>
+  <div
+    class="sp"
+    role="group"
+    aria-label={`Sermon player: ${episode.name}`}
+    data-player
+    {...playerFacts(episode)}
+  >
+    <button type="button" class="sp-play" data-toggle aria-label={`Play ${episode.name}`}>
+      <Fragment set:html={DOOR_ICON} />
+    </button>
+    <div class="sp-track">
+      <input
+        class="sp-range"
+        type="range"
+        min="0"
+        max={episode.seconds || 1}
+        step="1"
+        value="0"
+        aria-label="Place in the sermon"
+        autocomplete="off"
+      />
+      <span data-now>0:00</span>
+      <span data-length>{lengthLabel(episode)}</span>
+    </div>
+    <div class="sp-controls">
+      <button
+        type="button"
+        class="sp-skip"
+        data-skip={-SKIP_BACK}
+        aria-label={`Back ${SKIP_BACK} seconds`}
+      >
+        <Fragment set:html={BACK_ICON} />
+      </button>
+      <button
+        type="button"
+        class="sp-skip"
+        data-skip={SKIP_FORWARD}
+        aria-label={`Forward ${SKIP_FORWARD} seconds`}
+      >
+        <Fragment set:html={FORWARD_ICON} />
+      </button>
+      <label class="sp-speed">
+        <span class="sr-only">Speed</span>
+        <select data-speed autocomplete="off">
+          {SPEEDS.map((s) => (
+            <option value={s} selected={s === 1}>
+              {s}×
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  </div>
+  <p class="sp-note" data-note></p>
+  <p class="sp-note" data-problem role="alert"></p>
+  <noscript>
+    <style>
+      .sp {
+        display: none;
+      }
+    </style>
+    <audio controls preload="none" src={episode.audioUrl} style="display:block;width:100%"></audio>
+  </noscript>
+</div>
+
+<script>
+  import '@/scripts/sermon-player';
+</script>

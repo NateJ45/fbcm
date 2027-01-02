@@ -251,6 +251,7 @@ jobs:
           CHURCH_CALENDAR_FIXTURE: '1'
           CHURCH_CALENDAR_NOW: '2026-09-25T16:00:00Z'
           CHURCH_TRAC_PAGES_FIXTURE: '1'
+          PODCAST_FIXTURE: '1'
         run: node scripts/snapshot.mjs run -- npm run build
 
       # NOTE: `npm run parity compare` is deliberately NOT a CI step. The

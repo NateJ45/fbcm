@@ -121,6 +121,13 @@ test.describe('Home: Last Sunday', () => {
     expect(ytimg).toEqual([]);
   });
 
+  test('Listen goes to that Sunday in the podcast', async ({ page }) => {
+    await page.goto('/');
+    const listen = page.locator('section.ls-band').getByRole('link', { name: 'Listen' });
+    // No preview is linked to that episode, so it is the episode's own row.
+    await expect(listen).toHaveAttribute('href', '/sermons/#podcast-2026-09-20');
+  });
+
   test('Home has no axe violations with the band', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await settle(page);

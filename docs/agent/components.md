@@ -104,8 +104,9 @@ preview passes `edit`. `npm run parity compare` stayed 175/175 across the move.
    1 pm that Sunday it reads "Missed this service? View the livestream recording on YouTube."
    A link already pointing at one video is kept. Past the newest 15 uploads the match reads the
    archive, which needs `YOUTUBE_API_KEY` in the build; without it the link is the streams page.
-   **Listen on** (2027-01-01): under the podcast player, Apple Podcasts, Spotify and YouTube
-   (`LISTEN_ON` in `podcast.ts`). Only a preview with a published episode has it.
+   **Hear the sermon** (2027-01-02): a preview with a published episode has the player under its
+   title (`#hear`), then Listen on Apple Podcasts, Spotify, YouTube (`LISTEN_ON` in
+   `podcast.ts`) and a link to `/sermons/`. See "The sermon player" below.
 2. **Cover** -- always in a door arch (`ArchFrame shape="door"`, gold mould) and never
    captioned (identity pass, 2026-09-24). A real photograph (width >= 2000 and ratio >= 1.3)
    is a wide door across the measure (ratio 100/42); anything else (the sermon slides) hangs
@@ -381,6 +382,25 @@ All `journal` capability except `src/lib/ics.ts`, which is generic on purpose.
 - **`src/lib/ics.ts`** is the reusable RFC 5545 writer: 75-octet folding that never splits a
   character, TEXT escaping, CRLF, TZID plus the Indianapolis VTIMEZONE, a caller-supplied
   DTSTAMP (byte-stable builds) and an optional `rrule` for a weekly event.
+
+### The sermon player and /sermons/ (2027-01-02)
+
+- **`src/components/podcast/SermonPlayer.astro`** draws one player from an `Episode`; `dark` is the
+  indigo band's version. Its look is `src/styles/sermon-player.css` and its marks are
+  `src/lib/sermon-player-art.ts`, both shared with the Studio. Without JavaScript the browser's own
+  player shows instead.
+- **`src/scripts/sermon-player.ts`** is the one audio element behind every player, row and strip on
+  a page. A place to play from is any element with `playerFacts(episode)` on it. Nothing downloads
+  until Play. The listener's place and speed stay on their device (`fbcm:sermon-places`,
+  `fbcm:sermon-speed`). Leaving the page stops the sound (`astro:before-swap`), on purpose.
+- **`src/pages/sermons.astro`** lists `allEpisodes()`, the same list as the feed. Every row is in the
+  HTML and `src/scripts/sermon-list.ts` only hides the ones that do not match. A preacher with 8 or
+  more sermons gets a button (`REGULAR_FROM`); everyone else is under Guest preachers.
+- **Names.** `Episode.title` is what podcast apps show and is never tidied. `Episode.name` is what
+  the site shows: an old title's date, series, passage and preacher come off (`shortTitle()`).
+- **Ways in.** `listenPath()` is the sermon's page when it has one, else the row
+  `/sermons/#<episode id>`. `ListenMark.astro` marks a preview in a list (`recordedSlugs()`).
+- **Tests.** `tests/sermons.spec.ts`, on `tests/fixtures/podcast-episodes.json`.
 
 ### Last Sunday, Sunday weather and the Sunday calendar (2026-09-24, `feat/last-sunday`)
 

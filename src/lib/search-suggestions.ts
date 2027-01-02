@@ -49,7 +49,7 @@ export function searchSuggestions(
     { label: 'Service times', href: '/visit/', external: false },
     { label: 'Plan a visit', href: '/visit/', external: false },
     { label: 'Give', href: give, external: isExternalHref(give, origin) },
-    { label: 'Sermons', href: '/blog/', external: false },
+    { label: 'Sermons', href: '/sermons/', external: false },
     { label: 'Contact', href: '/contact/', external: false },
   ];
 }

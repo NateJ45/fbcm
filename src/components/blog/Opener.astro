@@ -23,6 +23,8 @@ interface Props {
 }
 const { eyebrow, heading, lede, headingId = 'blog-heading' } = Astro.props as Props;
 const hasAside = Astro.slots.has('default');
+// `below`: one more row across both columns, still on the band (the player on /sermons/).
+const hasBelow = Astro.slots.has('below');
 // The heading is sized by its own length, like every hero headline
 // (src/lib/headline-scale.ts). A category or tag name is usually a poster;
 // a long one steps down rather than breaking a word.
@@ -34,7 +36,7 @@ const words = plainWords(heading);
 
 <div class="bg-band-indigo text-white-pure">
   <div class="mx-auto max-w-content px-gutter">
-    <div class="ix-open">
+    <div class:list={['ix-open', { 'has-below': hasBelow }]}>
       <div class="l">
         {eyebrow && <p class="font-ui text-ui font-medium text-gold">{eyebrow}</p>}
         <h1
@@ -48,6 +50,11 @@ const words = plainWords(heading);
       {hasAside && (
         <div class="r">
           <slot />
+        </div>
+      )}
+      {hasBelow && (
+        <div class="b">
+          <slot name="below" />
         </div>
       )}
     </div>
@@ -78,6 +85,14 @@ const words = plainWords(heading);
   .r {
     grid-column: 9 / 13;
     min-width: 0;
+  }
+  .b {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .has-below {
+    row-gap: clamp(20px, 3vw, 40px);
+    padding-bottom: clamp(40px, 4.5vw, 64px);
   }
   @media (max-width: 1023px) {
     .l,

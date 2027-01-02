@@ -28,6 +28,7 @@
 export const RESERVED_SLUGS = new Set([
   'blog', // scaffold: journal
   'post', // scaffold: journal
+  'sermons', // scaffold: journal -- every sermon recording (src/pages/sermons.astro)
   'privacy',
   // "What's On", the church calendar read from Church Trac (src/pages/events.astro).
   'events',

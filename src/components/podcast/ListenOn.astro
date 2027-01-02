@@ -1,0 +1,69 @@
+---
+// scaffold-file: journal
+// Safe to edit by hand
+// "Listen on Apple Podcasts, Spotify, YouTube": the row under the sermon player.
+// The slot adds one more link or button at the end, in the same style.
+import { LISTEN_ON } from '@/lib/podcast';
+
+interface Props {
+  dark?: boolean;
+}
+const { dark = false } = Astro.props as Props;
+---
+
+<p class:list={['listen-on', { dark }]} data-pagefind-ignore>
+  <span class="lead font-ui text-ui font-medium">Listen on</span>
+  {LISTEN_ON.map((app) => (
+    <a href={app.href} target="_blank" rel="noopener noreferrer">
+      {app.label}
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  ))}
+  <slot />
+</p>
+
+<style>
+  .listen-on {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 24px;
+    margin: 10px 0 0;
+    color: var(--color-indigo);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+  }
+  .lead {
+    color: var(--color-gold-ink);
+  }
+  .dark {
+    color: var(--color-white-pure);
+  }
+  .dark .lead {
+    color: var(--color-gold);
+  }
+  /* 44px to tap. :global reaches what the page puts in the slot. */
+  .listen-on :global(:is(a, button)) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+  .listen-on :global(:is(a, button):hover) {
+    text-decoration-thickness: 2px;
+  }
+  .listen-on :global(:is(a, button):focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>

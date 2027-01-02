@@ -1,0 +1,247 @@
+/* scaffold-file: journal
+   The sermon player (2027-01-02): an arch play button, a scrubber, two skips and a speed. One
+   look on paper, one on the church's indigo (.is-dark). Shared by the website
+   (src/components/podcast/SermonPlayer.astro) and the Studio's episode form, which sets the
+   --color-* and --font-* names it reads. Flat, hairlines, no shadow (DESIGN.md).
+
+   It measures its own box (@container), never the window, so it fits the sermon page's column,
+   the Sermons page's full width and the Studio's card with one set of rules. */
+.sp-box {
+  container-type: inline-size;
+}
+.sp {
+  --sp-line: color-mix(in srgb, var(--color-indigo) 26%, transparent);
+  --sp-field: var(--color-indigo);
+  --sp-mark: var(--color-bg);
+  --sp-fill: var(--color-gold-ink);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(14px, 2.4cqw, 28px);
+  color: var(--color-indigo);
+}
+.is-dark > .sp,
+.sp-strip {
+  --sp-line: color-mix(in srgb, var(--color-white-pure) 34%, transparent);
+  --sp-field: var(--color-gold);
+  --sp-mark: var(--color-band-deep);
+  --sp-fill: var(--color-gold);
+  color: var(--color-white-pure);
+}
+:is(.sp, .sp-strip) :is(button, select) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.sp, .sp-strip) :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* The arch. --sp-field fills the door, --sp-mark the play or pause mark. */
+.sp-door {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sp-field {
+  fill: var(--sp-field);
+  transition: fill 0.2s;
+}
+.sp-mould {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.4;
+}
+.sp-mark {
+  fill: var(--sp-mark);
+}
+.sp-bars,
+.is-playing .sp-tri {
+  display: none;
+}
+.is-playing .sp-bars {
+  display: block;
+}
+.sp-play {
+  width: 66px;
+  height: 78px;
+}
+
+/* The scrubber and its two times. */
+.sp-track {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.02em;
+}
+.sp-track input {
+  grid-column: 1 / -1;
+}
+.sp-range {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: -4px 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.sp-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background:
+    linear-gradient(var(--sp-fill), var(--sp-fill)) 0 / var(--sp-at, 0%) 100% no-repeat,
+    var(--sp-line);
+}
+.sp-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 21px;
+  margin-top: -9px;
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
+}
+.sp-range::-moz-range-track {
+  height: 3px;
+  background: var(--sp-line);
+}
+.sp-range::-moz-range-progress {
+  height: 3px;
+  background: var(--sp-fill);
+}
+.sp-range::-moz-range-thumb {
+  width: 13px;
+  height: 21px;
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%);
+}
+
+/* Back 15, forward 30, speed. */
+.sp-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sp-skip {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.sp-skip svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+.sp-skip:hover svg {
+  color: var(--sp-fill);
+}
+.sp-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sp-num {
+  fill: currentColor;
+  font: 600 10.5px var(--font-ui);
+  text-anchor: middle;
+}
+.sp-speed {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-ui);
+}
+.sp-speed select {
+  appearance: none;
+  min-width: 62px;
+  height: 44px;
+  padding: 0 24px 0 12px;
+  border: 1px solid var(--sp-line);
+  border-radius: 2px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.sp-speed option {
+  background: #fff;
+  color: #17151f;
+}
+.sp-speed::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* "Your place is saved", or why it will not play. */
+.sp-note {
+  margin: 10px 0 0;
+  color: var(--color-indigo);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+.is-dark > .sp-note {
+  color: var(--color-white-pure);
+}
+.sp-note:empty {
+  margin: 0;
+}
+.sp-note button {
+  min-height: 44px;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+@container (max-width: 560px) {
+  .sp {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .sp-play {
+    width: 58px;
+    height: 69px;
+  }
+  .sp-controls {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+    padding-left: calc(50px + clamp(14px, 2.4cqw, 28px));
+  }
+  .sp-speed {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-field {
+    transition: none;
+  }
+}

@@ -564,6 +564,17 @@ Sentences on the new site that did not exist on the Wix site, for the church to 
 - The Visitor: each past issue is tagged "PDF".
 - Search: a row of shortcuts headed "Go straight to": Service times, Plan a visit, Give, Sermons, Contact.
 
+## Hearing the sermons (2027-01-02, seen and liked by Jonathan as a mock-up)
+
+### New sentences
+
+- The Sermons page: "Sermons from First Baptist." with "Missed a Sunday, or want to hear one again? Play it here or in your podcast app." Above the newest: "Latest sermon," and its date. Search box: "Title, passage or date".
+- On a sermon's page, over the player: "Hear the sermon". After a part-heard one: "Your place is saved." and "Start over".
+- When a recording fails: "The recording did not load. Check your connection, then press Play again."
+- No match in the list: "No sermon matches" and the words typed, with "Show every sermon".
+- With JavaScript off: "The list plays with JavaScript turned on. Without it, every sermon is also in the podcast apps above."
+- The menu line under Sermons: "Listen to Sunday’s sermon".
+
 ## Facts the church must confirm
 
 1. Nursery 104 / Family Room 105, or the reverse.

@@ -36,8 +36,16 @@ import { buildScriptureIndex, scriptureRowsOf } from '@/lib/scripture-index';
 import { H2_DISPLAY } from '@/lib/heading-grammar';
 import Opener from '@/components/blog/Opener.astro';
 import Filters from '@/components/blog/Filters.astro';
+import ListenMark from '@/components/podcast/ListenMark.astro';
+import { recordedSlugs } from '@/lib/podcast-data';
 
-const [entries, siteSettings] = await Promise.all([getAllJournalEntries(), getSiteSettings()]);
+const [entries, siteSettings, recorded] = await Promise.all([
+  getAllJournalEntries(),
+  getSiteSettings(),
+  recordedSlugs(),
+]);
+/** "/post/good-news-to-the-poor/" has its sermon's recording. */
+const canHear = (href: string) => recorded.has(href.split('/')[2] ?? '');
 
 const visible = getSectionVisibility(siteSettings?.sectionVisibility);
 if (!visible.journal) return Astro.redirect('/');
@@ -111,7 +119,10 @@ const schemas = [
                     <ul class="posts">
                       {p.posts.map((post) => (
                         <li class="post">
-                          <a href={post.href}>{post.title}</a>
+                          <span>
+                            <a href={post.href}>{post.title}</a>
+                            {canHear(post.href) && <ListenMark />}
+                          </span>
                           <time datetime={post.iso}>{post.dateLabel}</time>
                         </li>
                       ))}
@@ -137,7 +148,10 @@ const schemas = [
                   <ul class="posts">
                     {o.posts.map((post) => (
                       <li class="post">
-                        <a href={post.href}>{post.title}</a>
+                        <span>
+                          <a href={post.href}>{post.title}</a>
+                          {canHear(post.href) && <ListenMark />}
+                        </span>
                         <time datetime={post.iso}>{post.dateLabel}</time>
                       </li>
                     ))}

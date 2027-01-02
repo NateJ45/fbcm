@@ -118,6 +118,10 @@ export default defineConfig({
       // tests/fixtures/churchtrac-{children,youth}.html, the real Church Trac
       // pages of that day, not the live ones (src/lib/church-trac-newsletters.ts).
       CHURCH_TRAC_PAGES_FIXTURE: '1',
+      // The sermon podcast (2027-01-02): /sermons/, the players and the Listen
+      // marks read tests/fixtures/podcast-episodes.json. The pinned snapshot was
+      // taken before the podcast moved here (src/lib/podcast-data.ts).
+      PODCAST_FIXTURE: '1',
     },
     // A full build of a 400-page site takes 3 to 4 minutes on a CI runner;
     // 10 minutes is the floor for any repo in the family.
