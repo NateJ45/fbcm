@@ -2556,7 +2556,16 @@ body::before {
    which is how any stacked list of links behaves. Scripted proof:
    scripts/measure-tap-targets.mjs. Not used on a link inside a sentence, which
    WCAG 2.5.8 exempts and which cannot be padded without breaking the line. */
-.hit-44::after {
+/* The same area for links the markup cannot class one by one: a paragraph that
+   is only links (PortableText.tsx adds .link-line) and the three-up link row
+   in RichBody.astro. */
+.link-line > a,
+.rt-triad a {
+  position: relative;
+}
+.hit-44::after,
+.link-line > a::after,
+.rt-triad a::after {
   content: '';
   position: absolute;
   top: 50%;
