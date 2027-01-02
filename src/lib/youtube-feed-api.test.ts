@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { atomFromApi, uploadsPlaylist } from './youtube-feed-api.ts';
+import { archiveFromApi, atomFromApi, uploadsPlaylist } from './youtube-feed-api.ts';
 import { parseYoutubeFeed } from './youtube-feed.ts';
 import { parseChannelFeed } from './sermon-video.ts';
 
@@ -63,4 +63,44 @@ test('no uploads is still a feed, with no entries', () => {
 
 test('the uploads playlist of a channel', () => {
   assert.equal(uploadsPlaylist(CH), 'UUTm6q6Q7OJ6VrURz3YXVP6A');
+});
+
+test('archiveFromApi reads every page, without descriptions', async () => {
+  const asked: string[] = [];
+  const atom = await archiveFromApi(CH, async (path) => {
+    asked.push(path);
+    if (path.startsWith('videos?')) return { items: [] };
+    const second = path.includes('pageToken=p2');
+    return {
+      items: [
+        {
+          contentDetails: {
+            videoId: second ? 'bbbbbbbbbbb' : 'aaaaaaaaaaa',
+            videoPublishedAt: second ? '2024-09-23T04:00:00Z' : '2026-09-21T04:00:00Z',
+          },
+          snippet: { title: second ? 'Older' : 'Newer', description: 'long words' },
+        },
+      ],
+      ...(second ? {} : { nextPageToken: 'p2' }),
+    };
+  });
+  assert.deepEqual(
+    parseChannelFeed(atom).map((v) => v.id),
+    ['aaaaaaaaaaa', 'bbbbbbbbbbb'],
+  );
+  assert.ok(!atom.includes('long words'));
+  assert.equal(asked.length, 4);
+});
+
+test('archiveFromApi stops at maxPages', async () => {
+  let pages = 0;
+  await archiveFromApi(
+    CH,
+    async () => {
+      pages++;
+      return { items: [], nextPageToken: 'again' };
+    },
+    3,
+  );
+  assert.equal(pages, 3);
 });

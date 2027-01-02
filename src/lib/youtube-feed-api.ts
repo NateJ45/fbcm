@@ -79,5 +79,43 @@ export function atomFromApi(channelId: string, items: PlaylistItem[], videos: Vi
   ].join('\n');
 }
 
+/**
+ * Every upload on the channel, oldest included, as the same Atom (2027-01-01).
+ * The feed above stops at 15, about three months of Sundays, and a sermon
+ * preview's recording must not lose its link when it drops off that list.
+ * `getJson` does the fetching, `playlistItems` then `videos` for each page of
+ * 50: 2 quota units a page. Stops after `maxPages`. Descriptions are left out:
+ * nothing reads them here, and the file is bundled into the Worker.
+ */
+export async function archiveFromApi(
+  channelId: string,
+  getJson: (path: string) => Promise<{ items?: unknown[]; nextPageToken?: string }>,
+  maxPages = 20,
+): Promise<string> {
+  const items: PlaylistItem[] = [];
+  const videos: VideoItem[] = [];
+  let token = '';
+  for (let page = 0; page < maxPages; page++) {
+    const pl = await getJson(
+      `playlistItems?part=snippet,contentDetails&maxResults=50&playlistId=${uploadsPlaylist(channelId)}` +
+        (token ? `&pageToken=${encodeURIComponent(token)}` : ''),
+    );
+    const got = (pl.items ?? []) as PlaylistItem[];
+    items.push(...got);
+    const ids = got.map((i) => i.contentDetails?.videoId).filter(Boolean);
+    if (ids.length) {
+      const v = await getJson(`videos?part=snippet,statistics&id=${ids.join(',')}`);
+      videos.push(...((v.items ?? []) as VideoItem[]));
+    }
+    token = pl.nextPageToken ?? '';
+    if (!token) break;
+  }
+  const bare = <T extends { snippet?: { description?: string } }>(x: T): T => ({
+    ...x,
+    snippet: { ...x.snippet, description: '' },
+  });
+  return atomFromApi(channelId, items.map(bare), videos.map(bare));
+}
+
 /** A channel's uploads playlist: UCxxxx -> UUxxxx. */
 export const uploadsPlaylist = (channelId: string): string => `UU${channelId.slice(2)}`;

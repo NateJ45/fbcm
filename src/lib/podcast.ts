@@ -47,6 +47,19 @@ export interface Episode {
   seconds?: number | null;
 }
 
+/** Where else the sermons can be heard: the row under the player on a sermon preview. */
+export const LISTEN_ON = [
+  {
+    label: 'Apple',
+    href: 'https://podcasts.apple.com/us/podcast/first-baptist-church-muncie-indiana/id1730598534',
+  },
+  { label: 'Spotify', href: 'https://open.spotify.com/show/1ZU36uuAsu4GEPA35jOT2q' },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/playlist?list=PLhBlTVSSFAoJvk2yxIXZyJDOZAowEmIxa',
+  },
+];
+
 const text = (v: string | null | undefined) => clean(v ?? '').trim();
 
 /**
