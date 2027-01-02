@@ -20,12 +20,6 @@ sequence).
 
 `deploy.yml` references `API_BIBLE_KEY`, which is not set. `dependabot-lockfile.yml` reads `LOCKFILE_REPAIR_TOKEN` as a **Dependabot** secret (card 232), not set on any family repo yet, so repair pushes still wait for a manual approve. Set them only if those features are wanted. (The same pass found `SANITY_API_WRITE_TOKEN` unset; it was set on 2026-12-05. Scheduled publishing is gone since 2026-12-19, but the weekly link check and "put it back the way it was" still use it.)
 
-### 0d. Nathan: put Sermons in the News menu (2027-01-02)
-
-`/sermons/` is live, but only a sermon's own page and the search link to it (Home's Listen button goes to that
-Sunday's sermon). The menu lives in Site settings, so adding it there is an edit to the live content. The line under it is already in
-`src/data/nav-descriptions.ts`.
-
 ### 0e. Small tap targets on sermon pages (found 2027-01-02, older than that)
 
 At 390px a sermon page with questions has 12 links under 44px: the line above the title, the passage link, "YouTube
