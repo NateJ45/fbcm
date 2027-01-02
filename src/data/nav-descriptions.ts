@@ -14,6 +14,7 @@ export const NAV_DESCRIPTIONS: Record<string, string> = {
   '/contact/': 'Reach the church office',
   // News
   '/blog/': 'Sermon previews and church news',
+  '/sermons/': 'Listen to Sunday’s sermon',
   '/visitor/': 'The church newsletter since 1946',
   '/kids-corner/': 'Children’s ministry news',
   '/youth-news/': 'Youth ministry news',

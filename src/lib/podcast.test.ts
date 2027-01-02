@@ -1,7 +1,19 @@
 // scaffold-file: journal
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { episodeOf, episodesOf, podcastXml, type EpisodeDoc } from './podcast.ts';
+import {
+  episodeDay,
+  episodeOf,
+  episodesOf,
+  listenPath,
+  minutesLabel,
+  podcastXml,
+  regularPreachers,
+  regularsOn,
+  seriesIn,
+  shortTitle,
+  type EpisodeDoc,
+} from './podcast.ts';
 import { clock, id3Size, mp3Seconds } from './mp3-duration.ts';
 import { fileType, siteFileUrl } from './file-url.ts';
 
@@ -104,4 +116,88 @@ test('an ID3 tag is measured, and nonsense gives no length', () => {
   assert.equal(mp3Seconds(new Uint8Array(500), 500), null);
   assert.equal(clock(2712), '45:12');
   assert.equal(clock(3723), '1:02:03');
+});
+
+// The old podcast's real titles, in each of the shapes it used.
+const OLD = [
+  '02/25/2024 - Passion Despite Neglect - Anointing Of Jesus',
+  '03/24/2024 - Passion Despite Ignorance',
+  '09/22/2024 - Fruit Of The Spirit - Patience 2024',
+  '10/13/2024 - Fruit Of The Spirit - Faithfulness 2024',
+  '11/03/2024 - One -Unity Comes From God - One Authority 2024',
+  '11/10/2024 - One - Unity Comes From God - One Truth 2024',
+  '01/05/2025 - Sermon On The Mount - Mountaintop Manifesto',
+  '02/16/2025 - Punctuation - Dr. Bill Eidson',
+  'Mountaintop Seeking - Matthew 7:1-12 - Sermon On The Mount',
+  'Proclaimers - 1 Thessalonians 2:1-16 - The Book Of 1st Thessalonians',
+  'Laborers - 1 Thessalonians 4:1 - 12 - The Book Of 1st Thessalonians',
+  'Imitators - 1 Thessalonians 1 - The Book Of 1st Thessalonians',
+  'Remembering The Resurrection - Luke 24;1-12; 36-49 - Easter',
+  "God's Power To Rebuild - Ezra 1; 2:1; 2:64-70 - Standing on the Promises: God's Power to Rebuild",
+];
+
+test('an old title is cut down to the sermon, whichever way round it was written', () => {
+  const series = seriesIn(OLD);
+  assert.deepEqual(
+    OLD.map((t) => shortTitle(t, series, 'Dr. Bill Eidson')),
+    [
+      'Passion Despite Neglect',
+      'Passion Despite Ignorance',
+      'Patience',
+      'Faithfulness',
+      'One Authority',
+      'One Truth',
+      'Mountaintop Manifesto',
+      'Punctuation',
+      'Mountaintop Seeking',
+      'Proclaimers',
+      'Laborers',
+      'Imitators',
+      'Remembering The Resurrection',
+      "God's Power To Rebuild",
+    ],
+  );
+});
+
+test('a title that was never built that way is left alone', () => {
+  for (const t of [
+    'Come To Jesus: On Gossip',
+    'The Shepherd-King',
+    'Advent - A Season',
+    'Hope 2024',
+  ])
+    assert.equal(shortTitle(t, new Set(['advent'])), t);
+});
+
+test('the page name comes from the preview for an old title, and from the box for a new one', () => {
+  const old = '06/08/2025 - Advocacy In Action - Our Advocates';
+  assert.equal(episodeOf(doc({ title: old }))!.name, 'Our Advocate');
+  assert.equal(episodeOf(doc({ title: old }))!.title, old);
+  assert.equal(episodeOf(doc({ title: 'A Better Name' }))!.name, 'A Better Name');
+  assert.equal(episodeOf(doc())!.name, 'Our Advocate');
+});
+
+test('an episode plays on its sermon page, or on its own row', () => {
+  assert.equal(listenPath(episodeOf(doc())!), '/post/our-advocate/#hear');
+  const alone = episodeOf(doc({ sermon: null, title: 'Old', date: '2024-02-11T04:00:00Z' }))!;
+  assert.equal(listenPath(alone), '/sermons/#ep1');
+  assert.match(
+    podcastXml(show, [alone]),
+    /<link>https:\/\/www\.example\.org\/sermons\/#ep1<\/link>/,
+  );
+  // 4am UTC is still the evening before in Muncie.
+  assert.equal(episodeDay(alone), '2024-02-10');
+});
+
+test('regular preachers are counted one by one, and a shared sermon is both of theirs', () => {
+  const by = (preacher: string, n: number) => Array.from({ length: n }, () => ({ preacher }));
+  const all = [...by('A B', 9), ...by('C D', 7), ...by('A B and C D', 1), ...by('Guest', 2)];
+  assert.deepEqual(regularPreachers(all), ['A B', 'C D']);
+  assert.deepEqual(regularsOn({ preacher: 'A B and C D' }, ['A B', 'C D']), ['A B', 'C D']);
+  assert.deepEqual(regularsOn({ preacher: 'Guest' }, ['A B']), []);
+});
+
+test('minutes are whole, and missing when the length is unknown', () => {
+  assert.equal(minutesLabel({ seconds: 2007 }), '33 min');
+  assert.equal(minutesLabel({ seconds: null }), '');
 });

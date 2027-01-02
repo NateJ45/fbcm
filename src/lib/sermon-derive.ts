@@ -76,6 +76,11 @@ export function readingOf(text: string | null | undefined): string {
   return cleaned(text).match(SCRIPTURE_REF)?.[1] ?? '';
 }
 
+const PASSAGE = new RegExp(`^${BOOKS} \\d+[\\d:;,\\s–-]*$`);
+
+/** Is `text` a passage and nothing else? A whole chapter counts, and so does "Luke 24;1-12". */
+export const isPassage = (text: string): boolean => PASSAGE.test(cleaned(text).trim());
+
 /** The sermon series named in `text` ("...of our Kingdom Family Values series"), or ''. */
 export function seriesOf(text: string | null | undefined): string {
   if (!text) return '';

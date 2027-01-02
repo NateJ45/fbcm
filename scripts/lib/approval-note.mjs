@@ -187,6 +187,17 @@ export const CHROME_SECTIONS = [
       'Search: a row of shortcuts headed "Go straight to": Service times, Plan a visit, Give, Sermons, Contact.',
     ],
   },
+  {
+    heading: 'Hearing the sermons (2027-01-02, seen and liked by Jonathan as a mock-up)',
+    newCopy: [
+      'The Sermons page: "Sermons from First Baptist." with "Missed a Sunday, or want to hear one again? Play it here or in your podcast app." Above the newest: "Latest sermon," and its date. Search box: "Title, passage or date".',
+      'On a sermon\'s page, over the player: "Hear the sermon". After a part-heard one: "Your place is saved." and "Start over".',
+      'When a recording fails: "The recording did not load. Check your connection, then press Play again."',
+      'No match in the list: "No sermon matches" and the words typed, with "Show every sermon".',
+      'With JavaScript off: "The list plays with JavaScript turned on. Without it, every sermon is also in the podcast apps above."',
+      'The menu line under Sermons: "Listen to Sunday’s sermon".',
+    ],
+  },
 ];
 
 /** `manifest[key].alt`, following `.same` chains, matching seed-pages.mjs's altFor. */

@@ -20,6 +20,17 @@ sequence).
 
 `deploy.yml` references `API_BIBLE_KEY`, which is not set. `dependabot-lockfile.yml` reads `LOCKFILE_REPAIR_TOKEN` as a **Dependabot** secret (card 232), not set on any family repo yet, so repair pushes still wait for a manual approve. Set them only if those features are wanted. (The same pass found `SANITY_API_WRITE_TOKEN` unset; it was set on 2026-12-05. Scheduled publishing is gone since 2026-12-19, but the weekly link check and "put it back the way it was" still use it.)
 
+### 0d. Nathan: put Sermons in the News menu (2027-01-02)
+
+`/sermons/` is built and linked from Home, the blog, sermon pages and search, but not from the menu: the menu
+lives in Site settings, so adding it is an edit to the live content. The line under it is already in
+`src/data/nav-descriptions.ts`.
+
+### 0e. Small tap targets on sermon pages (found 2027-01-02, older than that)
+
+At 390px a sermon page with questions has 12 links under 44px: the line above the title, the passage link, "YouTube
+channel", the tags, and each "Got a question?". They need `hit-44` (`node scripts/measure-tap-targets.mjs`).
+
 ### 0a. Nathan: should Home open on the photo hero with a This Sunday card? (2026-10-27)
 
 Starter card 189 is installed: the Page opener has a Style, "Photo with a short-facts card"

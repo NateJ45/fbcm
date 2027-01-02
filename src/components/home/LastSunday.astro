@@ -4,7 +4,8 @@
 // recent Sunday service recording on the church's YouTube channel, with its
 // date, sermon title, reading, series and preacher, and a way to watch it.
 // When the church posted a sermon preview for that Sunday, the band pairs
-// with it: the post's own title and reading, and a second button to the post.
+// with it: the post's own title and reading, and a button to the post. Once
+// that Sunday's podcast episode is published, a Listen button goes to its player.
 //
 // NOT A PAGE-BUILDER BLOCK. The home page is composed in Sanity, and adding a
 // block there is a content write the owner approves, so this band is drawn
@@ -39,10 +40,12 @@ interface Props {
   recording: SundayRecording & { hasLarge: boolean };
   /** The sermon preview written for that Sunday, when the church posted one. */
   preview?: { href: string; title: string; reading: string } | null;
+  /** Where that Sunday's podcast episode plays, once it is published. */
+  listenHref?: string;
   headingId: string;
 }
 
-const { recording, preview, headingId } = Astro.props as Props;
+const { recording, preview, listenHref, headingId } = Astro.props as Props;
 
 const heading = 'Last Sunday';
 const title = preview?.title || recording.title;
@@ -106,6 +109,9 @@ const watch = {
       )}
       <div class="mt-9 flex flex-wrap gap-4">
         <CtaLink cta={watch} variant="gold" onDark />
+        {listenHref && (
+          <CtaLink cta={{ label: 'Listen' }} fallbackHref={listenHref} variant="outline" onDark />
+        )}
         {preview && (
           <CtaLink
             cta={{ label: 'Read the sermon preview' }}

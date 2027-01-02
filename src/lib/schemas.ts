@@ -10,6 +10,7 @@
 import { site } from '@/data/site';
 import {
   breadcrumbNode,
+  churchId, // scaffold: journal
   churchNode,
   ldJson,
   ogCardPath,
@@ -160,6 +161,28 @@ export function projectSchema(project: Project, heroImageUrl: string | null): st
 }
 
 // scaffold: journal
+// ---------- PodcastSeries (for /sermons) ----------------------------------
+
+/** The sermon podcast, with its feed, so search engines can tie the page to the show. */
+export function podcastSchema(show: {
+  title: string;
+  description: string;
+  url: string;
+  feedUrl: string;
+  imageUrl: string;
+}): string {
+  return ldJson({
+    '@context': 'https://schema.org',
+    '@type': 'PodcastSeries',
+    name: show.title,
+    description: show.description,
+    url: show.url,
+    webFeed: show.feedUrl,
+    image: show.imageUrl,
+    author: { '@id': churchId(site.url) },
+  });
+}
+
 // ---------- BlogPosting (for /post/[slug]) --------------------------------
 
 /**

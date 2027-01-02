@@ -56,6 +56,8 @@ test('every reserved slug is a route this repo serves, a scaffolded one, or a bu
     'faq',
     'blog',
     'post',
+    // Every sermon recording (src/pages/sermons.astro).
+    'sermons',
     'privacy',
     // What's On, the church calendar from Church Trac (src/pages/events.astro).
     'events',

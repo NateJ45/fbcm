@@ -1,0 +1,835 @@
+---
+// scaffold-file: journal
+// Safe to edit by hand for copy + structure changes.
+// /sermons/: every sermon recording, to play here (2027-01-02). In this order:
+//
+//   1. Opener, on the indigo band: the newest sermon's picture, title and
+//      passage beside the heading, its player across the full width, and the
+//      podcast apps.
+//   2. Every sermon by year, newest first. A row plays when it is pressed; the
+//      preachers and the search narrow the list (src/scripts/sermon-list.ts).
+//   3. The strip: once the top player has scrolled away, what is playing stays
+//      in reach at the bottom of the window.
+//
+// The same episodes as /podcast.xml, and nothing typed here: names, dates and
+// passages come from the episodes and their previews (src/lib/podcast.ts), and
+// the preachers with a button of their own are counted (regularPreachers).
+// An episode's row is #<its id>: the feed links there when there is no preview.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Opener from '@/components/blog/Opener.astro';
+import ArchFrame from '@/components/church/ArchFrame.astro';
+import ListenOn from '@/components/podcast/ListenOn.astro';
+import SermonPlayer from '@/components/podcast/SermonPlayer.astro';
+import { getAllJournalEntries, getSiteSettings } from '@/lib/queries';
+import { getSectionVisibility } from '@/lib/sectionVisibility';
+import { breadcrumbSchema, podcastSchema } from '@/lib/schemas';
+import type { RegisterEntry } from '@/lib/blog-derive';
+import {
+  episodeDay,
+  minutesLabel,
+  playerFacts,
+  regularPreachers,
+  regularsOn,
+  type Episode,
+} from '@/lib/podcast';
+import { allEpisodes, show } from '@/lib/podcast-data';
+import { formatDay } from '@/lib/sermon-derive';
+import {
+  BACK_ICON,
+  DOOR_ICON,
+  FORWARD_ICON,
+  SKIP_BACK,
+  SKIP_FORWARD,
+  SPEEDS,
+} from '@/lib/sermon-player-art';
+import { site } from '@/data/site';
+
+const [episodes, entries, siteSettings] = await Promise.all([
+  allEpisodes(),
+  getAllJournalEntries(),
+  getSiteSettings(),
+]);
+if (!getSectionVisibility(siteSettings?.sectionVisibility).journal) return Astro.redirect('/');
+
+const day = (e: Episode) => new Date(`${episodeDay(e)}T00:00:00Z`);
+const latest = episodes[0];
+const cover = latest?.slug
+  ? ((entries ?? []) as RegisterEntry[]).find((p) => p.slug?.current === latest.slug)?.coverImage
+  : undefined;
+
+const years = [...new Set(episodes.map((e) => episodeDay(e).slice(0, 4)))].map((year) => ({
+  year,
+  items: episodes.filter((e) => episodeDay(e).startsWith(year)),
+}));
+
+// The filter buttons. "Guest preachers" is everyone who is not a regular, and
+// with no regulars, or only them, there is nothing to choose between.
+const regulars = regularPreachers(episodes);
+const guests = episodes.filter((e) => regularsOn(e, regulars).length === 0).length;
+const who = [
+  ...regulars.map((name) => ({
+    key: name,
+    label: name,
+    n: episodes.filter((e) => regularsOn(e, regulars).includes(name)).length,
+  })),
+  ...(regulars.length > 0 && guests > 0
+    ? [{ key: 'guests', label: 'Guest preachers', n: guests }]
+    : []),
+];
+const keysOf = (e: Episode) => regularsOn(e, regulars).join('|') || 'guests';
+
+const title = `Sermons | ${site.name}`;
+const description =
+  'Listen to Sunday sermons from First Baptist Church in Muncie, Indiana, here or in your podcast app.';
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', url: site.url },
+    { name: 'Sermons', url: `${site.url}/sermons/` },
+  ]),
+  podcastSchema({ ...show, url: `${site.url}/sermons/` }),
+];
+---
+
+{/* searchBody: sixteen sermons have no preview, so this is the one page a search can find them on. */}
+<BaseLayout {title} {description} {schemas} {siteSettings} searchBody>
+  {/* ------- 1. Opener: the newest sermon, ready to play ------------------- */}
+  <Opener
+    eyebrow="Listen"
+    heading="Sermons from First Baptist."
+    lede="Missed a Sunday, or want to hear one again? Play it here or in your podcast app."
+    headingId="sermons-heading"
+  >
+    {latest && (
+      <div class="latest">
+        <p class="lbl font-ui text-ui font-medium">
+          Latest sermon, {formatDay(day(latest), { month: 'long', day: 'numeric' })}
+        </p>
+        <ArchFrame
+          image={cover as any}
+          glyph="door"
+          shape="door"
+          width={440}
+          sizes="150px"
+          alt=""
+          loading="eager"
+          reveal={false}
+          class="pic"
+        />
+        <div class="words">
+          <p class="name">
+            {latest.slug ? <a href={`/post/${latest.slug}/`}>{latest.name}</a> : latest.name}
+          </p>
+          <p class="meta oldstyle">
+            {[latest.scripture, latest.preacher].filter(Boolean).join(' · ')}
+          </p>
+        </div>
+      </div>
+    )}
+    {latest && (
+      <Fragment slot="below">
+        <div class="player">
+          <SermonPlayer episode={latest} dark />
+        </div>
+        <ListenOn dark>
+          <button type="button" data-copy-feed={show.feedUrl} hidden>
+            Copy feed address
+          </button>
+          <span class="copied" role="status" data-copied></span>
+        </ListenOn>
+      </Fragment>
+    )}
+  </Opener>
+
+  {/* ------- 2. Every sermon ----------------------------------------------- */}
+  <section class="bg-background" aria-labelledby="sermons-heading">
+    <div class="list mx-auto max-w-content px-gutter pb-section-lg" data-sermon-list>
+      {episodes.length === 0 ? (
+        <p class="max-w-[62ch] text-body text-brown-ink">The first recordings are on their way.</p>
+      ) : (
+        <Fragment>
+          <noscript>
+            <p class="no-js">
+              The list plays with JavaScript turned on. Without it, every sermon is also in the
+              podcast apps above.
+            </p>
+          </noscript>
+          <div class="bar" role="search" aria-label="Sermons" data-pagefind-ignore>
+            {who.length > 1 && (
+              <div class="who" role="group" aria-label="Preacher">
+                <button type="button" data-who="" aria-pressed="true">
+                  Everyone<sup class="oldstyle">{episodes.length}</sup>
+                </button>
+                {who.map((w) => (
+                  <button type="button" data-who={w.key} aria-pressed="false">
+                    {w.label}
+                    <sup class="oldstyle">{w.n}</sup>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div class="find">
+              <label class="sr-only" for="sermon-search">
+                Search sermons
+              </label>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                <path d="M15.5 15.5L21 21"></path>
+              </svg>
+              <input
+                id="sermon-search"
+                type="search"
+                placeholder="Title, passage or date"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+          <p class="count" role="status" data-count data-pagefind-ignore>
+            {episodes.length} {episodes.length === 1 ? 'sermon' : 'sermons'}
+          </p>
+
+          {years.map(({ year, items }) => (
+            <section class="yr" aria-labelledby={`y${year}`} data-year>
+              <h2 class="yr-h font-display" id={`y${year}`}>
+                {year}
+              </h2>
+              <ol class="rows">
+                {items.map((e) => (
+                  <li
+                    class="rr"
+                    id={e.id}
+                    data-sermon-row
+                    data-who={keysOf(e)}
+                    data-find={`${e.title} ${formatDay(day(e))}`}
+                    {...playerFacts(e)}
+                  >
+                    <span class="ic">
+                      <Fragment set:html={DOOR_ICON} />
+                    </span>
+                    <div class="rr-main">
+                      <h3 class="rr-t">
+                        <button type="button" class="go" data-toggle>
+                          <span class="sr-only" data-verb data-pagefind-ignore>
+                            {'Play '}
+                          </span>
+                          {e.name}
+                        </button>
+                      </h3>
+                      <p class="rr-l">{e.scripture || 'Sunday sermon'}</p>
+                    </div>
+                    <p class="by">
+                      {e.preacher}
+                      {e.slug && (
+                        <a href={`/post/${e.slug}/`}>
+                          Read the preview
+                          <span class="sr-only"> of {e.name}</span>
+                        </a>
+                      )}
+                    </p>
+                    <p class="when">
+                      <time datetime={episodeDay(e)}>
+                        {formatDay(day(e), { month: 'short', day: 'numeric' })}
+                      </time>
+                      <span data-left>{minutesLabel(e)}</span>
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+          <div class="none" data-none data-pagefind-ignore hidden>
+            <p data-none-words></p>
+            <button type="button" data-show-all>
+              Show every sermon
+            </button>
+          </div>
+        </Fragment>
+      )}
+    </div>
+  </section>
+
+  {/* ------- 3. The strip: what is playing, while you scroll --------------- */}
+  {latest && (
+    <div class="sp-strip" role="region" aria-label="Now playing" data-strip data-pagefind-ignore>
+      <input
+        class="sp-range"
+        type="range"
+        min="0"
+        step="1"
+        value="0"
+        aria-label="Place in the sermon"
+        autocomplete="off"
+      />
+      <div class="in">
+        <button type="button" class="p" data-toggle aria-label="Play">
+          <Fragment set:html={DOOR_ICON} />
+        </button>
+        <div class="t">
+          <b data-strip-title></b>
+          <span data-strip-time></span>
+        </div>
+        <button
+          type="button"
+          class="sp-skip"
+          data-skip={-SKIP_BACK}
+          aria-label={`Back ${SKIP_BACK} seconds`}
+        >
+          <Fragment set:html={BACK_ICON} />
+        </button>
+        <button
+          type="button"
+          class="sp-skip"
+          data-skip={SKIP_FORWARD}
+          aria-label={`Forward ${SKIP_FORWARD} seconds`}
+        >
+          <Fragment set:html={FORWARD_ICON} />
+        </button>
+        <label class="sp-speed">
+          <span class="sr-only">Speed</span>
+          <select data-speed autocomplete="off">
+            {SPEEDS.map((s) => (
+              <option value={s} selected={s === 1}>
+                {s}×
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" class="sp-skip" data-close-strip aria-label="Close the player">
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <path class="sp-ring" d="M11 11l12 12M23 11L11 23"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  )}
+</BaseLayout>
+
+<script>
+  import '@/scripts/sermon-list';
+</script>
+
+<style>
+  /* ---- The newest sermon, beside the heading ------------------------------ */
+  .latest {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    column-gap: 26px;
+    align-items: start;
+    border-top: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+    padding-top: 16px;
+  }
+  .lbl {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+    color: var(--color-gold);
+  }
+  /* Room for the gold moulding, which is drawn outside the picture's own box. */
+  .latest :global(.pic) {
+    margin: 9px 9px 0;
+  }
+  /* A preview's cover is the series title set in a wide picture, so the arch
+     holds the whole picture at its foot instead of cropping the words. */
+  .latest :global(.pic .arch:not(.arch-glyph)) {
+    aspect-ratio: 100 / 98;
+    background: var(--color-indigo-field);
+  }
+  .latest :global(.pic .arch img) {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .name {
+    margin: 0;
+    color: var(--color-white-pure);
+    font-family: var(--font-body);
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.125rem);
+    line-height: 1.12;
+  }
+  .name a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.16em;
+  }
+  .name a:hover {
+    text-decoration-color: var(--color-gold);
+  }
+  .name a:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+  .meta {
+    margin: 10px 0 0;
+    color: var(--color-band-taupe);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  /* The narrowest the column gets: a long word ("Impossible") has to fit whole. */
+  @media (min-width: 1024px) and (max-width: 1239px) {
+    .latest {
+      grid-template-columns: 108px minmax(0, 1fr);
+      column-gap: 16px;
+    }
+    .name {
+      font-size: 1.4375rem;
+      line-height: 1.18;
+    }
+  }
+  @media (max-width: 480px) {
+    .latest {
+      grid-template-columns: 96px minmax(0, 1fr);
+      column-gap: 18px;
+    }
+    .latest :global(.pic) {
+      margin: 6px 6px 0;
+    }
+  }
+  .player {
+    border-top: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+    padding-top: clamp(18px, 2.4vw, 30px);
+    padding-bottom: clamp(6px, 1.25vw, 16px);
+  }
+  .copied {
+    color: var(--color-band-taupe);
+  }
+
+  /* ---- Preachers and search ----------------------------------------------- */
+  .list {
+    padding-top: clamp(36px, 4.5vw, 64px);
+  }
+  .no-js {
+    margin: 0 0 20px;
+    max-width: 62ch;
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 32px;
+    border-top: 2px solid var(--color-gold);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-brown-ink) 35%, transparent);
+    padding: 6px 0;
+  }
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 26px;
+  }
+  .who button {
+    min-height: 44px;
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--color-brown-ink);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+  }
+  .who button:hover {
+    color: var(--color-indigo);
+  }
+  .who button[aria-pressed='true'] {
+    box-shadow: inset 0 -3px 0 var(--color-gold);
+    color: var(--color-indigo);
+    font-weight: 600;
+  }
+  .who button:focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 2px;
+  }
+  .who sup {
+    margin-left: 3px;
+    color: var(--color-gold-ink);
+    font-size: 0.75em;
+    font-weight: 500;
+  }
+  .find {
+    position: relative;
+    flex: 0 1 300px;
+  }
+  .find input {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    background: none;
+    padding: 0 0 0 32px;
+    color: var(--color-indigo);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+  }
+  .find input:focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 2px;
+  }
+  .find input::placeholder {
+    color: var(--color-brown-ink);
+    font-style: italic;
+    opacity: 1;
+  }
+  .find svg {
+    position: absolute;
+    top: 11px;
+    left: 0;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--color-indigo);
+    stroke-width: 1.8;
+    pointer-events: none;
+  }
+  .count {
+    margin: 16px 0 0;
+    color: var(--color-brown-ink);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+  }
+
+  /* ---- The list: the blog register's frame (Register.astro), with a door --- */
+  .yr {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2.5vw, 40px);
+    margin-top: clamp(40px, 5vw, 64px);
+    border-top: 2px solid var(--color-gold);
+    padding-top: 18px;
+  }
+  .yr[hidden] {
+    display: none;
+  }
+  .count + .yr {
+    margin-top: 20px;
+  }
+  .yr-h {
+    grid-column: 1 / 3;
+    margin: 0;
+    color: var(--color-indigo);
+    font-size: var(--text-h2);
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+  }
+  .rows {
+    grid-column: 3 / 13;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rr {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(9rem, 0.36fr) 5.5rem;
+    column-gap: clamp(16px, 2vw, 30px);
+    align-items: center;
+    border-bottom: 1px solid var(--hair);
+    padding: 16px 0 15px;
+    scroll-margin-top: 32px;
+  }
+  .rr[hidden] {
+    display: none;
+  }
+  /* Come here from a podcast app: the row it meant. */
+  .rr:target {
+    background: color-mix(in srgb, var(--color-gold) 14%, transparent);
+  }
+  /* How far you got, drawn on the row's own hairline. */
+  .rr::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-gold);
+    transform: scaleX(var(--row-at, 0));
+    transform-origin: 0 50%;
+  }
+  .ic {
+    --sp-field: transparent;
+    --sp-mark: var(--color-indigo);
+    width: 42px;
+    height: 50px;
+  }
+  .ic :global(.sp-field) {
+    stroke: var(--color-indigo);
+    stroke-width: 1.8;
+  }
+  .ic :global(.sp-mould) {
+    display: none;
+  }
+  .rr:hover .ic {
+    --sp-field: var(--color-indigo);
+    --sp-mark: var(--color-bg);
+  }
+  .rr.is-current .ic {
+    --sp-field: var(--color-gold);
+    --sp-mark: var(--color-band-deep);
+  }
+  .rr.is-current .ic :global(.sp-field) {
+    stroke: var(--color-gold);
+  }
+  .rr-main {
+    min-width: 0;
+  }
+  .rr-t {
+    margin: 0;
+    color: var(--color-indigo);
+    font-family: var(--font-body);
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+  .go {
+    max-width: 100%;
+    border: 0;
+    background: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .rr:hover .go {
+    text-decoration-color: var(--color-gold-ink);
+  }
+  /* The title's button covers the row, so any part of it plays. */
+  .go::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .go:focus-visible {
+    outline: 0;
+  }
+  .go:focus-visible::after {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 2px;
+  }
+  .rr-l {
+    margin: 5px 0 0;
+    color: var(--color-gold-ink);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .by {
+    margin: 0;
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  .by a {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    padding: 4px 0;
+    color: var(--color-brown-ink);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 0.28em;
+  }
+  .by a::before {
+    content: '';
+    position: absolute;
+    inset: -8px -6px;
+  }
+  .by a:focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 2px;
+  }
+  .when {
+    margin: 0;
+    color: var(--color-brown-ink);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-variant-numeric: lining-nums;
+    line-height: 1.45;
+    text-align: right;
+  }
+  .when time {
+    display: block;
+    color: var(--color-indigo);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .none {
+    margin-top: 20px;
+    border-top: 2px solid var(--color-gold);
+    padding: 48px 0 24px;
+    font-size: 1.25rem;
+  }
+  .none p {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+  }
+  .none button {
+    min-height: 44px;
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--color-indigo);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+  @media (max-width: 1023px) {
+    .yr {
+      display: block;
+    }
+    .yr-h {
+      margin-bottom: 4px;
+      font-size: var(--text-h3);
+    }
+  }
+  @media (max-width: 639px) {
+    .rr {
+      grid-template-columns: 40px minmax(0, 1fr) auto;
+      gap: 2px 14px;
+      align-items: start;
+      padding: 14px 0 13px;
+    }
+    .ic {
+      grid-row: 1 / 3;
+      width: 38px;
+      height: 45px;
+    }
+    .by {
+      display: flex;
+      flex-wrap: wrap;
+      grid-row: 2;
+      grid-column: 2 / -1;
+      column-gap: 14px;
+      align-items: baseline;
+      font-size: 1rem;
+    }
+    .when {
+      padding-top: 3px;
+      font-size: 0.9375rem;
+    }
+    .who {
+      gap: 0 20px;
+    }
+    .find {
+      flex-basis: 100%;
+      border-top: 1px solid color-mix(in srgb, var(--color-brown-ink) 22%, transparent);
+    }
+  }
+
+  /* ---- The strip ---------------------------------------------------------- */
+  .sp-strip {
+    position: fixed;
+    z-index: 45;
+    inset: auto 0 0;
+    background: var(--color-band-deep);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s 0.32s;
+  }
+  .sp-strip.is-up {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sp-strip .sp-range {
+    position: absolute;
+    z-index: 2;
+    top: -17px;
+    left: 0;
+  }
+  .in {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 87.5rem;
+    margin: auto;
+    padding: 14px var(--spacing-gutter) max(12px, env(safe-area-inset-bottom));
+  }
+  .p {
+    flex: none;
+    width: 44px;
+    height: 53px;
+    margin-right: 12px;
+  }
+  .t {
+    flex: 1;
+    min-width: 0;
+  }
+  .t b,
+  .t span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .t b {
+    font-family: var(--font-body);
+    font-size: 1.1875rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .t span {
+    color: var(--color-band-taupe);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* The strip covers the foot of the window: leave room under the footer, and
+     lift the back-to-top button clear of it. */
+  :global(body.has-sermon-strip) {
+    padding-bottom: 84px;
+  }
+  :global(body.has-sermon-strip button[aria-label='Back to top']) {
+    bottom: 108px;
+  }
+  @media (max-width: 640px) {
+    .in {
+      gap: 0;
+      padding-inline: 14px 6px;
+    }
+    .p {
+      margin-right: 8px;
+    }
+    .sp-strip .sp-skip {
+      width: 44px;
+    }
+    .sp-strip .sp-speed {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sp-strip,
+    .sp-strip.is-up {
+      transition: none;
+    }
+  }
+  @media print {
+    .player,
+    .bar,
+    .ic,
+    .sp-strip {
+      display: none;
+    }
+  }
+</style>

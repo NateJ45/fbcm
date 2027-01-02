@@ -12,7 +12,8 @@
 //   PASSAGE OR CATEGORY (small, uppercase, UI face)
 //
 // The label is derived (registerLabel in blog-derive.ts): a sermon preview's
-// passage ("Mark 1:1-8"), anything else its category. The date sits at the
+// passage ("Mark 1:1-8"), anything else its category. "Listen" follows it when
+// the sermon's recording is on the post (ListenMark.astro). The date sits at the
 // right on desktop and under the title on a phone. The whole row is one link
 // (the title's own link, stretched), and the heading keeps [data-vt-title] so
 // the title still carries over into the post's h1 on a transition. The rows
@@ -22,6 +23,8 @@
 // and the post has both.
 //
 import { withTrailingSlash } from '@/lib/href';
+import ListenMark from '@/components/podcast/ListenMark.astro';
+import { recordedSlugs } from '@/lib/podcast-data';
 import { groupByYear, registerMeta, registerLabel, type RegisterEntry } from '@/lib/blog-derive';
 
 interface Props {
@@ -30,6 +33,7 @@ interface Props {
 }
 const { entries, emptyMessage = 'Nothing here yet.' } = Astro.props as Props;
 const groups = groupByYear(entries ?? []);
+const recorded = await recordedSlugs();
 ---
 
 {entries.length === 0 ? (
@@ -56,7 +60,12 @@ const groups = groupByYear(entries ?? []);
                       {entry.title ?? ''}
                     </a>
                   </Heading>
-                  {label && <p class="rr-l">{label}</p>}
+                  {label && (
+                    <p class="rr-l">
+                      {label}
+                      {recorded.has(entry.slug?.current ?? '') && <ListenMark />}
+                    </p>
+                  )}
                 </div>
                 <time class="rr-d" datetime={m.iso || undefined}>
                   {m.day}

@@ -62,7 +62,9 @@ import {
   type BodyNode,
 } from '@/lib/post-body';
 import type { PostFoot } from '@/lib/post-foot';
-import { LISTEN_ON, lengthLabel, type Episode } from '@/lib/podcast';
+import SermonPlayer from '@/components/podcast/SermonPlayer.astro';
+import ListenOn from '@/components/podcast/ListenOn.astro';
+import { lengthLabel, type Episode } from '@/lib/podcast';
 import { linkValues, isYouTubeUrl } from '@/lib/church-links';
 import { youtubeChannelId } from '@/lib/live-status';
 import { channelArchive, channelVideos } from '@/lib/sermon-feed';
@@ -109,7 +111,7 @@ interface Props {
   journalPage: { stickyCtaLabel?: string | null } | null;
   /** The doors, the series rows and the reading's anchor (src/lib/post-foot.ts). */
   foot: PostFoot;
-  /** The sermon's podcast episode, when it has one: the player above the body. */
+  /** The sermon's podcast episode, when it has one: the player under the title. */
   episode?: Episode;
   /** Preview only: the post's id and type, for the body's and the cover's `data-sanity`. */
   edit?: { id: string; type: string };
@@ -415,7 +417,7 @@ const PRINT_SCRIPT = `
 {/* data-pagefind-body: the site search indexes the article (the masthead,
       its facts and the body) and nothing outside it, so the foot's series
       rows and doors never turn up as a match for another post's words. */}
-<article class="p2" data-pagefind-body>
+<article class:list={['p2', { 'has-sermon': episode }]} data-pagefind-body>
   {/* ------- 1. Masthead: title left, the order right ------------------- */}
   <header class="mx-auto max-w-content px-gutter">
     <div class="p2-grid p2-mast">
@@ -432,6 +434,21 @@ const PRINT_SCRIPT = `
           <span class="h-fit-in">{entry.title}</span>
         </h1>
         {showLede && <p class="p2-lede">{entry.excerpt}</p>}
+        {/* The sermon itself: #hear is where home's Listen button lands. */}
+        {episode && (
+          <section id="hear" class="p2-hear" aria-labelledby="p2-hear-h" data-pagefind-ignore>
+            <h2 id="p2-hear-h" class="font-ui text-ui text-gold-ink">
+              Hear the sermon
+              {lengthLabel(episode) && <span class="sr-only">, {lengthLabel(episode)}</span>}
+            </h2>
+            <SermonPlayer {episode} />
+            <ListenOn>
+              <a class="p2-all" href="/sermons/">
+                All sermons
+              </a>
+            </ListenOn>
+          </section>
+        )}
       </div>
 
       <div class="p2-mast-r">
@@ -492,32 +509,6 @@ const PRINT_SCRIPT = `
   <div class="mx-auto max-w-content px-gutter">
     <div class="p2-grid p2-main">
       <div class="p2-body" data-sanity={bodyEditAttr}>
-        {/* The sermon itself. preload="none": nothing is downloaded until Play. */}
-        {episode && (
-          <section class="p2-sermon" aria-labelledby="p2-sermon-h" data-pagefind-ignore>
-            <h2 id="p2-sermon-h" class="font-ui text-ui text-gold-ink">
-              Hear the sermon
-              {lengthLabel(episode) && <span> · {lengthLabel(episode)}</span>}
-            </h2>
-            <audio
-              controls
-              preload="none"
-              src={episode.audioUrl}
-              aria-label={`Sermon: ${episode.title}`}
-            >
-              <a href={episode.audioUrl}>Download the recording</a>
-            </audio>
-            <p class="p2-sermon-apps">
-              <span class="font-ui text-ui">Listen on</span>
-              {LISTEN_ON.map((app) => (
-                <a href={app.href} target="_blank" rel="noopener noreferrer">
-                  {app.label}
-                  <span class="sr-only"> (opens in a new tab)</span>
-                </a>
-              ))}
-            </p>
-          </section>
-        )}
         {/* Static HTML, built once: no JavaScript ships for the body. Only
               a before/after slider, if a post ever has one, hydrates
               (JournalBody.astro, 2026-09-24). */}
@@ -800,40 +791,34 @@ const PRINT_SCRIPT = `
     color: var(--color-gold-ink);
   }
 
-  /* ---- The sermon recording (the podcast episode) ---- */
-  .p2-sermon {
-    margin-bottom: 32px;
-    border-block: 1px solid color-mix(in srgb, var(--color-brown-ink) 35%, transparent);
-    padding: 14px 0 18px;
+  /* ---- The sermon's player, under the title (2027-01-02) ----
+     With a player the masthead is taller than the order beside it, so both
+     start at the top, and the band between the two halves of the page goes. */
+  .p2-hear {
+    margin-top: clamp(26px, 3vw, 44px);
+    max-width: 41rem;
+    scroll-margin-top: 24px;
+    border-top: 1px solid color-mix(in srgb, var(--color-brown-ink) 55%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-brown-ink) 30%, transparent);
+    padding: 16px 0 8px;
   }
-  .p2-sermon h2 {
-    margin: 0 0 10px;
+  .p2-hear h2 {
+    margin: 0 0 14px;
   }
-  .p2-sermon audio {
-    display: block;
-    width: 100%;
+  @media (min-width: 640px) {
+    .p2-all {
+      margin-left: auto;
+    }
   }
-  /* The podcast apps: one row, each link a 44px target. */
-  .p2-sermon-apps {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 16px;
-    margin: 8px 0 -10px;
+  .has-sermon .p2-mast {
+    align-items: start;
+    padding-bottom: 0;
   }
-  .p2-sermon-apps a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: underline;
-    text-decoration-color: var(--color-gold);
-    text-underline-offset: 4px;
-  }
-  .p2-sermon-apps a:hover {
-    text-decoration-thickness: 2px;
+  .has-sermon .p2-main {
+    margin-top: clamp(36px, 4vw, 56px);
   }
   @media print {
-    .p2-sermon {
+    .p2-hear {
       display: none;
     }
   }
