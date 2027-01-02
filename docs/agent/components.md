@@ -98,6 +98,14 @@ preview passes `edit`. `npm run parity compare` stayed 175/175 across the move.
    When that address is on YouTube, the preview's own recording is matched in the channel's
    public feed by Sunday and passage (`src/lib/sermon-video.ts`), and the Listen row and the
    body's recording links point at that video; unmatched previews keep the settings address.
+   **The livestream line** (2027-01-01): "Can't make it in person? Watch the service live on
+   YouTube." is stored once and kept true by the build (`updateLiveLine()` in
+   `sermon-video.ts`). Its link goes to the Sunday's own video when the match is sure, and from
+   1 pm that Sunday it reads "Missed this service? View the livestream recording on YouTube."
+   A link already pointing at one video is kept. Past the newest 15 uploads the match reads the
+   archive, which needs `YOUTUBE_API_KEY` in the build; without it the link is the streams page.
+   **Listen on** (2027-01-01): under the podcast player, Apple Podcasts, Spotify and YouTube
+   (`LISTEN_ON` in `podcast.ts`). Only a preview with a published episode has it.
 2. **Cover** -- always in a door arch (`ArchFrame shape="door"`, gold mould) and never
    captioned (identity pass, 2026-09-24). A real photograph (width >= 2000 and ratio >= 1.3)
    is a wide door across the measure (ratio 100/42); anything else (the sermon slides) hangs

@@ -62,11 +62,19 @@ import {
   type BodyNode,
 } from '@/lib/post-body';
 import type { PostFoot } from '@/lib/post-foot';
-import { lengthLabel, type Episode } from '@/lib/podcast';
+import { LISTEN_ON, lengthLabel, type Episode } from '@/lib/podcast';
 import { linkValues, isYouTubeUrl } from '@/lib/church-links';
 import { youtubeChannelId } from '@/lib/live-status';
-import { channelVideos } from '@/lib/sermon-feed';
-import { matchSermonVideo, retargetLinks, videoUrl } from '@/lib/sermon-video';
+import { channelArchive, channelVideos } from '@/lib/sermon-feed';
+import {
+  findLiveLine,
+  liveLineNeedsVideo,
+  matchSermonVideo,
+  retargetLinks,
+  serviceIsOver,
+  updateLiveLine,
+  videoUrl,
+} from '@/lib/sermon-video';
 import { slugify } from '@/lib/slugify';
 import { extractHeadings } from '@/lib/portable-text-headings';
 import { site } from '@/data/site';
@@ -161,7 +169,33 @@ if (sermonSunday && isYouTubeUrl(sermonsHref) && listenHref(rawBody, sermonsHref
   const video = matchSermonVideo(isoDay(sermonSunday), readingOf(openingText(rawBody)), videos);
   if (video) sermonVideoHref = videoUrl(video);
 }
-const renderBody = sermonVideoHref ? retargetLinks(rawBody, sermonsHref, sermonVideoHref) : rawBody;
+const retargeted = sermonVideoHref ? retargetLinks(rawBody, sermonsHref, sermonVideoHref) : rawBody;
+
+// THE LIVESTREAM LINE (2027-01-01). "Watch the service live on YouTube" becomes
+// "View the livestream recording on YouTube" on the first build after the
+// service, and its link goes to that Sunday's own video once YouTube lists it:
+// the newest uploads first, then the archive (src/lib/sermon-video.ts).
+const liveLine = sermonSunday ? findLiveLine(rawBody) : null;
+let liveVideo = '';
+if (sermonSunday && liveLineNeedsVideo(liveLine)) {
+  const sundayIso = isoDay(sermonSunday);
+  const reading = readingOf(openingText(rawBody));
+  const newest = await channelVideos(
+    youtubeChannelId(siteSettings?.livestreamUrl, siteSettings?.youtubeUrl),
+  );
+  const video =
+    matchSermonVideo(sundayIso, reading, newest) ??
+    matchSermonVideo(sundayIso, reading, channelArchive());
+  if (video) liveVideo = videoUrl(video);
+}
+const renderBody =
+  sermonSunday && liveLine
+    ? updateLiveLine(retargeted, {
+        over: serviceIsOver(isoDay(sermonSunday), new Date()),
+        video: liveVideo,
+        recordings: isYouTubeUrl(sermonsHref) ? sermonsHref : '',
+      })
+    : retargeted;
 
 // The body as the reader gets it: Wix residue repaired, tables, points, Q and
 // A, and a preview's reading found (src/lib/post-body.ts). Stored text is not
@@ -473,6 +507,14 @@ const PRINT_SCRIPT = `
             >
               <a href={episode.audioUrl}>Download the recording</a>
             </audio>
+            <p class="p2-sermon-apps">
+              <span class="font-ui text-ui">Listen on</span>
+              {LISTEN_ON.map((app) => (
+                <a href={app.href} target="_blank" rel="noopener noreferrer">
+                  {app.label}
+                </a>
+              ))}
+            </p>
           </section>
         )}
         {/* Static HTML, built once: no JavaScript ships for the body. Only
@@ -769,6 +811,25 @@ const PRINT_SCRIPT = `
   .p2-sermon audio {
     display: block;
     width: 100%;
+  }
+  /* The podcast apps: one row, each link a 44px target. */
+  .p2-sermon-apps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 16px;
+    margin: 8px 0 -10px;
+  }
+  .p2-sermon-apps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 4px;
+  }
+  .p2-sermon-apps a:hover {
+    text-decoration-thickness: 2px;
   }
   @media print {
     .p2-sermon {

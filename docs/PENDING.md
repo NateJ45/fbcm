@@ -2611,6 +2611,9 @@ in `scripts/data/backups/journalEntry-bodies-2026-09-20.json`, and a second
       before the build: the Data API first when the key is set, then both public feed addresses
       in four rounds, then the last good copy (restored by `deploy.yml`, used up to 8 days). Until
       the secret exists the deploy build relies on the public feed and that copy.
+      Since 2027-01-01 a sermon preview's link to its own recording needs it too: without the
+      key, a preview drops to the streams page once its video leaves the newest 15 (about three
+      months). If the secret is already set, tick this.
 
 ## Sanity bandwidth (2026-09-26)
 

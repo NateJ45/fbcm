@@ -13,6 +13,23 @@ import { parseChannelFeed, type FeedVideo } from './sermon-video.ts';
 
 const FEED = 'https://www.youtube.com/feeds/videos.xml?channel_id=';
 
+// The file scripts/fetch-youtube-feed.mjs writes before the build, when it exists.
+const PREFETCHED = Object.values(
+  import.meta.glob<{ xml: string | null; archive?: string | null }>(
+    '../data/youtube-feed.generated.json',
+    { eager: true, import: 'default' },
+  ),
+)[0];
+
+let archive: FeedVideo[] | null = null;
+
+/**
+ * Every upload the build fetched with the YouTube key, for a preview older than
+ * the newest 15 (2027-01-01). [] when the key is not set.
+ */
+export const channelArchive = (): FeedVideo[] =>
+  (archive ??= parseChannelFeed(PREFETCHED?.archive ?? ''));
+
 let cache: { channel: string; at: number; videos: Promise<FeedVideo[]> } | null = null;
 
 /** The latest videos on a channel (UC... id), or [] on any failure. Cached for ten minutes. */
@@ -23,13 +40,7 @@ export function channelVideos(channelId: string | null | undefined): Promise<Fee
     // The feed scripts/fetch-youtube-feed.mjs fetched before the build (the
     // Data API, the public feed, or the last good copy; 2026-09-26), when it
     // exists. Otherwise the old live fetch below.
-    const prefetched = Object.values(
-      import.meta.glob<{ xml: string | null }>('../data/youtube-feed.generated.json', {
-        eager: true,
-        import: 'default',
-      }),
-    )[0];
-    if (prefetched) return parseChannelFeed(prefetched.xml ?? '');
+    if (PREFETCHED) return parseChannelFeed(PREFETCHED.xml ?? '');
     try {
       const res = await fetch(FEED + channelId, { signal: AbortSignal.timeout(5000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

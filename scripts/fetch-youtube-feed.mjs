@@ -26,6 +26,12 @@
 //      stale. Older than that, nothing: the hero goes without its line and
 //      the band is not drawn, as before.
 //
+// THE ARCHIVE (2027-01-01). With the key, every upload is also written, as
+// `archive`, so a preview older than the newest 15 keeps its recording's link
+// (src/lib/sermon-feed.ts). Without the key, or when the API fails, the last
+// good archive is used at any age: an old Sunday's recording does not change.
+// Only the sermon previews read it; Home reads `xml` alone.
+//
 // It never fails the build. Every failure is logged with its reason.
 // `--no-network` uses the cache only.
 
@@ -49,7 +55,8 @@ const MAX_CACHE_AGE_MS = 8 * 24 * 3600 * 1000;
 const noNetwork = process.argv.includes('--no-network');
 
 const { youtubeChannelId } = await import('../src/lib/live-status.ts');
-const { atomFromApi, uploadsPlaylist } = await import('../src/lib/youtube-feed-api.ts');
+const { archiveFromApi, atomFromApi, uploadsPlaylist } =
+  await import('../src/lib/youtube-feed-api.ts');
 
 const log = (m) => console.log(`[youtube-feed] ${m}`);
 
@@ -107,6 +114,17 @@ async function fromApi(key, channelId) {
   return atomFromApi(channelId, items, videos);
 }
 
+async function archiveWithKey(key, channelId) {
+  return archiveFromApi(channelId, async (path) => {
+    const r = await get(
+      `https://www.googleapis.com/youtube/v3/${path}&key=${encodeURIComponent(key)}`,
+      'application/json',
+    );
+    if (!r.ok) throw new Error(`${path.split('?')[0]} HTTP ${r.status}: ${r.text.slice(0, 160)}`);
+    return JSON.parse(r.text);
+  });
+}
+
 async function fromFeed(channelId) {
   const urls = [
     `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`,
@@ -157,6 +175,9 @@ try {
   }
   const cachePath = resolve(cacheDir, `${channelId}.xml`);
 
+  const archivePath = resolve(cacheDir, `${channelId}.archive.xml`);
+
+  let archive = existsSync(archivePath) ? readFileSync(archivePath, 'utf8') : null;
   let xml = null;
   let source = '';
   if (!noNetwork) {
@@ -167,6 +188,16 @@ try {
         source = 'api';
       } catch (err) {
         log(`the Data API failed (${String(err)}); trying the public feed.`);
+      }
+      try {
+        archive = await archiveWithKey(key, channelId);
+        mkdirSync(cacheDir, { recursive: true });
+        writeFileSync(archivePath, archive);
+        log(`${(archive.match(/<entry>/g) ?? []).length} uploads in the archive.`);
+      } catch (err) {
+        log(
+          `the archive failed (${String(err)}); ${archive ? 'using the last copy' : 'none kept'}.`,
+        );
       }
     } else {
       log('no YOUTUBE_API_KEY: using the public feed.');
@@ -185,7 +216,7 @@ try {
     writeFileSync(cachePath, xml);
     const n = (xml.match(/<entry>/g) ?? []).length;
     log(`${n} uploads from the ${source}.`);
-    write({ xml, source, fetchedAt: new Date().toISOString() });
+    write({ xml, archive, source, fetchedAt: new Date().toISOString() });
     await exitAfterDrain();
   }
 
@@ -194,14 +225,14 @@ try {
     const days = (age / 86_400_000).toFixed(1);
     if (age <= MAX_CACHE_AGE_MS) {
       log(`every source failed; using the last good copy, ${days} days old.`);
-      write({ xml: readFileSync(cachePath, 'utf8'), source: `cache (${days} days old)` });
+      write({ xml: readFileSync(cachePath, 'utf8'), archive, source: `cache (${days} days old)` });
       await exitAfterDrain();
     }
     log(`every source failed, and the last good copy is ${days} days old: too stale to use.`);
   } else {
     log('every source failed, and there is no earlier copy.');
   }
-  write({ xml: null, source: 'none' });
+  write({ xml: null, archive, source: 'none' });
 } catch (err) {
   log(`could not run (${String(err)}); the pages go without the feed.`);
   write({ xml: null, source: 'none' });
