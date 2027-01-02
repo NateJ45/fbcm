@@ -57,8 +57,8 @@ const filters = categoryFilters(entries ?? []);
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 26px;
-    padding: 14px 0 15px;
+    gap: 0 26px;
+    padding: 5px 0 6px;
     border-top: 2px solid var(--color-gold);
     border-bottom: 1px solid color-mix(in srgb, var(--color-brown-ink) 35%, transparent);
     font-family: var(--font-ui);
@@ -68,8 +68,11 @@ const filters = categoryFilters(entries ?? []);
   a {
     text-decoration: none;
     color: var(--color-brown-ink);
-    padding-bottom: 2px;
-    background: linear-gradient(var(--color-gold), var(--color-gold)) 0 100% / 0 1px no-repeat;
+    /* 44px to tap: the padding is the target, and the gold rule is placed back
+       up under the words. */
+    padding: 11px 0;
+    background: linear-gradient(var(--color-gold), var(--color-gold)) 0 calc(100% - 9px) / 0 1px
+      no-repeat;
     transition:
       background-size 0.26s,
       color 0.2s;

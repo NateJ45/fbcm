@@ -44,6 +44,24 @@ interface Props {
 // JournalPortableText, which is a separate component with its own long-read
 // measure. It is retoned in its own task.
 //
+// A paragraph that is nothing but links ("Read this era", two booking links
+// with a dot between them) is not a link inside a sentence, so it owes the
+// 44px tap area PRODUCT.md promises. `.link-line` gives its links one
+// (globals.css) without changing anything you can see. The measure of "only
+// links" matches scripts/measure-tap-targets.mjs: 12 other characters or fewer.
+function isLinkLine(block: any): boolean {
+  const links = new Set(
+    (block?.markDefs ?? []).filter((d: any) => d?._type === 'link').map((d: any) => d._key),
+  );
+  let linked = false;
+  let rest = '';
+  for (const span of block?.children ?? []) {
+    if ((span?.marks ?? []).some((m: string) => links.has(m))) linked = true;
+    else rest += span?.text ?? '';
+  }
+  return linked && rest.trim().length <= 12;
+}
+
 // Build a fresh slug-tracking map per render so headings get stable, unique
 // ids that match the TOC extracted server-side via extractHeadings().
 function makeComponents(): PortableTextComponents {
@@ -63,7 +81,13 @@ function makeComponents(): PortableTextComponents {
 
   return {
     block: {
-      normal: ({ children }) => <p className="my-m text-foreground">{children}</p>,
+      normal: ({ children, value }) => (
+        <p
+          className={isLinkLine(value) ? 'link-line my-m text-foreground' : 'my-m text-foreground'}
+        >
+          {children}
+        </p>
+      ),
       h2: ({ children }) => (
         <h2
           id={headingId(children)}
@@ -215,7 +239,9 @@ export default function PortableText({ value, className, variant = 'prose' }: Pr
     // is a bare <p> and a quote is a <blockquote>. Every style proseBody offers
     // is mapped here, or it falls to the library's unstyled default.
     components.block = {
-      normal: ({ children }) => <p>{children}</p>,
+      normal: ({ children, value }) => (
+        <p className={isLinkLine(value) ? 'link-line' : undefined}>{children}</p>
+      ),
       h2: ({ children }) => <>{children}</>,
       h3: ({ children }) => <>{children}</>,
       h4: ({ children }) => <>{children}</>,

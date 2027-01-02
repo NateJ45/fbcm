@@ -117,6 +117,16 @@ const { goals, headingId } = Astro.props;
     border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 60%, transparent);
     overflow-wrap: break-word;
   }
+  /* The words and their gold rule stay as drawn; the tap area reaches a little
+     above and below, inside the 10px between two names (PRODUCT.md, 44px). */
+  a.mg-ministry {
+    position: relative;
+  }
+  a.mg-ministry::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
   a.mg-ministry:hover {
     border-bottom-color: var(--color-gold);
     color: var(--color-gold);
