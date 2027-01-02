@@ -1,6 +1,6 @@
 # Change history
 
-_2027-01-02: Sermons in the menu (content, no code)._ The News menu now opens with Sermons (`/sermons/`), added in Site settings with Nathan's OK.
+_2027-01-02: Sermons in the menu._ The News menu now opens with Sermons (`/sermons/`), added in Site settings with Nathan's OK. The phone menu has its own list (`src/data/wayfinding-defaults.ts`), so it is added there too.
 
 _2027-01-02: checking a sermon recording in the Studio (`podcast`)._ The Podcast list opens newest Sunday first (the nine newest had sorted below October, because a weekly episode has no date of its own), with whole titles, the passage, the preacher and the length, and tabs for To check and No sermon preview. An episode opens on a page of its own: play the recording, see what listeners will see and where each fact came from, and read a few reminders beside Publish (a date in the file name that does not match, a recording or preview already used, an unusual length). None of them stops Publish. Home says when a recording is waiting. No field was added, renamed or removed. Code in `src/sanity/office/podcast/`, the reminders in `src/lib/podcast-checks.ts`; notes in `studio-design.md`, "The sermon podcast".
 

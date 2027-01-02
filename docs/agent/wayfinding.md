@@ -20,7 +20,7 @@ from Site settings, and a row or bar whose fact is empty is left out.
   on a page that is in none of the groups the first one ("New here") starts open, so Visit is one
   tap away. The group holding the current page starts open, as before.
 - Defaults: **New here** (Visit, Who We Are, Beliefs, Ministers, History), **Get involved**
-  (Ministries, Weddings & Events), **This week** (What's On, Blog, The Visitor, The Kid's Corner,
+  (Ministries, Weddings & Events), **This week** (Sermons, What's On, Blog, The Visitor, The Kid's Corner,
   The Moose's Message), **Reach us** (Contact). Every page the header menu lists, nothing it does
   not; Give is the sheet's own button.
 - The desktop nav is untouched (rule 4): it is still the editor's menu (`navItems`). Since the phone
