@@ -1,0 +1,426 @@
+/* scaffold-file: journal
+   Safe to edit by hand
+   The Podcast list, the episode form and the "ready to check" card. Flat,
+   hairlines, 2px corners (docs/agent/studio-design.md). Scoped to .fbcm- names. */
+
+/* The names the website's player reads (src/styles/sermon-player.css). */
+.fbcm-ep,
+.fbcm-ready {
+  --color-indigo: var(--si-link);
+  --color-bg: var(--si-card);
+  --color-gold: #d59b29;
+  --color-gold-ink: #805709;
+  --color-white-pure: #fff;
+  --color-band-deep: #1c1b3a;
+  --font-ui: var(--fbcm-ui);
+  --font-body: var(--si-display);
+}
+:root[data-si-scheme='dark'] .fbcm-ep {
+  --color-indigo: var(--si-ink);
+  --color-gold-ink: #e2ae4a;
+}
+
+.fbcm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Ready to check ---------- */
+.fbcm-ready,
+[data-si-shell] .ahm-cols .ahm-col > .fbcm-ready {
+  order: 0;
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  box-sizing: border-box;
+  padding: 18px 22px;
+  border: 0;
+  border-radius: 2px;
+  background: #292854;
+  color: #fff;
+  font-family: var(--fbcm-ui);
+}
+:root[data-si-scheme='dark'] .fbcm-ready {
+  background: #2d2b52 !important;
+}
+.fbcm-ready > div {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.fbcm-ready h2 {
+  margin: 0;
+  font: 400 22px/1.2 var(--si-display);
+  color: #fff;
+}
+.fbcm-ready p {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #dcd5c9;
+}
+.fbcm-ready__door {
+  flex: none;
+  width: 44px;
+  height: 52px;
+  --sp-field: var(--color-gold);
+  --sp-mark: var(--color-band-deep);
+}
+.fbcm-ready__go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--color-gold);
+  color: var(--color-band-deep);
+  font: 600 16px/1 var(--fbcm-ui);
+  text-decoration: none;
+  cursor: pointer;
+}
+.fbcm-ready__go:hover {
+  background: #dcae4a;
+}
+.fbcm-ready__go:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@container (max-width: 460px) {
+  .fbcm-ready__go {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- The list ---------- */
+/* The banner sits above the tabs, as designed; and this list has one way to be seen. */
+.ct > .ct-head {
+  order: -2;
+}
+.ct > .fbcm-ready {
+  order: -1;
+}
+.ct:has(input[aria-label='Search episodes by title']) [aria-label='How to show the list'] {
+  display: none;
+}
+.fbcm-pod {
+  container-type: inline-size;
+  color: var(--si-ink);
+  font-family: var(--fbcm-ui);
+}
+.fbcm-pod__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px 120px minmax(0, 170px) 70px;
+  align-items: center;
+  gap: 2px 16px;
+  padding: 11px 4px;
+  border-top: 1px solid var(--si-rule);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.fbcm-pod__head {
+  border-top: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--si-muted);
+}
+.fbcm-pod [role='rowgroup'] .fbcm-pod__row:hover {
+  background: var(--si-soft);
+}
+.fbcm-pod__row:focus-within {
+  outline: 2px solid var(--si-ring);
+  outline-offset: -2px;
+}
+.fbcm-pod__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fbcm-pod__link {
+  display: block;
+}
+.fbcm-pod__link a {
+  font: 400 19px/1.25 var(--si-display);
+  color: var(--si-link);
+  text-decoration: none;
+  outline: none;
+}
+.fbcm-pod__link a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.fbcm-pod__row:hover .fbcm-pod__link a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.fbcm-pod__sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 3px;
+  font-size: 15px;
+  color: var(--si-muted);
+}
+.fbcm-pod__none {
+  color: var(--si-warn-fg);
+}
+.fbcm-pod__length {
+  text-align: right;
+}
+@container (max-width: 760px) {
+  .fbcm-pod__row.fbcm-pod__head {
+    display: none;
+  }
+  .fbcm-pod__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2px 8px;
+    padding: 13px 0;
+  }
+  /* Ends the first line (title and status); the facts go on the next. */
+  .fbcm-pod__row::after {
+    content: '';
+    order: 1;
+    flex-basis: 100%;
+  }
+  .fbcm-pod__name {
+    flex: 1 1 0;
+  }
+  .fbcm-pod__day,
+  .fbcm-pod__by,
+  .fbcm-pod__length {
+    order: 2;
+    font-size: 15px;
+    color: var(--si-muted);
+    text-align: left;
+  }
+  .fbcm-pod__by:not(:empty)::before,
+  .fbcm-pod__length:not(:empty)::before {
+    content: '· ';
+  }
+}
+
+/* ---------- The episode form ---------- */
+.aed-panel--main:has(.fbcm-ep) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.fbcm-ep {
+  container-type: inline-size;
+  color: var(--si-ink);
+  font-family: var(--fbcm-ui);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.fbcm-ep__head {
+  margin-bottom: 22px;
+}
+.fbcm-ep h1 {
+  margin: 0 0 6px;
+  font: 400 32px/1.15 var(--si-display);
+  color: var(--color-indigo);
+}
+.fbcm-ep__head p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--si-muted);
+}
+.fbcm-ep__cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 20px 28px;
+  align-items: start;
+}
+.fbcm-ep__col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@container (max-width: 800px) {
+  .fbcm-ep__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.fbcm-ep__card {
+  padding: 22px 24px;
+  border: 1px solid var(--si-rule);
+  border-radius: 2px;
+  background: var(--si-card);
+  overflow-wrap: anywhere;
+}
+@container (max-width: 480px) {
+  .fbcm-ep__card {
+    padding: 18px 16px;
+  }
+}
+.fbcm-ep__card > h2 {
+  margin: 0;
+  font: 400 22px/1.2 var(--si-display);
+  color: var(--color-indigo);
+}
+.fbcm-ep__part + .fbcm-ep__part {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--si-rule);
+}
+.fbcm-ep__label {
+  margin: 0;
+  font: 600 17px/1.3 var(--fbcm-ui);
+}
+.fbcm-ep__help {
+  margin: 3px 0 12px;
+  color: var(--si-muted);
+}
+.fbcm-ep__file {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin: 0 0 14px;
+}
+.fbcm-ep__file b {
+  font-weight: 600;
+}
+.fbcm-ep__file span {
+  color: var(--si-muted);
+  white-space: nowrap;
+}
+.fbcm-ep__replace {
+  margin-top: 8px;
+}
+.fbcm-ep__replace[data-empty] > summary {
+  display: none;
+}
+.fbcm-ep__replace > summary,
+.fbcm-ep__change {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-indigo);
+  font: 600 16px/1.2 var(--fbcm-ui);
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+}
+.fbcm-ep__replace[open] > summary {
+  margin-bottom: 8px;
+}
+.fbcm-ep :is(summary, .fbcm-ep__change, .fbcm-ep__where a):focus-visible {
+  outline: 2px solid var(--si-ring);
+  outline-offset: 2px;
+}
+.fbcm-ep__checks,
+.fbcm-ep__where {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fbcm-ep__check {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--si-rule);
+}
+.fbcm-ep__check:first-child {
+  border-top: 0;
+}
+.fbcm-ep__check svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--si-ok-fg);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fbcm-ep__check.is-warn {
+  margin: 0 -12px 8px;
+  padding: 12px;
+  border: 1px solid var(--si-warn-bd);
+  border-radius: 2px;
+  background: var(--si-warn-bg);
+  color: var(--si-warn-fg);
+}
+.fbcm-ep__check.is-warn svg {
+  stroke: var(--si-warn-fg);
+}
+.fbcm-ep__check b {
+  display: block;
+}
+.fbcm-ep__check.is-warn + li {
+  border-top: 0;
+}
+.fbcm-ep__see {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 18px;
+  margin: 16px 0 18px;
+}
+.fbcm-ep__see img {
+  display: block;
+  width: 104px;
+  height: 104px;
+}
+.fbcm-ep__see b {
+  display: block;
+  font: 400 22px/1.2 var(--si-display);
+  color: var(--color-indigo);
+}
+.fbcm-ep__see p {
+  margin: 5px 0 0;
+  color: var(--si-muted);
+}
+.fbcm-ep__facts {
+  margin: 0;
+}
+.fbcm-ep__facts > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 4px 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--si-rule);
+}
+.fbcm-ep__facts dt {
+  color: var(--si-muted);
+}
+.fbcm-ep__facts dd {
+  margin: 0;
+}
+.fbcm-ep__value {
+  font: 400 17px/1.45 var(--si-display);
+}
+.fbcm-ep__facts small {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--color-gold-ink);
+}
+.fbcm-ep__where li {
+  padding: 10px 0;
+  border-top: 1px solid var(--si-rule);
+}
+.fbcm-ep__where li:first-child {
+  border-top: 0;
+}
+.fbcm-ep__where a {
+  color: var(--color-indigo);
+  font-weight: 600;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 0.28em;
+}
