@@ -512,6 +512,7 @@ const PRINT_SCRIPT = `
               {LISTEN_ON.map((app) => (
                 <a href={app.href} target="_blank" rel="noopener noreferrer">
                   {app.label}
+                  <span class="sr-only"> (opens in a new tab)</span>
                 </a>
               ))}
             </p>

@@ -87,6 +87,39 @@ test('matchSermonVideo: two videos on one Sunday need the passage to pick one', 
   assert.equal(matchSermonVideo('2026-09-20', 'John 3:16', untitled), null);
 });
 
+// Real uploads, 2026: each shared a Sunday with a sermon and names no passage.
+test('matchSermonVideo: the only video that week is no match without the passage', () => {
+  const eve: FeedVideo = {
+    id: 'da_KHprztv8',
+    title: 'Christmas Eve Service',
+    published: '2026-12-19T14:43:50Z',
+  };
+  const sermon: FeedVideo = {
+    id: 'SdWxaWHjFiE',
+    title: 'Nothing Will Be Impossible - Luke 1:26-38 - Make Straight the Way',
+    published: '2026-12-21T04:59:34Z',
+  };
+  // Saturday, before that Sunday's stream is listed.
+  assert.equal(matchSermonVideo('2026-12-20', 'Luke 1:26-38', [eve]), null);
+  assert.equal(matchSermonVideo('2026-12-20', 'Luke 1:26-38', [sermon, eve])?.id, 'SdWxaWHjFiE');
+  // The sermon has left the newest 15 and the concert posted after it has not.
+  const concert: FeedVideo = {
+    id: 'UM_Z0jgcYPY',
+    title: 'Messiah Sing In & Carols',
+    published: '2026-11-16T20:37:56Z',
+  };
+  assert.equal(matchSermonVideo('2026-11-15', 'Judges 4:1-7', [concert]), null);
+});
+
+test('matchSermonVideo: a double space in the title does not hide its passage', () => {
+  const v: FeedVideo = {
+    id: '3uH1a4YokPM',
+    title: 'Dealing with the Lapse -  1 Timothy  3:14-16 - Guest Preacher',
+    published: '2026-11-02T05:43:24Z',
+  };
+  assert.equal(matchSermonVideo('2026-11-01', '1 Timothy 3:14-16', [v])?.id, '3uH1a4YokPM');
+});
+
 test('videoUrl', () => {
   assert.equal(
     videoUrl({ id: 'IHCl1D02F5Q', title: '', published: '' }),

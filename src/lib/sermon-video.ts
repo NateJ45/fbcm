@@ -18,9 +18,11 @@
 // they keep the streams page. src/lib/sermon-feed.ts fetches it once per build.
 //
 // NEVER GUESS. A match needs the video's service Sunday to equal the
-// preview's Sunday, and when there is more than one candidate, or when both
-// sides name a passage, the passage has to agree. Anything short of that is
-// no match, and the link stays on the streams page.
+// preview's Sunday, and when the preview names a passage, the video's title has
+// to name it too: the only other upload that week can be a concert or a
+// Christmas Eve service. A preview with no passage needs the Sunday to have one
+// video. Anything short of that is no match, and the link stays on the streams
+// page.
 //
 // PURE: no fetch, no import.meta.env, so the node unit tests can import it.
 
@@ -75,7 +77,10 @@ export function videoSunday(published: string): string | null {
 
 /** "Matthew 20:1-16" -> "matthew 20"; '' when there is no reference. */
 function bookChapter(text: string): string {
-  const ref = String(text ?? '').match(SCRIPTURE_REF)?.[1] ?? '';
+  const ref =
+    String(text ?? '')
+      .replace(/\s+/g, ' ')
+      .match(SCRIPTURE_REF)?.[1] ?? '';
   const m = /^(.*?)\s+(\d+):/.exec(ref);
   return m ? `${m[1].toLowerCase().replace(/\s+/g, ' ')} ${m[2]}` : '';
 }
@@ -92,17 +97,9 @@ export function matchSermonVideo(
   if (!sunday) return null;
   const want = bookChapter(reading);
   const same = videos.filter((v) => videoSunday(v.published) === sunday);
-  // A named passage on both sides that disagrees rules a video out.
-  const agree = same.filter((v) => {
-    const got = bookChapter(v.title);
-    return !want || !got || got === want;
-  });
-  if (agree.length === 1) return agree[0];
-  if (agree.length > 1 && want) {
-    const exact = agree.filter((v) => bookChapter(v.title) === want);
-    if (exact.length === 1) return exact[0];
-  }
-  return null;
+  // A title with no passage is not a match for a preview that has one.
+  const agree = same.filter((v) => !want || bookChapter(v.title) === want);
+  return agree.length === 1 ? agree[0] : null;
 }
 
 /** The watch address of a feed video. */

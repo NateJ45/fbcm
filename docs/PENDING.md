@@ -2604,16 +2604,15 @@ in `scripts/data/backups/journalEntry-bodies-2026-09-20.json`, and a second
 
 ## YouTube feed (2026-09-26)
 
-- [ ] #nathan **Add `YOUTUBE_API_KEY` as a GitHub Actions secret** (the same key the Worker's
-      live check uses). YouTube's public feed began failing on 2026-09-25 (the channel form 404
+- [x] **Add `YOUTUBE_API_KEY` as a GitHub Actions secret** (done 2026-09-26; the same key the
+      Worker's live check uses). YouTube's public feed began failing on 2026-09-25 (the channel form 404
       or 500 every try, the uploads-playlist form about two in five), and every build lost the
       hero's This Sunday line and the Last Sunday band. `scripts/fetch-youtube-feed.mjs` now runs
       before the build: the Data API first when the key is set, then both public feed addresses
-      in four rounds, then the last good copy (restored by `deploy.yml`, used up to 8 days). Until
-      the secret exists the deploy build relies on the public feed and that copy.
+      in four rounds, then the last good copy (restored by `deploy.yml`, used up to 8 days).
       Since 2027-01-01 a sermon preview's link to its own recording needs it too: without the
       key, a preview drops to the streams page once its video leaves the newest 15 (about three
-      months). If the secret is already set, tick this.
+      months).
 
 ## Sanity bandwidth (2026-09-26)
 
