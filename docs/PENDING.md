@@ -22,8 +22,8 @@ sequence).
 
 ### 0d. Nathan: put Sermons in the News menu (2027-01-02)
 
-`/sermons/` is built and linked from Home, the blog, sermon pages and search, but not from the menu: the menu
-lives in Site settings, so adding it is an edit to the live content. The line under it is already in
+`/sermons/` is live, but only a sermon's own page and the search link to it (Home's Listen button goes to that
+Sunday's sermon). The menu lives in Site settings, so adding it there is an edit to the live content. The line under it is already in
 `src/data/nav-descriptions.ts`.
 
 ### 0e. Small tap targets on sermon pages (found 2027-01-02, older than that)

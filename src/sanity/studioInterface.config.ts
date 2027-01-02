@@ -10,7 +10,8 @@
 // and the hymn board on the wall showing what is ready for Sunday. What settings cannot say (the
 // faces, the gold button, the lancet marker) is src/sanity/office/office.css.
 //
-// The church's own parts: office/Masthead.tsx, office/HymnBoard.tsx, office/StartAPage.tsx.
+// The church's own parts: office/Masthead.tsx, office/HymnBoard.tsx, office/StartAPage.tsx, and
+// office/podcast/ (the Podcast list, the episode form and the "ready to check" card).
 // =============================================================================
 import type { StudioInterfaceConfig } from '../lib/studio-interface';
 import { CHURCH_TIME_ZONE } from '../lib/church-calendar';
@@ -18,6 +19,8 @@ import { NAV_PAGE_RANK, STAFF_RANK } from '../lib/desk-order';
 import { largeArtFrom } from '../lib/studio-large-art';
 import { brandIcon, typeIcon } from './brandIcons';
 import { HymnBoard } from './office/HymnBoard';
+import { EpisodeList } from './office/podcast/EpisodeList'; // scaffold: journal
+import { HomeReadyCard } from './office/podcast/ReadyCard'; // scaffold: journal
 import { Masthead } from './office/Masthead';
 
 const PREVIEW = '"category-sermon-preview" in categories[]._ref';
@@ -184,7 +187,12 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
     greeting: 'plain',
     thumbnail: false,
     cards: [
-      [HymnBoard, 'recent', 'pages'],
+      [
+        HomeReadyCard, // scaffold: journal -- only drawn when a recording is waiting
+        HymnBoard,
+        'recent',
+        'pages',
+      ],
       ['website', 'needs', 'visitors', 'rail'],
     ],
     // The kit's four jobs, in the church's own signs. The first is the gold one.
@@ -262,11 +270,28 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
         noun: 'episodes',
         one: 'episode',
         explain: 'Sermon recordings, for the website and podcast apps.',
-        emptyLead: "Add a Sunday's recording and it goes on that week's sermon preview.",
+        emptyLead: 'The Sunday recording usually arrives by itself. You can also add one here.',
+        dateLabel: 'Sunday',
+        defaultSort: { key: 'date', dir: 'desc' },
         extraLabel: 'Preacher',
-        tabs: ['all', 'live', 'drafts'],
+        tabs: [
+          'all',
+          {
+            key: 'check',
+            label: 'To check',
+            // A draft that has never been published.
+            filter:
+              '_id in path("drafts.**") && count(*[_id == string::split(^._id, "drafts.")[1]]) == 0',
+          },
+          'live',
+          { key: 'none', label: 'No sermon preview', filter: '!defined(sermon)' },
+        ],
+        view: { label: 'Episodes', component: EpisodeList, first: true },
         groq: {
           title: 'coalesce(title, sermon->title)',
+          // A new episode has no date of its own. The preview is published a few days before
+          // its Sunday, which keeps the order; the row shows the Sunday itself.
+          date: 'coalesce(date, sermon->publishedAt)',
           extra: 'coalesce(preacher, sermon->author)',
         },
       },
@@ -375,6 +400,8 @@ export const studioInterfaceConfig: StudioInterfaceConfig = {
   },
 
   editor: {
+    // Has its own designed form: office/podcast/EpisodeForm.tsx.
+    plain: ['podcastEpisode'], // scaffold: journal
     layouts: {
       journalEntry: {
         cards: {

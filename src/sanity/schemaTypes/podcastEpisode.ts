@@ -34,7 +34,7 @@ export const podcastEpisode = defineType({
       to: [{ type: 'journalEntry' }],
       options: { filter: SERMON_PREVIEWS, disableNew: true },
       description:
-        "Pick that Sunday's sermon preview. The title, date, preacher and Bible passage come from it, and the player shows on it.",
+        'The title, date, preacher and Bible passage come from it, and the player shows on it.',
       group: 'episode',
     }),
     defineField({
@@ -42,7 +42,8 @@ export const podcastEpisode = defineType({
       title: 'Recording (MP3)',
       type: 'file',
       options: { accept: 'audio/mpeg,.mp3' },
-      description: 'The sermon as an MP3. Its length and size are worked out for you.',
+      description:
+        'The sermon as an MP3. Most weeks it is already here. Its length is worked out for you.',
       group: 'episode',
       validation: (r) =>
         r.custom((value) => {

@@ -20,6 +20,21 @@ Where things are:
 | The order of pages and staff, shared by lists and tables    | `src/lib/desk-order.ts`                                                    |
 | The shared interface (PORTABLE, never edited here)          | `src/sanity/interface/`, guide in `studio-interface.md`                    |
 
+## The sermon podcast (2027-01-02)
+
+Most weeks a recording arrives as a draft and the office checks it and presses Publish. Three screens, all in
+`src/sanity/office/podcast/` (styles `podcast.css`):
+
+- **The Podcast list** keeps the shared table's heading, tabs (All, To check, Live, No sermon preview), search and sorting, and draws
+  its own rows (`view` in `studioInterface.config.ts`): the title wraps with its passage under it, then status, Sunday, preacher and
+  length. The own rows have no tick boxes or row menu; Move to Trash is in the episode's own menu. Search reads titles only.
+- **The episode form** (`EpisodeForm.tsx`, swapped in by `plugin.tsx`) has the recording with the website's player, the real upload and
+  sermon preview fields, and the reminders on the left; what listeners will see on the right. "Change the details" is the ordinary form.
+- **"A recording is ready for you to check"** shows on Home and above the list while a never-published draft is waiting.
+
+The reminders are `src/lib/podcast-checks.ts` (tested): the date in the file name, a recording or sermon preview already used, and a
+length over 60 or under 15 minutes. None of them stops Publish. The length is read from the file (`length.ts`), never stored.
+
 `src/lib/hymn-board.ts` is the WEBSITE's hymn board ("What to Expect"), not this one.
 
 Different from the plan below, and why:

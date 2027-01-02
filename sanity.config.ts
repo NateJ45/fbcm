@@ -49,6 +49,10 @@ import './src/sanity/studioFonts.css';
 import './src/sanity/studioHomeBanner.css';
 // What the church adds to the shared interface: the masthead, the hymn board, the gold button.
 import './src/sanity/office/office.css';
+// The sermon podcast's screens, and the website's own player inside them.
+import './src/styles/sermon-player.css'; // scaffold: journal
+import './src/sanity/office/podcast/podcast.css'; // scaffold: journal
+import { podcastEpisodeForm } from './src/sanity/office/podcast/plugin'; // scaffold: journal
 import brand from './brand/brand.config.json';
 import { CharacterCountInput } from './src/sanity/components/CharacterCountInput';
 import { documentBadges } from './src/sanity/components/documentBadges';
@@ -202,6 +206,7 @@ export default defineConfig({
     }),
     // The focused, two-column editor. BEFORE presentationTool, so the preview's edit panel has it too.
     ...studio.editorPlugins,
+    podcastEpisodeForm(), // scaffold: journal -- after the editor plugin, so its top bar stays
     // Click-to-edit live preview against the Studio-only /preview/* routes
     // (never the real public pages: see src/sanity/resolve.ts and the site's
     // src/pages/preview/). previewMode only sets `enable`, because `disable` is
